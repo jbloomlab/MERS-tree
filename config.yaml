@@ -1,0 +1,23 @@
+# Configuration file
+
+mers_taxon_id: 1335626  # download NCBI sequences from this taxon
+
+# for filtering sequencings
+min_genome_length: 29000  # approximate MERS-CoV genome length ~30kb; threshold for "full-length"
+min_spike_length: 4000  # MERS-CoV spike CDS is ~4062 nt; drop shorter fragments
+max_ambiguous_frac: 0.05  # drop sequences with >1% ambiguous (non-ACTG) nucleotides
+
+# trees to build
+trees:
+  genome:
+    sequences: "results/sequences/genomes.fasta"
+    reference_gb: "data/reference/genome.gb"
+    mask_bed: "data/mask/genome_mask.bed"
+    title: "MERS-CoV genome phylogeny"
+  spike:
+    sequences: "results/sequences/spike_cds.fasta"
+    reference_gb: "data/reference/spike.gb"
+    mask_bed: null
+    title: "MERS-CoV spike phylogeny"
+
+auspice_prefix: "MERS-tree"

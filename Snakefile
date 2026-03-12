@@ -1,0 +1,295 @@
+"""Snakemake workflow for MERS-CoV phylogenetic tree inference."""
+
+import os
+import shlex
+
+configfile: "config.yaml"
+
+
+rule all:
+    input:
+        expand(
+            os.path.join("auspice", config["auspice_prefix"] + "_{tree}.json"),
+            tree=config["trees"],
+        ),
+
+
+rule download_mers_sequences:
+    """Download all MERS-CoV sequences from NCBI using datasets CLI."""
+    output:
+        zipfile="results/sequences/raw/mers_dataset.zip",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/download_mers_sequences.txt",
+    params:
+        taxon_id=config["mers_taxon_id"],
+    shell:
+        """
+        datasets download virus genome taxon {params.taxon_id} \
+            --include genome,cds,biosample \
+            --filename {output.zipfile} \
+            &> {log}
+        """
+
+
+rule extract_raw_data:
+    """Unzip dataset and extract metadata TSV."""
+    input:
+        zipfile="results/sequences/raw/mers_dataset.zip",
+    output:
+        genomes="results/sequences/raw/genomes.fasta",
+        cds="results/sequences/raw/cds.fasta",
+        metadata="results/sequences/raw/metadata.tsv",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/extract_raw_data.txt",
+    params:
+        raw_dir="results/sequences/raw",
+    shell:
+        """
+        (
+        # Unzip the dataset
+        unzip -o {input.zipfile} -d {params.raw_dir}/unzipped
+
+        # Copy genome FASTA
+        cp {params.raw_dir}/unzipped/ncbi_dataset/data/genomic.fna {output.genomes}
+
+        # Copy CDS FASTA
+        cp {params.raw_dir}/unzipped/ncbi_dataset/data/cds.fna {output.cds}
+
+        # Extract metadata to TSV
+        dataformat tsv virus-genome \
+            --inputfile {params.raw_dir}/unzipped/ncbi_dataset/data/data_report.jsonl \
+            --fields accession,virus-name,isolate-lineage,isolate-collection-date,geo-location,geo-region,host-name,host-common-name,is-lab-host,lab-host,length,completeness,release-date,biosample-acc,sourcedb \
+            > {output.metadata}
+        ) &> {log}
+        """
+
+
+rule parse_and_organize:
+    """Parse raw downloads into organized genome, S CDS, and metadata files."""
+    input:
+        genomes="results/sequences/raw/genomes.fasta",
+        cds="results/sequences/raw/cds.fasta",
+        metadata="results/sequences/raw/metadata.tsv",
+    output:
+        genomes="results/sequences/genomes.fasta",
+        s_cds="results/sequences/spike_cds.fasta",
+        metadata="results/sequences/metadata.tsv",
+        summary="results/sequences/download_summary.txt",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/parse_and_organize.txt",
+    params:
+        min_length=config["min_genome_length"],
+        min_spike_length=config["min_spike_length"],
+        max_ambiguous_frac=config["max_ambiguous_frac"],
+    script:
+        "scripts/parse_sequences.py"
+
+
+rule filter_sequences:
+    """Filter sequences: remove lab-passaged and those without collection dates."""
+    input:
+        sequences=lambda wc: config["trees"][wc.tree]["sequences"],
+        metadata="results/sequences/metadata.tsv",
+    output:
+        sequences="results/trees/{tree}/sequences_filtered.fasta",
+        metadata="results/trees/{tree}/metadata_filtered.tsv",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/filter_sequences_{tree}.txt",
+    script:
+        "scripts/filter_sequences.py"
+
+
+rule align:
+    """Align sequences using augur align."""
+    input:
+        sequences=rules.filter_sequences.output.sequences,
+        reference_sequence=lambda wc: config["trees"][wc.tree]["reference_gb"],
+    output:
+        alignment="results/trees/{tree}/alignment.fasta",
+    threads: 4
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/align_{tree}.txt",
+    shell:
+        """
+        augur align \
+            --sequences {input.sequences} \
+            --output {output.alignment} \
+            --nthreads {threads} \
+            --reference-sequence {input.reference_sequence} \
+            --remove-reference \
+            --fill-gaps \
+            &> {log}
+        """
+
+
+rule mask:
+    """Mask sites in alignment (e.g., UTRs). Pass through if no mask_bed configured."""
+    input:
+        alignment=rules.align.output.alignment,
+    output:
+        alignment="results/trees/{tree}/alignment_masked.fasta",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/mask_{tree}.txt",
+    params:
+        mask_bed=lambda wc: config["trees"][wc.tree]["mask_bed"] or "",
+    shell:
+        """
+        if [ -n "{params.mask_bed}" ]; then
+            augur mask \
+                --sequences {input.alignment} \
+                --mask {params.mask_bed} \
+                --output {output.alignment} \
+                &> {log}
+        else
+            cp {input.alignment} {output.alignment} &> {log}
+        fi
+        """
+
+
+rule tree:
+    """Infer tree using augur tree."""
+    input:
+        alignment=rules.mask.output.alignment,
+    output:
+        tree="results/trees/{tree}/tree_raw.nwk",
+    threads: 4
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/tree_{tree}.txt",
+    shell:
+        """
+        augur tree \
+            --alignment {input.alignment} \
+            --output {output.tree} \
+            --nthreads {threads} \
+            --tree-builder-args='-seed 1 -czb' \
+            &> {log}
+        """
+
+
+rule refine:
+    """Refine the tree using augur refine."""
+    input:
+        tree=rules.tree.output.tree,
+        alignment=rules.mask.output.alignment,
+        metadata=rules.filter_sequences.output.metadata,
+    output:
+        tree="results/trees/{tree}/tree.nwk",
+        node_data="results/trees/{tree}/branch_lengths.json",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/refine_{tree}.txt",
+    params:
+        strain_id="accession",
+    shell:
+        """
+        augur refine \
+            --tree {input.tree} \
+            --alignment {input.alignment} \
+            --metadata {input.metadata} \
+            --metadata-id-columns {params.strain_id} \
+            --output-tree {output.tree} \
+            --output-node-data {output.node_data} \
+            --timetree \
+            --use-fft \
+            --coalescent opt \
+            &> {log}
+        """
+
+
+rule ancestral:
+    """Infer ancestral nucleotide sequences."""
+    input:
+        tree=rules.refine.output.tree,
+        alignment=rules.mask.output.alignment,
+        root_sequence=lambda wc: config["trees"][wc.tree]["reference_gb"],
+    output:
+        node_data="results/trees/{tree}/nt_muts.json",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/ancestral_{tree}.txt",
+    shell:
+        """
+        augur ancestral \
+            --tree {input.tree} \
+            --alignment {input.alignment} \
+            --root-sequence {input.root_sequence} \
+            --output-node-data {output.node_data} \
+            --seed 1 \
+            &> {log}
+        """
+
+
+rule translate:
+    """Translate nucleotide mutations to amino acid mutations."""
+    input:
+        tree=rules.refine.output.tree,
+        node_data=rules.ancestral.output.node_data,
+        reference_sequence=lambda wc: config["trees"][wc.tree]["reference_gb"],
+    output:
+        node_data="results/trees/{tree}/aa_muts.json",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/translate_{tree}.txt",
+    shell:
+        """
+        augur translate \
+            --tree {input.tree} \
+            --ancestral-sequences {input.node_data} \
+            --reference-sequence {input.reference_sequence} \
+            --output-node-data {output.node_data} \
+            &> {log}
+        """
+
+
+rule export:
+    """Export auspice JSON for visualization."""
+    input:
+        tree=rules.refine.output.tree,
+        branch_lengths=rules.refine.output.node_data,
+        nt_muts=rules.ancestral.output.node_data,
+        aa_muts=rules.translate.output.node_data,
+        metadata=rules.filter_sequences.output.metadata,
+        auspice_config="data/auspice_config/auspice_config.json",
+        description="data/auspice_config/description.md",
+    output:
+        auspice_json=os.path.join(
+            "auspice", config["auspice_prefix"] + "_{tree}.json"
+        ),
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/export_{tree}.txt",
+    params:
+        strain_id="accession",
+        title=lambda wc: shlex.quote(config["trees"][wc.tree]["title"]),
+    shell:
+        """
+        augur export v2 \
+            --tree {input.tree} \
+            --node-data {input.branch_lengths} {input.nt_muts} {input.aa_muts} \
+            --include-root-sequence-inline \
+            --metadata {input.metadata} \
+            --metadata-id-columns {params.strain_id} \
+            --output {output.auspice_json} \
+            --title {params.title} \
+            --auspice-config {input.auspice_config} \
+            --description {input.description} \
+            &> {log}
+        """

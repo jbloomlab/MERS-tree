@@ -1,0 +1,8 @@
+.*
+!.git*
+_*
+*.out
+
+results/
+
+auspice
