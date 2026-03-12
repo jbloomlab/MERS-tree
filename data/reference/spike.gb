@@ -14,7 +14,6 @@ FEATURES             Location/Qualifiers
                      /mol_type="genomic RNA"
      CDS             1..4062
                      /gene="S"
-                     /locus_tag="G128_gp02"
                      /note="S protein; surface glycoprotein"
                      /codon_start=1
                      /product="spike protein"

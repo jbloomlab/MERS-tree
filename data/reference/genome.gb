@@ -72,11 +72,9 @@ FEATURES             Location/Qualifiers
      5'UTR           1..278
      gene            279..21514
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /db_xref="GeneID:14254602"
      CDS             join(279..13433,13433..21514)
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /ribosomal_slippage
                      /note="ORF1ab product; pp1ab"
                      /codon_start=1
@@ -208,97 +206,81 @@ FEATURES             Location/Qualifiers
                      LSVSTDVLVNTYRKLR"
      mat_peptide     279..857
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp1 protein"
                      /protein_id="YP_009047213.1"
      mat_peptide     858..2837
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp2 protein"
                      /protein_id="YP_009047214.1"
      mat_peptide     2838..8498
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp3 protein"
                      /note="putative ADP-ribose 1'-phosphatase, putative
                      papain-like proteinase 2, putative transmembrane domain 1"
                      /protein_id="YP_009047215.1"
      mat_peptide     8499..10019
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp4 protein"
                      /note="putative transmembrane domain 2"
                      /protein_id="YP_009047216.1"
      mat_peptide     10020..10937
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp5 protein"
                      /note="3C-like cysteine proteinase"
                      /protein_id="YP_009047217.1"
      mat_peptide     10938..11813
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp6 protein"
                      /note="putative transmembrane protein 3"
                      /protein_id="YP_009047218.1"
      mat_peptide     11814..12062
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp7 protein"
                      /protein_id="YP_009047219.1"
      mat_peptide     12063..12659
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp8 protein"
                      /note="putative primase"
                      /protein_id="YP_009047220.1"
      mat_peptide     12660..12989
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp9 protein"
                      /protein_id="YP_009047221.1"
      mat_peptide     12990..13409
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp10 protein"
                      /protein_id="YP_009047222.1"
      mat_peptide     join(13410..13433,13433..16207)
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="RNA-dependent RNA polymerase"
                      /note="RdRp; nsp12 protein"
                      /protein_id="YP_009047223.1"
      mat_peptide     16208..18001
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="Hel"
                      /note="putative zinc-binding domain, putative superfamily
                      1 helicase; nsp13 protein"
                      /protein_id="YP_009047224.1"
      mat_peptide     18002..19573
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="ExoN"
                      /note="3' to 5' exonuclease, N7-methyltransferase; nsp14
                      protein"
                      /protein_id="YP_009047225.1"
      mat_peptide     19574..20602
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="NendoU"
                      /note="nidoviral endoribonuclease specific for U;
                      endoRNAse; nsp15 protein"
                      /protein_id="YP_009047226.1"
      mat_peptide     20603..21511
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="2'-O-methyltransferase"
                      /note="S-adenosylmethionine-dependent ribose
                      2'-O-methyltransferase; 2'O-MTase; nsp16 protein"
                      /protein_id="YP_009047227.1"
      CDS             279..13454
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /note="ORF1a product; pp1a"
                      /codon_start=1
                      /product="1A polyprotein"
@@ -382,72 +364,59 @@ FEATURES             Location/Qualifiers
                      PAQCVRDPVGFCLSNTPCNVCQYWIGYGCNCDSLRQAALPQSKDSNFLNESGVLL"
      mat_peptide     279..857
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp1 protein"
                      /protein_id="YP_009047229.1"
      mat_peptide     858..2837
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp2 protein"
                      /protein_id="YP_009047230.1"
      mat_peptide     2838..8498
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp3 protein"
                      /note="putative ADP-ribose 1'-phosphatase, putative
                      papain-like proteinase 2, putative transmembrane domain 1"
                      /protein_id="YP_009047231.1"
      mat_peptide     8499..10019
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp4 protein"
                      /note="putative transmembrane domain 2"
                      /protein_id="YP_009047232.1"
      mat_peptide     10020..10937
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp5 protein"
                      /note="3C-like cysteine proteinase"
                      /protein_id="YP_009047233.1"
      mat_peptide     10938..11813
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp6 protein"
                      /note="putative transmembrane domain 3"
                      /protein_id="YP_009047234.1"
      mat_peptide     11814..12062
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp7 protein"
                      /protein_id="YP_009047235.1"
      mat_peptide     12063..12659
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp8 protein"
                      /note="putative primase"
                      /protein_id="YP_009047236.1"
      mat_peptide     12660..12989
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp9 protein"
                      /protein_id="YP_009047237.1"
      mat_peptide     12990..13409
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp10 protein"
                      /protein_id="YP_009047238.1"
      mat_peptide     13410..13451
                      /gene="orf1ab"
-                     /locus_tag="G128_gp01"
                      /product="nsp11 protein"
                      /protein_id="YP_009047228.1"
      gene            21456..25517
                      /gene="S"
-                     /locus_tag="G128_gp02"
                      /db_xref="GeneID:14254594"
      CDS             21456..25517
                      /gene="S"
-                     /locus_tag="G128_gp02"
                      /note="S protein; surface glycoprotein"
                      /codon_start=1
                      /product="spike protein"
@@ -479,11 +448,9 @@ FEATURES             Location/Qualifiers
                      TGCGTNCMGKLKCNRCCDRYEEYDLEPHKVHVH"
      gene            25532..25843
                      /gene="orf3"
-                     /locus_tag="G128_gp03"
                      /db_xref="GeneID:14254595"
      CDS             25532..25843
                      /gene="orf3"
-                     /locus_tag="G128_gp03"
                      /note="ORF3 protein"
                      /codon_start=1
                      /product="NS3 protein"
@@ -494,11 +461,9 @@ FEATURES             Location/Qualifiers
                      N"
      gene            25852..26181
                      /gene="orf4a"
-                     /locus_tag="G128_gp04"
                      /db_xref="GeneID:14254596"
      CDS             25852..26181
                      /gene="orf4a"
-                     /locus_tag="G128_gp04"
                      /note="ORF4a protein"
                      /codon_start=1
                      /product="NS4A protein"
@@ -509,11 +474,9 @@ FEATURES             Location/Qualifiers
                      EEEPFSN"
      gene            26093..26833
                      /gene="orf4b"
-                     /locus_tag="G128_gp05"
                      /db_xref="GeneID:14254597"
      CDS             26093..26833
                      /gene="orf4b"
-                     /locus_tag="G128_gp05"
                      /note="ORF4b protein"
                      /codon_start=1
                      /product="NS4B protein"
@@ -526,11 +489,9 @@ FEATURES             Location/Qualifiers
                      VDVVSIRSSNQGNKQIVHSYPILHHPGF"
      gene            26840..27514
                      /gene="orf5"
-                     /locus_tag="G128_gp06"
                      /db_xref="GeneID:14254598"
      CDS             26840..27514
                      /gene="orf5"
-                     /locus_tag="G128_gp06"
                      /note="ORF5 protein"
                      /codon_start=1
                      /product="NS5 protein"
@@ -543,11 +504,9 @@ FEATURES             Location/Qualifiers
                      PSSLIV"
      gene            27590..27838
                      /gene="E"
-                     /locus_tag="G128_gp07"
                      /db_xref="GeneID:14254599"
      CDS             27590..27838
                      /gene="E"
-                     /locus_tag="G128_gp07"
                      /note="E protein"
                      /codon_start=1
                      /product="envelope protein"
@@ -557,11 +516,9 @@ FEATURES             Location/Qualifiers
                      TGFNTLLVQPALYLYNTGRSVYVKFQDSKPPLPPDEWV"
      gene            27853..28512
                      /gene="M"
-                     /locus_tag="G128_gp08"
                      /db_xref="GeneID:14254600"
      CDS             27853..28512
                      /gene="M"
-                     /locus_tag="G128_gp08"
                      /note="M protein"
                      /codon_start=1
                      /product="membrane protein"
@@ -574,11 +531,9 @@ FEATURES             Location/Qualifiers
                      A"
      gene            28566..29807
                      /gene="N"
-                     /locus_tag="G128_gp09"
                      /db_xref="GeneID:14254601"
      CDS             28566..29807
                      /gene="N"
-                     /locus_tag="G128_gp09"
                      /note="N protein; nucleoprotein"
                      /codon_start=1
                      /product="nucleocapsid protein"
@@ -594,11 +549,9 @@ FEATURES             Location/Qualifiers
                      TQRTRTRPSVQPGPMIDVNTD"
      gene            28762..29100
                      /gene="orf8b"
-                     /locus_tag="G128_gp10"
                      /db_xref="GeneID:19910005"
      CDS             28762..29100
                      /gene="orf8b"
-                     /locus_tag="G128_gp10"
                      /codon_start=1
                      /product="ORF8b protein"
                      /protein_id="YP_009047212.1"
