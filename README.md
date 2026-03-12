@@ -1,19 +1,41 @@
-# MERS-CoV Phylogenetic Tree
+# MERS-CoV phylogenetic trees annotated by spike phenotypes
 
-Build phylogenetic trees for MERS-CoV genome and spike protein sequences, exported as Auspice JSONs for [Nextstrain](https://nextstrain.org/) visualization.
+Builds phylogenetic trees for MERS-CoV genome and spike protein sequences, exported as Auspice JSONs for [Nextstrain](https://nextstrain.org/) visualization.
+Maintained by Jesse Bloom and Wenlin Ren in the [Bloom lab](https://jbloomlab.org/).
 
-## Setup
+## Input data and configuration
 
-Create the conda environment:
+The configuration for the analysis is in [config.yaml](config.yaml).
+
+That configuration points to some input data, which are in [./data/](data):
+
+ - [data/reference](data/reference): reference sequences for genome and spike CDS, used for alignments and site numbering.
+ - [data/mutation_effects](data/mutation_effects): effects of mutations from experimental measurements; used under additive model to predict spike phenotypes on the tree.
+ - [data/auspice_config](data/auspice_config): configuration for JSONs for auspice trees.
+ - [data/mask](data/mask): regions masked from alignments in tree building
+
+## Results
+All results are placed in `./results`, which is not tracked in this git repo.
+
+The final tree JSONs, which can be visualized by uploading to [https://auspice.us/](https://auspice.us/), are placed in [./auspice/](auspice).
+
+## Running the workflow
+Create the conda environment in [environment.yml](environment.yml):
 
 ```bash
 conda env create -f environment.yml
 ```
 
-## Running the workflow
+Activate the conda environment with
 
 ```bash
-snakemake --software-deployment-method conda -j1
+conda activate MERS-tree
+```
+
+and then run:
+
+```bash
+snakemake --software-deployment-method conda -j <n_cpus>
 ```
 
 ## Pipeline steps
@@ -29,6 +51,3 @@ snakemake --software-deployment-method conda -j1
 9. **Translate** – translate nucleotide mutations to amino acid mutations with `augur translate`.
 10. **Export** – export Auspice JSON with `augur export v2`.
 
-## Output
-
-Auspice JSONs are written to `auspice/MERS-tree_genome.json` and `auspice/MERS-tree_spike.json`.
