@@ -12,12 +12,14 @@ trees:
   genome:
     sequences: "results/sequences/genomes.fasta"
     reference_gb: "data/reference/genome.gb"
-    mask_bed: "data/mask/genome_mask.bed"
+    mask_bed: "data/mask/genome_mask.bed"  # sites to mask in alignment
+    max_reference_divergence: 0.1  # only keep sequences w <= divergence to reference
     title: "MERS-CoV genome phylogeny"
   spike:
     sequences: "results/sequences/spike_cds.fasta"
     reference_gb: "data/reference/spike.gb"
-    mask_bed: null
+    mask_bed: null  # sites to mask in alignment
+    max_reference_divergence: 0.1  # only keep sequences w <= divergence to reference
     title: "MERS-CoV spike phylogeny"
 
 auspice_prefix: "MERS-tree"

@@ -132,10 +132,29 @@ rule align:
         """
 
 
+rule divergence_filter:
+    """Filter sequences by divergence from reference."""
+    input:
+        alignment=rules.align.output.alignment,
+        metadata=rules.filter_sequences.output.metadata,
+        reference_gb=lambda wc: config["trees"][wc.tree]["reference_gb"],
+    output:
+        alignment="results/trees/{tree}/alignment_divfiltered.fasta",
+        metadata="results/trees/{tree}/metadata_divfiltered.tsv",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/divergence_filter_{tree}.txt",
+    params:
+        max_reference_divergence=lambda wc: config["trees"][wc.tree]["max_reference_divergence"],
+    script:
+        "scripts/divergence_filter.py"
+
+
 rule mask:
     """Mask sites in alignment (e.g., UTRs). Pass through if no mask_bed configured."""
     input:
-        alignment=rules.align.output.alignment,
+        alignment=rules.divergence_filter.output.alignment,
     output:
         alignment="results/trees/{tree}/alignment_masked.fasta",
     conda:
@@ -185,7 +204,7 @@ rule refine:
     input:
         tree=rules.tree.output.tree,
         alignment=rules.mask.output.alignment,
-        metadata=rules.filter_sequences.output.metadata,
+        metadata=rules.divergence_filter.output.metadata,
     output:
         tree="results/trees/{tree}/tree.nwk",
         node_data="results/trees/{tree}/branch_lengths.json",
@@ -265,7 +284,7 @@ rule export:
         branch_lengths=rules.refine.output.node_data,
         nt_muts=rules.ancestral.output.node_data,
         aa_muts=rules.translate.output.node_data,
-        metadata=rules.filter_sequences.output.metadata,
+        metadata=rules.divergence_filter.output.metadata,
         auspice_config="data/auspice_config/auspice_config.json",
         description="data/auspice_config/description.md",
     output:
