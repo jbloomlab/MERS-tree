@@ -7,19 +7,38 @@ min_genome_length: 29000  # approximate MERS-CoV genome length ~30kb; threshold 
 min_spike_length: 4000  # MERS-CoV spike CDS is ~4062 nt; drop shorter fragments
 max_ambiguous_frac: 0.05  # drop sequences with >1% ambiguous (non-ACTG) nucleotides
 
+# mutation effects used to map spike phenotypes on tree
+spike_mutation_effects: data/mutation_effects/spike_mutation_effects.tsv
+spike_phenotypes:  # phenotypes to map and name used on tree
+  entry in camel DPP4 cells: entry cDPP4 cells
+  escape from anti-RBD sera: anti-RBD sera escape
+
 # trees to build
 trees:
   genome:
     sequences: "results/sequences/genomes.fasta"
-    reference_gb: "data/reference/genome.gb"
+    reference_gb: "data/reference/genome.gb"  # reference sequence for alignment
     mask_bed: "data/mask/genome_mask.bed"  # sites to mask in alignment
     max_reference_divergence: 0.1  # only keep sequences w <= divergence to reference
-    title: "MERS-CoV genome phylogeny"
+    title: "MERS-CoV genome phylogeny annotated by spike phenotypes"
   spike:
     sequences: "results/sequences/spike_cds.fasta"
-    reference_gb: "data/reference/spike.gb"
+    reference_gb: "data/reference/spike.gb"  # reference sequence for allignment
     mask_bed: null  # sites to mask in alignment
     max_reference_divergence: 0.1  # only keep sequences w <= divergence to reference
-    title: "MERS-CoV spike phylogeny"
+    title: "MERS-CoV spike phylogeny annotated by spike phenotypes"
 
-auspice_prefix: "MERS-tree"
+spike_gene_name: S  # gene name in augur translate output for spike, used for mapping mutation effects
+
+phenotype_color_scale:  # viridis color scale
+  - "#440154"
+  - "#472d7b"
+  - "#3b528b"
+  - "#2c728e"
+  - "#21918c"
+  - "#28ae80"
+  - "#5ec962"
+  - "#addc30"
+  - "#fde725"
+
+auspice_prefix: "MERS-tree"  # prefix on final trees, should match repo name for Nextstrain Community builds

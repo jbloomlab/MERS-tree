@@ -291,6 +291,60 @@ rule translate:
         """
 
 
+rule score_mutation_effects:
+    """Score tree nodes based on per-mutation spike phenotype effects."""
+    input:
+        tree=rules.refine.output.tree,
+        aa_muts=rules.translate.output.node_data,
+        mutation_effects=config["spike_mutation_effects"],
+    output:
+        node_data="results/trees/{tree}/mutation_effects_scores.json",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/score_mutation_effects_{tree}.txt",
+    params:
+        spike_gene_name=config["spike_gene_name"],
+        phenotypes=list(config["spike_phenotypes"].keys()),
+        phenotype_names=list(config["spike_phenotypes"].values()),
+    shell:
+        """
+        python scripts/score_mutation_effects.py \
+            --tree-newick {input.tree} \
+            --aa-muts {input.aa_muts} \
+            --mutation-effects {input.mutation_effects} \
+            --spike-gene-name {params.spike_gene_name} \
+            --phenotypes {params.phenotypes:q} \
+            --phenotype-names {params.phenotype_names:q} \
+            --output {output.node_data} \
+            &> {log}
+        """
+
+
+rule generate_phenotype_auspice_config:
+    """Generate auspice config with color scales for phenotype scores."""
+    input:
+        node_data=rules.score_mutation_effects.output.node_data,
+    output:
+        auspice_config="results/trees/{tree}/auspice_config_phenotypes.json",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/generate_phenotype_auspice_config_{tree}.txt",
+    params:
+        phenotype_names=list(config["spike_phenotypes"].values()),
+        continuous_scale=config["phenotype_color_scale"],
+    shell:
+        """
+        python scripts/generate_phenotype_auspice_config.py \
+            --phenotypes {params.phenotype_names:q} \
+            --continuous-scale {params.continuous_scale:q} \
+            --node-data {input.node_data} \
+            --output {output.auspice_config} \
+            &> {log}
+        """
+
+
 rule export:
     """Export auspice JSON for visualization."""
     input:
@@ -298,8 +352,10 @@ rule export:
         branch_lengths=rules.refine.output.node_data,
         nt_muts=rules.ancestral.output.node_data,
         aa_muts=rules.translate.output.node_data,
+        mutation_effects_scores=rules.score_mutation_effects.output.node_data,
         metadata=rules.simplify_host.output.metadata,
         auspice_config="data/auspice_config/auspice_config.json",
+        phenotype_auspice_config=rules.generate_phenotype_auspice_config.output.auspice_config,
         description="data/auspice_config/description.md",
     output:
         auspice_json=os.path.join(
@@ -317,12 +373,14 @@ rule export:
         augur export v2 \
             --tree {input.tree} \
             --node-data {input.branch_lengths} {input.nt_muts} {input.aa_muts} \
+                {input.mutation_effects_scores} \
             --include-root-sequence-inline \
             --metadata {input.metadata} \
             --metadata-id-columns {params.strain_id} \
             --output {output.auspice_json} \
             --title {params.title} \
             --auspice-config {input.auspice_config} \
+                {input.phenotype_auspice_config} \
             --description {input.description} \
             &> {log}
         """
