@@ -151,6 +151,20 @@ rule divergence_filter:
         "scripts/divergence_filter.py"
 
 
+rule simplify_host:
+    """Simplify host metadata: 'Homo sapiens' -> 'human', 'Camelus*' -> 'camel'."""
+    input:
+        metadata=rules.divergence_filter.output.metadata,
+    output:
+        metadata="results/trees/{tree}/metadata_host_simplified.tsv",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/simplify_host_{tree}.txt",
+    script:
+        "scripts/simplify_host.py"
+
+
 rule mask:
     """Mask sites in alignment (e.g., UTRs). Pass through if no mask_bed configured."""
     input:
@@ -204,7 +218,7 @@ rule refine:
     input:
         tree=rules.tree.output.tree,
         alignment=rules.mask.output.alignment,
-        metadata=rules.divergence_filter.output.metadata,
+        metadata=rules.simplify_host.output.metadata,
     output:
         tree="results/trees/{tree}/tree.nwk",
         node_data="results/trees/{tree}/branch_lengths.json",
@@ -284,7 +298,7 @@ rule export:
         branch_lengths=rules.refine.output.node_data,
         nt_muts=rules.ancestral.output.node_data,
         aa_muts=rules.translate.output.node_data,
-        metadata=rules.divergence_filter.output.metadata,
+        metadata=rules.simplify_host.output.metadata,
         auspice_config="data/auspice_config/auspice_config.json",
         description="data/auspice_config/description.md",
     output:
