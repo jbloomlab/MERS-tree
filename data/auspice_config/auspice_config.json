@@ -1,4 +1,5 @@
 {
+  "build_url": "https://github.com/jbloomlab/MERS-tree",
   "maintainers": [
     {"name": "Jesse Bloom", "url": "https://jbloomlab.org/"}
   ],
