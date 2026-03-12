@@ -72,11 +72,15 @@ meta = pd.read_csv(raw_metadata_path, sep="\t", dtype=str)
 print(f"  Raw metadata rows: {len(meta)}")
 
 # Standardise column names to lowercase with underscores
-meta.columns = [c.strip().lower().replace("-", "_").replace(" ", "_") for c in meta.columns]
+meta.columns = [
+    c.strip().lower().replace("-", "_").replace(" ", "_") for c in meta.columns
+]
 
 # Ensure accession column exists
 if "accession" not in meta.columns:
-    raise ValueError(f"Expected 'accession' column in metadata. Got: {list(meta.columns)}")
+    raise ValueError(
+        f"Expected 'accession' column in metadata. Got: {list(meta.columns)}"
+    )
 
 # ---------------------------------------------------------------------------
 # 2. Read raw genome FASTA and classify by length
@@ -100,16 +104,25 @@ print("  Sequence length distribution:")
 for p in percentiles:
     print(f"    {p:5.1f}th percentile: {np.percentile(lengths, p):.0f} bp")
 
-full_genomes = {acc: rec for acc, rec in genome_by_acc.items() if len(rec.seq) >= min_length}
-partial_genomes = {acc: rec for acc, rec in genome_by_acc.items() if len(rec.seq) < min_length}
+full_genomes = {
+    acc: rec for acc, rec in genome_by_acc.items() if len(rec.seq) >= min_length
+}
+partial_genomes = {
+    acc: rec for acc, rec in genome_by_acc.items() if len(rec.seq) < min_length
+}
 print(f"  Full genomes (>= {min_length} bp): {len(full_genomes)}")
 print(f"  Partial sequences (< {min_length} bp): {len(partial_genomes)}")
 
 # Drop genomes with too many ambiguous nucleotides
-ambig_genomes = {acc for acc, rec in full_genomes.items()
-                 if ambiguous_frac(rec.seq) > max_ambiguous_frac}
+ambig_genomes = {
+    acc
+    for acc, rec in full_genomes.items()
+    if ambiguous_frac(rec.seq) > max_ambiguous_frac
+}
 if ambig_genomes:
-    print(f"  Dropping {len(ambig_genomes)} genomes with >{max_ambiguous_frac:.1%} ambiguous nucleotides")
+    print(
+        f"  Dropping {len(ambig_genomes)} genomes with >{max_ambiguous_frac:.1%} ambiguous nucleotides"
+    )
     for acc in ambig_genomes:
         del full_genomes[acc]
 print(f"  Full genomes after ambiguous filter: {len(full_genomes)}")
@@ -150,8 +163,14 @@ def extract_cds_name(description: str) -> str:
 
 # Names considered spike
 SPIKE_NAMES = {
-    "s", "s protein", "spike", "spike protein", "spike glycoprotein",
-    "spike glycoproteinein", "surface glycoprotein", "truncated s protein",
+    "s",
+    "s protein",
+    "spike",
+    "spike protein",
+    "spike glycoprotein",
+    "spike glycoproteinein",
+    "surface glycoprotein",
+    "truncated s protein",
 }
 
 cds_records = list(SeqIO.parse(raw_cds_path, "fasta"))
@@ -178,8 +197,10 @@ for name, count in sorted(non_spike_name_counts.items(), key=lambda x: -x[1]):
 print(f"\n  Accessions with spike CDS records: {len(spike_cds_by_acc)}")
 multi_spike_accs = {acc for acc, recs in spike_cds_by_acc.items() if len(recs) > 1}
 if multi_spike_accs:
-    print(f"  {len(multi_spike_accs)} accession(s) have multiple spike CDS fragments "
-          f"(keeping longest): {sorted(multi_spike_accs)}")
+    print(
+        f"  {len(multi_spike_accs)} accession(s) have multiple spike CDS fragments "
+        f"(keeping longest): {sorted(multi_spike_accs)}"
+    )
 
 s_cds_by_acc = {}
 for acc, recs in spike_cds_by_acc.items():
@@ -198,18 +219,27 @@ for p in percentiles:
     print(f"    {p:5.1f}th percentile: {np.percentile(spike_lengths, p):.0f} nt")
 
 # Drop spike CDSs shorter than min_spike_length
-short_spikes = {acc for acc, rec in s_cds_by_acc.items() if len(rec.seq) < min_spike_length}
+short_spikes = {
+    acc for acc, rec in s_cds_by_acc.items() if len(rec.seq) < min_spike_length
+}
 if short_spikes:
-    print(f"  Dropping {len(short_spikes)} spike CDS shorter than {min_spike_length} nt")
+    print(
+        f"  Dropping {len(short_spikes)} spike CDS shorter than {min_spike_length} nt"
+    )
     for acc in short_spikes:
         del s_cds_by_acc[acc]
 print(f"  Spike CDS sequences after length filter: {len(s_cds_by_acc)}")
 
 # Drop spike CDSs with too many ambiguous nucleotides
-ambig_spikes = {acc for acc, rec in s_cds_by_acc.items()
-                if ambiguous_frac(rec.seq) > max_ambiguous_frac}
+ambig_spikes = {
+    acc
+    for acc, rec in s_cds_by_acc.items()
+    if ambiguous_frac(rec.seq) > max_ambiguous_frac
+}
 if ambig_spikes:
-    print(f"  Dropping {len(ambig_spikes)} spike CDS with >{max_ambiguous_frac:.1%} ambiguous nucleotides")
+    print(
+        f"  Dropping {len(ambig_spikes)} spike CDS with >{max_ambiguous_frac:.1%} ambiguous nucleotides"
+    )
     for acc in ambig_spikes:
         del s_cds_by_acc[acc]
 print(f"  Spike CDS sequences after ambiguous filter: {len(s_cds_by_acc)}")
@@ -221,7 +251,9 @@ print("Cleaning metadata...")
 
 # Standardise date format (keep only YYYY, YYYY-MM, or YYYY-MM-DD)
 if "isolate_collection_date" in meta.columns:
-    meta["isolate_collection_date"] = meta["isolate_collection_date"].fillna("").str.strip()
+    meta["isolate_collection_date"] = (
+        meta["isolate_collection_date"].fillna("").str.strip()
+    )
 
 # Standardise host names
 if "host_name" in meta.columns:
@@ -263,7 +295,11 @@ download_date = date.today().isoformat()
 host_counts = Counter(meta.get("host_name", pd.Series(dtype=str)).fillna("unknown"))
 
 # Geographic breakdown
-geo_col = "geographic_region" if "geographic_region" in meta.columns else "geographic_location"
+geo_col = (
+    "geographic_region"
+    if "geographic_region" in meta.columns
+    else "geographic_location"
+)
 geo_counts = Counter(meta.get(geo_col, pd.Series(dtype=str)).fillna("unknown"))
 
 # Lab-passaged count

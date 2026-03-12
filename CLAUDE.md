@@ -2,11 +2,14 @@
 
 ## Project structure
 - `Snakefile` – Snakemake workflow
-- `config.yaml` – pipeline configuration (taxon ID, tree definitions, thresholds)
+- `config.yaml` – pipeline configuration (taxon ID, tree definitions, thresholds, phenotype settings)
 - `environment.yml` – conda environment (`MERS-tree`)
+- `pyproject.toml` – project metadata and ruff configuration
 - `scripts/` – Python scripts called by Snakemake rules
 - `data/reference/` – GenBank reference files (genome.gb, spike.gb)
+- `data/mutation_effects/` – spike mutation effects TSV (columns: site, wildtype, mutant, phenotype, effect)
 - `data/auspice_config/` – Auspice configuration and description
+- `data/mask/` – BED files for masking alignment regions
 - `results/` – all pipeline outputs (gitignored)
 - `auspice/` – exported Auspice JSONs for Nextstrain visualization
 
@@ -24,3 +27,19 @@ snakemake --software-deployment-method conda -j1
 - No outgroups currently — trees use augur refine timetree with midpoint rooting.
 - augur commands accept GenBank files directly (no GFF3 needed).
 - `augur translate` reads all CDS features from GenBank when `--genes` is omitted.
+- Spike phenotype effects (entry, escape) are scored as additive sums of per-mutation effects and displayed as colorings on both trees.
+- The mutation effects TSV has no `protein` column — the spike gene name (`S`) is provided via config and added internally by `score_mutation_effects.py`.
+- Both genome and spike trees use the same global `spike_mutation_effects` and `spike_phenotypes` config.
+- For genome trees, only spike gene mutations are used for phenotype scoring (other genes are ignored).
+
+## Maintenance instructions
+- **Keep CLAUDE.md and README.md updated** when adding rules, scripts, config fields, or changing the pipeline structure.
+- **Fail fast**: scripts should validate inputs early and raise clear errors on unexpected data. Prefer assertions and explicit `ValueError` over silent fallbacks.
+- **Lint and format before committing**:
+  ```bash
+  ruff check scripts/
+  snakemake --lint
+  black scripts/
+  snakefmt Snakefile
+  ```
+  All tools are in the `MERS-tree` conda environment. `ruff` is configured in `pyproject.toml` with `snakemake` as a builtin (so `F821` is suppressed for `script:` rules). The only expected `snakemake --lint` warning is about the hardcoded `raw_dir` param in `extract_raw_data` — this is fine.

@@ -157,8 +157,11 @@ def main():
     parser.add_argument("--tree-newick", required=True)
     parser.add_argument("--aa-muts", required=True)
     parser.add_argument("--mutation-effects", required=True)
-    parser.add_argument("--spike-gene-name", required=True,
-                        help="Gene name for spike in augur translate output (e.g., S)")
+    parser.add_argument(
+        "--spike-gene-name",
+        required=True,
+        help="Gene name for spike in augur translate output (e.g., S)",
+    )
     parser.add_argument("--phenotypes", required=True, nargs="+")
     parser.add_argument("--phenotype-names", required=True, nargs="+")
     parser.add_argument("--output", required=True)

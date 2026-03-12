@@ -85,7 +85,9 @@ print(f"      max: {div_values_finite.max():.6f}")
 # ---------------------------------------------------------------------------
 if max_divergence is not None:
     n_before = len(alignment)
-    drop_accs = {acc for acc, d in divergences.items() if d > max_divergence or np.isnan(d)}
+    drop_accs = {
+        acc for acc, d in divergences.items() if d > max_divergence or np.isnan(d)
+    }
     print(f"\n  Filtering sequences with divergence > {max_divergence}")
     print(f"  Dropping {len(drop_accs)} of {n_before} sequences")
     for acc in drop_accs:

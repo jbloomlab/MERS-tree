@@ -45,9 +45,13 @@ snakemake --software-deployment-method conda -j <n_cpus>
 3. **Parse and organize** – filter full-length genomes, extract S CDS, clean metadata, and generate a summary report.
 4. **Filter sequences** – remove lab-passaged sequences and those without collection dates.
 5. **Align** – align sequences with `augur align` against GenBank reference.
-6. **Tree** – infer maximum-likelihood tree with `augur tree` (IQ-TREE).
-7. **Refine** – build timetree with `augur refine`.
-8. **Ancestral** – infer ancestral nucleotide sequences with `augur ancestral`.
-9. **Translate** – translate nucleotide mutations to amino acid mutations with `augur translate`.
-10. **Export** – export Auspice JSON with `augur export v2`.
-
+6. **Divergence filter** – remove sequences with excessive divergence from the reference.
+7. **Simplify host** – simplify host metadata (e.g., "Homo sapiens" to "human", "Camelus" to "camel").
+8. **Mask** – mask specified alignment regions (e.g., UTRs) using BED file; pass through if none configured.
+9. **Tree** – infer maximum-likelihood tree with `augur tree` (IQ-TREE).
+10. **Refine** – build timetree with `augur refine`.
+11. **Ancestral** – infer ancestral nucleotide sequences with `augur ancestral`.
+12. **Translate** – translate nucleotide mutations to amino acid mutations with `augur translate`.
+13. **Score mutation effects** – compute cumulative spike amino acid mutations from root to each node and score each phenotype (e.g., entry, escape) as additive sums of per-mutation effects.
+14. **Generate phenotype auspice config** – create auspice color scale configuration for phenotype scores.
+15. **Export** – export Auspice JSON with `augur export v2`, including phenotype colorings.

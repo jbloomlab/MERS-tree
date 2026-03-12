@@ -3,6 +3,7 @@
 import os
 import shlex
 
+
 configfile: "config.yaml"
 
 
@@ -146,7 +147,9 @@ rule divergence_filter:
     log:
         "results/logs/divergence_filter_{tree}.txt",
     params:
-        max_reference_divergence=lambda wc: config["trees"][wc.tree]["max_reference_divergence"],
+        max_reference_divergence=lambda wc: config["trees"][wc.tree][
+            "max_reference_divergence"
+        ],
     script:
         "scripts/divergence_filter.py"
 
@@ -358,9 +361,7 @@ rule export:
         phenotype_auspice_config=rules.generate_phenotype_auspice_config.output.auspice_config,
         description="data/auspice_config/description.md",
     output:
-        auspice_json=os.path.join(
-            "auspice", config["auspice_prefix"] + "_{tree}.json"
-        ),
+        auspice_json=os.path.join("auspice", config["auspice_prefix"] + "_{tree}.json"),
     conda:
         "environment.yml"
     log:

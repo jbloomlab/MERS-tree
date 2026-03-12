@@ -37,7 +37,9 @@ def simplify_host(h):
 
 
 meta["host"] = meta["host"].map(simplify_host)
-print(f"  Host counts after simplification:\n{meta['host'].value_counts(dropna=False).to_string()}")
+print(
+    f"  Host counts after simplification:\n{meta['host'].value_counts(dropna=False).to_string()}"
+)
 
 # ---------------------------------------------------------------------------
 # Write output
