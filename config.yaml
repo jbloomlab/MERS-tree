@@ -10,7 +10,7 @@ max_ambiguous_frac: 0.05  # drop sequences with >1% ambiguous (non-ACTG) nucleot
 # mutation effects used to map spike phenotypes on tree
 spike_mutation_effects: data/mutation_effects/spike_mutation_effects.tsv
 spike_phenotypes:  # phenotypes to map and name used on tree
-  entry in camel DPP4 cells: entry cDPP4 cells
+  camel DPP4 binding: cDPP4 binding
   escape from anti-RBD sera: anti-RBD sera escape
 
 # trees to build

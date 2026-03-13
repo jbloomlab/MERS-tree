@@ -6,13 +6,14 @@ import pandas as pd
 
 # columns to keep and how to rename them
 columns = {
-    "RBD-I53-50 sera escape escape": "escape from anti-RBD sera",
-    "entry in camel DPP4 cells": "entry in camel DPP4 cells",
+    "RBD-I53-50 sera escape": "escape from anti-RBD sera",
+    "camel DPP4 binding escape": "camel DPP4 binding",
 }
 
 # get the formatted TSV of mutation effects
+# from this repo
 df = (
-    pd.read_csv("sera_escape.csv")
+    pd.read_csv("../../../../2025/MERS-Spike-EMC2012-DMS/results/summaries/sera_escape_and_DPP4_binding.csv")
     .rename(columns=columns)
     .melt(
         id_vars=["site", "wildtype", "mutant"],
