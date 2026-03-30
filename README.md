@@ -13,6 +13,8 @@ That configuration points to some input data, which are in [./data/](data):
  - [data/mutation_effects](data/mutation_effects): effects of mutations from experimental measurements; used under additive model to predict spike phenotypes on the tree.
  - [data/auspice_config](data/auspice_config): configuration for JSONs for auspice trees.
  - [data/mask](data/mask): regions masked from alignments in tree building
+ - [data/accession_annotations/](data/accession_annotations/): additional annotations for specific accessions:
+   + [data/accession_annotations/outbreak_accessions.tsv](data/accession_annotations/outbreak_accessions.tsv): annotates accessions that are part of the 2014 Jeddah outbreak or 2015 South Korea outbreak (or direct exports from these outbreaks to other locations).
 
 ## Results
 All results are placed in `./results`, which is not tracked in this git repo.
@@ -47,11 +49,13 @@ snakemake --software-deployment-method conda -j <n_cpus>
 5. **Align** – align sequences with `augur align` against GenBank reference.
 6. **Divergence filter** – remove sequences with excessive divergence from the reference.
 7. **Simplify host** – simplify host metadata (e.g., "Homo sapiens" to "human", "Camelus" to "camel").
-8. **Mask** – mask specified alignment regions (e.g., UTRs) using BED file; pass through if none configured.
-9. **Tree** – infer maximum-likelihood tree with `augur tree` (IQ-TREE).
-10. **Refine** – build timetree with `augur refine`.
-11. **Ancestral** – infer ancestral nucleotide sequences with `augur ancestral`.
-12. **Translate** – translate nucleotide mutations to amino acid mutations with `augur translate`.
-13. **Score mutation effects** – compute cumulative spike amino acid mutations from root to each node and score each phenotype (e.g., entry, escape) as additive sums of per-mutation effects.
-14. **Generate phenotype auspice config** – create auspice color scale configuration for phenotype scores.
-15. **Export** – export Auspice JSON with `augur export v2`, including phenotype colorings.
+8. **Annotate accessions** – add per-accession annotations (e.g., outbreak labels) from external TSVs configured in `accession_annotations`; writes a summary of matched/unmatched accessions.
+9. **Mask** – mask specified alignment regions (e.g., UTRs) using BED file; pass through if none configured.
+10. **Tree** – infer maximum-likelihood tree with `augur tree` (IQ-TREE).
+11. **Refine** – build timetree with `augur refine`.
+12. **Ancestral** – infer ancestral nucleotide sequences with `augur ancestral`.
+13. **Translate** – translate nucleotide mutations to amino acid mutations with `augur translate`.
+14. **Score mutation effects** – compute cumulative spike amino acid mutations from root to each node and score each phenotype (e.g., entry, escape) as additive sums of per-mutation effects.
+15. **Generate phenotype auspice config** – create auspice color scale configuration for phenotype scores.
+16. **Generate annotation auspice config** – create auspice categorical coloring configuration for accession annotations.
+17. **Export** – export Auspice JSON with `augur export v2`, including phenotype and annotation colorings.

@@ -13,6 +13,12 @@ spike_phenotypes:  # phenotypes to map and name used on tree
   camel DPP4 binding: cDPP4 binding
   escape from anti-RBD sera: anti-RBD sera escape
 
+# additional annotations for each accession
+accession_annotations:
+  outbreak:
+    tsv: data/accession_annotations/outbreak_accessions.tsv
+    annotation_name: outbreak
+
 # trees to build
 trees:
   genome:

@@ -168,6 +168,26 @@ rule simplify_host:
         "scripts/simplify_host.py"
 
 
+rule annotate_accessions:
+    """Add per-accession annotations (e.g., outbreak) to metadata from external TSVs."""
+    input:
+        metadata=rules.simplify_host.output.metadata,
+        annotation_tsvs=[
+            v["tsv"] for v in (config.get("accession_annotations") or {}).values()
+        ],
+    output:
+        metadata="results/trees/{tree}/metadata_annotated.tsv",
+        summary="results/trees/{tree}/annotation_accessions_summary.txt",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/annotate_accessions_{tree}.txt",
+    params:
+        annotations_config=config.get("accession_annotations") or {},
+    script:
+        "scripts/annotate_accessions.py"
+
+
 rule mask:
     """Mask sites in alignment (e.g., UTRs). Pass through if no mask_bed configured."""
     input:
@@ -348,6 +368,23 @@ rule generate_phenotype_auspice_config:
         """
 
 
+rule generate_annotation_auspice_config:
+    """Generate auspice config with categorical colorings for accession annotations."""
+    output:
+        auspice_config="results/trees/{tree}/auspice_config_annotations.json",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/generate_annotation_auspice_config_{tree}.txt",
+    params:
+        annotation_names=[
+            v["annotation_name"]
+            for v in (config.get("accession_annotations") or {}).values()
+        ],
+    script:
+        "scripts/generate_annotation_auspice_config.py"
+
+
 rule export:
     """Export auspice JSON for visualization."""
     input:
@@ -356,9 +393,10 @@ rule export:
         nt_muts=rules.ancestral.output.node_data,
         aa_muts=rules.translate.output.node_data,
         mutation_effects_scores=rules.score_mutation_effects.output.node_data,
-        metadata=rules.simplify_host.output.metadata,
+        metadata=rules.annotate_accessions.output.metadata,
         auspice_config="data/auspice_config/auspice_config.json",
         phenotype_auspice_config=rules.generate_phenotype_auspice_config.output.auspice_config,
+        annotation_auspice_config=rules.generate_annotation_auspice_config.output.auspice_config,
         description="data/auspice_config/description.md",
     output:
         auspice_json=os.path.join("auspice", config["auspice_prefix"] + "_{tree}.json"),
@@ -382,6 +420,7 @@ rule export:
             --title {params.title} \
             --auspice-config {input.auspice_config} \
                 {input.phenotype_auspice_config} \
+                {input.annotation_auspice_config} \
             --description {input.description} \
             &> {log}
         """
