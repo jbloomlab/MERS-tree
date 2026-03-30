@@ -168,10 +168,24 @@ rule simplify_host:
         "scripts/simplify_host.py"
 
 
+rule add_country:
+    """Add country column derived from location (split at colon)."""
+    input:
+        metadata=rules.simplify_host.output.metadata,
+    output:
+        metadata="results/trees/{tree}/metadata_with_country.tsv",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/add_country_{tree}.txt",
+    script:
+        "scripts/add_country.py"
+
+
 rule annotate_accessions:
     """Add per-accession annotations (e.g., outbreak) to metadata from external TSVs."""
     input:
-        metadata=rules.simplify_host.output.metadata,
+        metadata=rules.add_country.output.metadata,
         annotation_tsvs=[
             v["tsv"] for v in (config.get("accession_annotations") or {}).values()
         ],
@@ -419,8 +433,8 @@ rule export:
             --output {output.auspice_json} \
             --title {params.title} \
             --auspice-config {input.auspice_config} \
-                {input.phenotype_auspice_config} \
                 {input.annotation_auspice_config} \
+                {input.phenotype_auspice_config} \
             --description {input.description} \
             &> {log}
         """

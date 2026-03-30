@@ -29,6 +29,11 @@
       "key": "region",
       "title": "Region",
       "type": "categorical"
+    },
+    {
+      "key": "country",
+      "title": "Country",
+      "type": "categorical"
     }
   ],
   "metadata_columns": [
@@ -46,6 +51,7 @@
   },
   "filters": [
     "host",
-    "region"
+    "region",
+    "country"
   ]
 }

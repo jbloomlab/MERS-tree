@@ -32,6 +32,7 @@ snakemake --software-deployment-method conda -j1
 - The mutation effects TSV has no `protein` column — the spike gene name (`S`) is provided via config and added internally by `score_mutation_effects.py`.
 - Both genome and spike trees use the same global `spike_mutation_effects` and `spike_phenotypes` config.
 - For genome trees, only spike gene mutations are used for phenotype scoring (other genes are ignored).
+- The `add_country` rule derives a `country` column from `location` by splitting at `:` and taking the leading value.
 - `accession_annotations` in config maps annotation names to TSVs; each TSV must have `accession` and `annotation_name` columns. Accession matching ignores version suffixes (e.g., `.1`). Set to `null` or `{}` to skip.
 - Annotation columns are added to metadata and exported as categorical color-by options in Auspice.
 
