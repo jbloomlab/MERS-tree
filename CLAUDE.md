@@ -35,6 +35,15 @@ snakemake --software-deployment-method conda -j1
 - The `add_country` rule derives a `country` column from `location` by splitting at `:` and taking the leading value.
 - `accession_annotations` in config maps annotation names to TSVs; each TSV must have `accession` and `annotation_name` columns. Accession matching ignores version suffixes (e.g., `.1`). Set to `null` or `{}` to skip.
 - Annotation columns are added to metadata and exported as categorical color-by options in Auspice.
+- `remove_multi_accessions` per tree config: path to a TSV with `representative_accession` and `other_accessions` columns, or `false` to skip. When set, removes duplicate accessions from the same subject, keeping the representative (or first available other if representative is absent).
+
+### Conditional pipeline steps
+- When a pipeline step is optional based on config (e.g., `mask`, `remove_multi_accessions`, `annotate_accessions`), use this pattern:
+  - The config file must be a proper Snakemake `input` (not `params`) so changes to it trigger re-runs.
+  - The conditional rule only runs when the config value is truthy.
+  - Downstream rules use inline conditional lambdas to select the right upstream output, e.g.: `lambda wc: "path_a" if config["trees"][wc.tree]["some_flag"] else "path_b"`.
+  - **Never** pass optional input files as `params` — Snakemake won't track them as dependencies and won't re-run when they change.
+- Use direct key access (`config["key"]`) for config keys that are expected to exist, not `.get()`. This ensures a clear `KeyError` if a required key is missing rather than a silent `None`.
 
 ## Maintenance instructions
 - **Keep CLAUDE.md and README.md updated** when adding rules, scripts, config fields, or changing the pipeline structure.

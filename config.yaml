@@ -21,18 +21,26 @@ accession_annotations:
 
 # trees to build
 trees:
-  genome:
+  genome-all: &genome-all
     sequences: "results/sequences/genomes.fasta"
     reference_gb: "data/reference/genome.gb"  # reference sequence for alignment
     mask_bed: "data/mask/genome_mask.bed"  # sites to mask in alignment
     max_reference_divergence: 0.1  # only keep sequences w <= divergence to reference
     title: "MERS-CoV genome phylogeny annotated by spike phenotypes"
-  spike:
+    remove_multi_accessions: false
+  spike-all: &spike-all
     sequences: "results/sequences/spike_cds.fasta"
     reference_gb: "data/reference/spike.gb"  # reference sequence for allignment
     mask_bed: null  # sites to mask in alignment
     max_reference_divergence: 0.1  # only keep sequences w <= divergence to reference
     title: "MERS-CoV spike phylogeny annotated by spike phenotypes"
+    remove_multi_accessions: false
+  genome-unique:
+    <<: *genome-all
+    remove_multi_accessions: data/accession_annotations/multi_subject_accessions.tsv
+  spike-unique:
+    <<: *spike-all
+    remove_multi_accessions: data/accession_annotations/multi_subject_accessions.tsv
 
 spike_gene_name: S  # gene name in augur translate output for spike, used for mapping mutation effects
 

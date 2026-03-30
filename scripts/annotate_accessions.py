@@ -32,13 +32,10 @@ print(f"  Rows: {len(meta)}")
 summary_lines = []
 
 if not annotations_config:
-    print("No accession annotations configured; passing metadata through unchanged.")
-    summary_lines.append("No accession annotations configured.")
-    meta.to_csv(out_metadata_path, sep="\t", index=False)
-    with open(summary_path, "w") as f:
-        f.write("\n".join(summary_lines) + "\n")
-    print("Done.")
-    sys.exit(0)
+    raise ValueError(
+        "annotate_accessions rule should not run when accession_annotations "
+        "is empty. Check Snakefile conditional logic."
+    )
 
 # ---------------------------------------------------------------------------
 # Create version-stripped accession for matching

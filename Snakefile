@@ -108,10 +108,33 @@ rule filter_sequences:
         "scripts/filter_sequences.py"
 
 
+rule remove_multi_accessions:
+    """Remove duplicate accessions when multiple sequences come from one subject."""
+    input:
+        sequences=rules.filter_sequences.output.sequences,
+        metadata=rules.filter_sequences.output.metadata,
+        multi_accessions_tsv=lambda wc: config["trees"][wc.tree][
+            "remove_multi_accessions"
+        ],
+    output:
+        sequences="results/trees/{tree}/sequences_multi_filtered.fasta",
+        metadata="results/trees/{tree}/metadata_multi_filtered.tsv",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/remove_multi_accessions_{tree}.txt",
+    script:
+        "scripts/remove_multi_accessions.py"
+
+
 rule align:
     """Align sequences using augur align."""
     input:
-        sequences=rules.filter_sequences.output.sequences,
+        sequences=lambda wc: (
+            f"results/trees/{wc.tree}/sequences_multi_filtered.fasta"
+            if config["trees"][wc.tree]["remove_multi_accessions"]
+            else f"results/trees/{wc.tree}/sequences_filtered.fasta"
+        ),
         reference_sequence=lambda wc: config["trees"][wc.tree]["reference_gb"],
     output:
         alignment="results/trees/{tree}/alignment.fasta",
@@ -137,7 +160,11 @@ rule divergence_filter:
     """Filter sequences by divergence from reference."""
     input:
         alignment=rules.align.output.alignment,
-        metadata=rules.filter_sequences.output.metadata,
+        metadata=lambda wc: (
+            f"results/trees/{wc.tree}/metadata_multi_filtered.tsv"
+            if config["trees"][wc.tree]["remove_multi_accessions"]
+            else f"results/trees/{wc.tree}/metadata_filtered.tsv"
+        ),
         reference_gb=lambda wc: config["trees"][wc.tree]["reference_gb"],
     output:
         alignment="results/trees/{tree}/alignment_divfiltered.fasta",
@@ -187,7 +214,7 @@ rule annotate_accessions:
     input:
         metadata=rules.add_country.output.metadata,
         annotation_tsvs=[
-            v["tsv"] for v in (config.get("accession_annotations") or {}).values()
+            v["tsv"] for v in (config["accession_annotations"] or {}).values()
         ],
     output:
         metadata="results/trees/{tree}/metadata_annotated.tsv",
@@ -197,41 +224,40 @@ rule annotate_accessions:
     log:
         "results/logs/annotate_accessions_{tree}.txt",
     params:
-        annotations_config=config.get("accession_annotations") or {},
+        annotations_config=config["accession_annotations"] or {},
     script:
         "scripts/annotate_accessions.py"
 
 
 rule mask:
-    """Mask sites in alignment (e.g., UTRs). Pass through if no mask_bed configured."""
+    """Mask sites in alignment (e.g., UTRs)."""
     input:
         alignment=rules.divergence_filter.output.alignment,
+        mask_bed=lambda wc: config["trees"][wc.tree]["mask_bed"],
     output:
         alignment="results/trees/{tree}/alignment_masked.fasta",
     conda:
         "environment.yml"
     log:
         "results/logs/mask_{tree}.txt",
-    params:
-        mask_bed=lambda wc: config["trees"][wc.tree]["mask_bed"] or "",
     shell:
         """
-        if [ -n "{params.mask_bed}" ]; then
-            augur mask \
-                --sequences {input.alignment} \
-                --mask {params.mask_bed} \
-                --output {output.alignment} \
-                &> {log}
-        else
-            cp {input.alignment} {output.alignment} &> {log}
-        fi
+        augur mask \
+            --sequences {input.alignment} \
+            --mask {input.mask_bed} \
+            --output {output.alignment} \
+            &> {log}
         """
 
 
 rule tree:
     """Infer tree using augur tree."""
     input:
-        alignment=rules.mask.output.alignment,
+        alignment=lambda wc: (
+            f"results/trees/{wc.tree}/alignment_masked.fasta"
+            if config["trees"][wc.tree]["mask_bed"]
+            else f"results/trees/{wc.tree}/alignment_divfiltered.fasta"
+        ),
     output:
         tree="results/trees/{tree}/tree_raw.nwk",
     threads: 4
@@ -254,7 +280,11 @@ rule refine:
     """Refine the tree using augur refine."""
     input:
         tree=rules.tree.output.tree,
-        alignment=rules.mask.output.alignment,
+        alignment=lambda wc: (
+            f"results/trees/{wc.tree}/alignment_masked.fasta"
+            if config["trees"][wc.tree]["mask_bed"]
+            else f"results/trees/{wc.tree}/alignment_divfiltered.fasta"
+        ),
         metadata=rules.simplify_host.output.metadata,
     output:
         tree="results/trees/{tree}/tree.nwk",
@@ -285,7 +315,11 @@ rule ancestral:
     """Infer ancestral nucleotide sequences."""
     input:
         tree=rules.refine.output.tree,
-        alignment=rules.mask.output.alignment,
+        alignment=lambda wc: (
+            f"results/trees/{wc.tree}/alignment_masked.fasta"
+            if config["trees"][wc.tree]["mask_bed"]
+            else f"results/trees/{wc.tree}/alignment_divfiltered.fasta"
+        ),
         root_sequence=lambda wc: config["trees"][wc.tree]["reference_gb"],
     output:
         node_data="results/trees/{tree}/nt_muts.json",
@@ -393,7 +427,7 @@ rule generate_annotation_auspice_config:
     params:
         annotation_names=[
             v["annotation_name"]
-            for v in (config.get("accession_annotations") or {}).values()
+            for v in (config["accession_annotations"] or {}).values()
         ],
     script:
         "scripts/generate_annotation_auspice_config.py"
@@ -407,7 +441,11 @@ rule export:
         nt_muts=rules.ancestral.output.node_data,
         aa_muts=rules.translate.output.node_data,
         mutation_effects_scores=rules.score_mutation_effects.output.node_data,
-        metadata=rules.annotate_accessions.output.metadata,
+        metadata=lambda wc: (
+            f"results/trees/{wc.tree}/metadata_annotated.tsv"
+            if config["accession_annotations"]
+            else f"results/trees/{wc.tree}/metadata_with_country.tsv"
+        ),
         auspice_config="data/auspice_config/auspice_config.json",
         phenotype_auspice_config=rules.generate_phenotype_auspice_config.output.auspice_config,
         annotation_auspice_config=rules.generate_annotation_auspice_config.output.auspice_config,
