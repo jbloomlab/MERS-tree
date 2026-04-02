@@ -18,6 +18,9 @@ accession_annotations:
   outbreak:
     tsv: data/accession_annotations/outbreak_accessions.tsv
     annotation_name: outbreak
+  experimental_group:
+    tsv: data/accession_annotations/experimental_validation_accessions.tsv
+    annotation_name: experimental_group
 
 # trees to build
 trees:

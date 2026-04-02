@@ -15,6 +15,7 @@ That configuration points to some input data, which are in [./data/](data):
  - [data/mask](data/mask): regions masked from alignments in tree building
  - [data/accession_annotations/](data/accession_annotations/): additional annotations for specific accessions:
    + [data/accession_annotations/outbreak_accessions.tsv](data/accession_annotations/outbreak_accessions.tsv): annotates accessions that are part of the 2014 Jeddah outbreak or 2015 South Korea outbreak (or direct exports from these outbreaks to other locations).
+   + [data/accession_annotations/experimental_validation_accessions.tsv](data/accession_annotations/experimental_validation_accessions.tsv): annotates accessions chosen for experimental validations.
    + [data/accession_annotations/multi_subject_accessions.tsv](data/accession_annotations/multi_subject_accessions.tsv): file specifying when there are multiple accessions for a single subject (human or camel) that picks one representative one and marks the others as duplicates. This was assembled manually using rationale in the *notes* column.
 
 ## Results

@@ -69,7 +69,8 @@ for key, ann_cfg in annotations_config.items():
         )
 
     # Build lookup: bare accession -> annotation value
-    ann_lookup = ann.set_index("accession")[col_name]
+    ann["_accession_bare"] = ann["accession"].str.replace(r"\.\d+$", "", regex=True)
+    ann_lookup = ann.set_index("_accession_bare")[col_name]
     if ann_lookup.index.duplicated().any():
         dupes = (
             ann_lookup.index[ann_lookup.index.duplicated(keep=False)].unique().tolist()
