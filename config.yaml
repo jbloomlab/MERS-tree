@@ -59,3 +59,9 @@ phenotype_color_scale:  # viridis color scale
   - "#fde725"
 
 auspice_prefix: "MERS-tree"  # prefix on final trees, should match repo name for Nextstrain Community builds
+
+# spikes to write to file with sequences for experimental validations
+experimental_validation_spikes:
+  strains_to_include: data/accession_annotations/experimental_validation_accessions.tsv
+  output_tsv: results/experimental_validation_spikes/experimental_validation_spikes.tsv
+  report_muts_from: JX869059.2

@@ -13,6 +13,7 @@ rule all:
             os.path.join("auspice", config["auspice_prefix"] + "_{tree}.json"),
             tree=config["trees"],
         ),
+        config["experimental_validation_spikes"]["output_tsv"],
 
 
 rule download_mers_sequences:
@@ -476,3 +477,22 @@ rule export:
             --description {input.description} \
             &> {log}
         """
+
+
+rule experimental_validation_spikes:
+    """Extract spike protein sequences and mutations for experimental validation strains."""
+    input:
+        strains_to_include=config["experimental_validation_spikes"][
+            "strains_to_include"
+        ],
+        spike_cds="results/sequences/spike_cds.fasta",
+    output:
+        tsv=config["experimental_validation_spikes"]["output_tsv"],
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/experimental_validation_spikes.txt",
+    params:
+        report_muts_from=config["experimental_validation_spikes"]["report_muts_from"],
+    script:
+        "scripts/experimental_validation_spikes.py"

@@ -63,3 +63,4 @@ snakemake --software-deployment-method conda -j <n_cpus>
 17. **Generate phenotype auspice config** – create auspice color scale configuration for phenotype scores.
 18. **Generate annotation auspice config** – create auspice categorical coloring configuration for accession annotations.
 19. **Export** – export Auspice JSON with `augur export v2`, including phenotype and annotation colorings.
+20. **Experimental validation spikes** – translate spike CDS sequences for selected strains to protein, compute mutations relative to a reference accession, and write a TSV with protein sequences and mutation annotations.

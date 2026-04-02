@@ -36,6 +36,7 @@ snakemake --software-deployment-method conda -j1
 - `accession_annotations` in config maps annotation names to TSVs; each TSV must have `accession` and `annotation_name` columns. Accession matching ignores version suffixes (e.g., `.1`). Set to `null` or `{}` to skip.
 - Annotation columns are added to metadata and exported as categorical color-by options in Auspice.
 - `remove_multi_accessions` per tree config: path to a TSV with `representative_accession` and `other_accessions` columns, or `false` to skip. When set, removes duplicate accessions from the same subject, keeping the representative (or first available other if representative is absent).
+- `experimental_validation_spikes` in config: specifies a `strains_to_include` TSV (must have `accession` column), an `output_tsv` path, and a `report_muts_from` accession. The `experimental_validation_spikes` rule translates spike CDS sequences to protein, checks all are the same length as the reference, computes mutations (e.g., `Q833R`), and writes a TSV with `spike_mutations` and `spike_protein_sequence` columns added.
 
 ### Conditional pipeline steps
 - When a pipeline step is optional based on config (e.g., `mask`, `remove_multi_accessions`, `annotate_accessions`), use this pattern:
