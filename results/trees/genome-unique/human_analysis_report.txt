@@ -65,6 +65,17 @@ other-CDS:   aa:syn  human 0.813,  non-human 0.727;  OR 1.12 (95% CI 0.99–1.27
 Interaction (S vs. other × human vs. non-human), logistic regression LRT:
   ratio of odds ratios = 1.53 (95% CI 1.15–2.04), p = 0.00319
 
+--- Spike mutation effect distribution (occurrence-weighted) ---
+
+Each branch×mutation pair counted once; mutations with no measured effect excluded.
+
+phenotype             branch_type  n mutations  n occurrences     p25  median    p75
+--------------------  -----------  -----------  -------------  ------  ------  -----
+cDPP4 binding               human          112            137  -0.351  -0.097  0.076
+cDPP4 binding           non-human          173            270  -0.215   0.008  0.204
+anti-RBD sera escape        human          113            138  -0.032   0.011  0.127
+anti-RBD sera escape    non-human          172            263  -0.096  -0.001  0.070
+
 --- Spike amino-acid mutations ---
 
 S aa mutation  human  non-human  total  cDPP4 binding  anti-RBD sera escape

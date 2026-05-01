@@ -18,6 +18,17 @@ aa:syn ratios — H2H: 1.424,  non-H2H: 0.611
 odds ratio (H2H aa vs. non-H2H aa | coding): 2.33 (95% CI 1.64–3.33)
 Fisher exact p = 1e-06
 
+--- Spike mutation effect distribution (occurrence-weighted) ---
+
+Each branch×mutation pair counted once; mutations with no measured effect excluded.
+
+phenotype             branch_type  n mutations  n occurrences     p25  median    p75
+--------------------  -----------  -----------  -------------  ------  ------  -----
+cDPP4 binding                 H2H           72             78  -1.292  -0.254  0.000
+cDPP4 binding             non-H2H          238            335  -0.218   0.002  0.143
+anti-RBD sera escape          H2H           74             80  -0.028   0.073  0.208
+anti-RBD sera escape      non-H2H          238            331  -0.073   0.001  0.087
+
 --- Spike amino-acid mutations ---
 
 S aa mutation  H2H  non-H2H  total  cDPP4 binding  anti-RBD sera escape

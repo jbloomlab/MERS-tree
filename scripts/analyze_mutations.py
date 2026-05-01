@@ -455,6 +455,29 @@ def main():
             col.append(scorer.single_mut_effect(wt, site, mutant))
         spike_aa_mutations[pheno_display] = col
 
+    dist_records = []
+    for pheno_display in scorers:
+        for branch, col in [(pos, pos), (neg, neg)]:
+            sub = spike_aa_mutations[
+                spike_aa_mutations[pheno_display].notna()
+                & (spike_aa_mutations[col] > 0)
+            ]
+            expanded = (
+                sub[pheno_display].repeat(sub[col].astype(int)).reset_index(drop=True)
+            )
+            dist_records.append(
+                {
+                    "phenotype": pheno_display,
+                    "branch_type": branch,
+                    "n_mutations": len(sub),
+                    "n_occurrences": int(sub[col].sum()),
+                    "p25": expanded.quantile(0.25),
+                    "median": expanded.quantile(0.50),
+                    "p75": expanded.quantile(0.75),
+                }
+            )
+    dist_df = pd.DataFrame(dist_records)
+
     # ---- Compose report ----
     sections = []
     sections.append(f"=== {pos} Mutation Analysis Report ===\n")
@@ -626,6 +649,40 @@ def main():
 
         sections.append("\n".join(b3_lines + b3b_lines))
         sections.append("")
+
+    sections.append(
+        "--- Spike mutation effect distribution (occurrence-weighted) ---\n"
+    )
+    sections.append(
+        "Each branch×mutation pair counted once; mutations with no measured effect excluded.\n"
+    )
+    dist_rows = [
+        (
+            r["phenotype"],
+            r["branch_type"],
+            str(r["n_mutations"]),
+            str(r["n_occurrences"]),
+            f"{r['p25']:.3f}",
+            f"{r['median']:.3f}",
+            f"{r['p75']:.3f}",
+        )
+        for _, r in dist_df.iterrows()
+    ]
+    sections.append(
+        fmt_table(
+            (
+                "phenotype",
+                "branch_type",
+                "n mutations",
+                "n occurrences",
+                "p25",
+                "median",
+                "p75",
+            ),
+            dist_rows,
+        )
+    )
+    sections.append("")
 
     sections.append("--- Spike amino-acid mutations ---\n")
     if spike_aa_mutations.empty:

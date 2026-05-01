@@ -18,6 +18,17 @@ aa:syn ratios — human: 1.005,  non-human: 0.552
 odds ratio (human aa vs. non-human aa | coding): 1.82 (95% CI 1.41–2.35)
 Fisher exact p = 2.6e-06
 
+--- Spike mutation effect distribution (occurrence-weighted) ---
+
+Each branch×mutation pair counted once; mutations with no measured effect excluded.
+
+phenotype             branch_type  n mutations  n occurrences     p25  median    p75
+--------------------  -----------  -----------  -------------  ------  ------  -----
+cDPP4 binding               human          145            173  -0.444  -0.097  0.084
+cDPP4 binding           non-human          166            231  -0.198   0.003  0.181
+anti-RBD sera escape        human          147            175  -0.029   0.039  0.168
+anti-RBD sera escape    non-human          166            227  -0.090  -0.000  0.068
+
 --- Spike amino-acid mutations ---
 
 S aa mutation  human  non-human  total  cDPP4 binding  anti-RBD sera escape

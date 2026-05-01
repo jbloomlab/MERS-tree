@@ -65,6 +65,17 @@ other-CDS:   aa:syn  H2H 1.323,  non-H2H 0.738;  OR 1.79 (95% CI 1.28–2.52), p
 Interaction (S vs. other × H2H vs. non-H2H), logistic regression LRT:
   ratio of odds ratios = 1.73 (95% CI 0.84–3.56), p = 0.131
 
+--- Spike mutation effect distribution (occurrence-weighted) ---
+
+Each branch×mutation pair counted once; mutations with no measured effect excluded.
+
+phenotype             branch_type  n mutations  n occurrences     p25  median     p75
+--------------------  -----------  -----------  -------------  ------  ------  ------
+cDPP4 binding                 H2H           19             20  -0.995  -0.251  -0.000
+cDPP4 binding             non-H2H          252            386  -0.228   0.003   0.172
+anti-RBD sera escape          H2H           20             21  -0.040   0.025   0.183
+anti-RBD sera escape      non-H2H          251            380  -0.062   0.003   0.080
+
 --- Spike amino-acid mutations ---
 
 S aa mutation  H2H  non-H2H  total  cDPP4 binding  anti-RBD sera escape
