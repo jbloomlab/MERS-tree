@@ -497,10 +497,13 @@ rule analyze_mutations:
         tree=rules.refine.output.tree,
         nt_muts=rules.ancestral.output.node_data,
         aa_muts=rules.translate.output.node_data,
+        spike_mutation_effects=config["spike_mutation_effects"],
     output:
         report="results/trees/{tree}/{branch_type}_analysis_report.txt",
     log:
         "results/logs/analyze_h2h_mutations_{tree}_{branch_type}.txt",
+    params:
+        spike_phenotypes=config["spike_phenotypes"],
     wildcard_constraints:
         branch_type="h2h|human",
     conda:

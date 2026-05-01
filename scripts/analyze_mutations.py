@@ -28,6 +28,74 @@ sys.stderr = sys.stdout = open(snakemake.log[0], "w")
 
 SPIKE_CDS = "S"
 AA_POS_RE = re.compile(r"^[A-Z\*](\d+)[A-Z\*]$")
+AA_MUT_RE = re.compile(r"^([A-Z\*])(\d+)([A-Z\*])$")
+
+
+def parse_aa_mut(mut_str):
+    """Parse 'Q833R' -> (wt='Q', site=833, mutant='R'). Raises on bad input."""
+    m = AA_MUT_RE.match(mut_str)
+    if m is None:
+        raise ValueError(f"Cannot parse amino acid mutation string: {mut_str!r}")
+    return m.group(1), int(m.group(2)), m.group(3)
+
+
+class MutationScorer:
+    """Score lists of mutations based on measured per-mutation effects.
+
+    Parameters
+    ----------
+    mutation_effects_df : pandas.DataFrame
+        Must have columns `protein`, `protein_site`, `wildtype`, `mutant`, `effect`.
+    """
+
+    def __init__(self, mutation_effects_df):
+        df = mutation_effects_df[
+            ["protein", "protein_site", "wildtype", "mutant", "effect"]
+        ].dropna()
+        assert len(df) == len(
+            df[["protein", "protein_site", "mutant"]].drop_duplicates()
+        ), "Duplicate (protein, protein_site, mutant) entries in mutation effects"
+        assert len(df[["protein", "protein_site"]].drop_duplicates()) == len(
+            df[["protein", "protein_site", "wildtype"]].drop_duplicates()
+        ), "Inconsistent wildtype for same (protein, protein_site)"
+        self.wts = (
+            df.drop_duplicates(subset=["protein", "protein_site"])
+            .set_index(["protein", "protein_site"])["wildtype"]
+            .to_dict()
+        )
+        self.effects = {}
+        for (protein, site), site_df in df.groupby(["protein", "protein_site"]):
+            self.effects[(protein, site)] = site_df.set_index("mutant")[
+                "effect"
+            ].to_dict()
+        for (protein, site), wt in self.wts.items():
+            assert (
+                wt not in self.effects[(protein, site)]
+                or self.effects[(protein, site)][wt] == 0
+            )
+            self.effects[(protein, site)][wt] = 0.0
+
+    def total_effect(self, muts):
+        """Total effect for mutations as (protein, wt, site, mutant) tuples."""
+        total = 0.0
+        for protein, wt, site, m in muts:
+            key = (protein, site)
+            if (
+                key in self.effects
+                and wt in self.effects[key]
+                and m in self.effects[key]
+            ):
+                total += self.effects[key][m] - self.effects[key][wt]
+        return total
+
+    def single_mut_effect(self, wt, site, mutant):
+        """Effect of branch mutation wt->mutant at site, or None if not measurable."""
+        key = (SPIKE_CDS, site)
+        if key not in self.effects:
+            return None
+        if wt not in self.effects[key] or mutant not in self.effects[key]:
+            return None
+        return self.effects[key][mutant] - self.effects[key][wt]
 
 
 def tree_nt_mut_counts(tree_path, nt_muts_path):
@@ -298,6 +366,16 @@ def main():
     df = pd.read_csv(inp.mutation_list, sep="\t", dtype=str)
     print(f"Loaded {len(df)} mutation rows from {inp.mutation_list}")
 
+    effects_df = pd.read_csv(inp.spike_mutation_effects, sep="\t")
+    effects_df["protein"] = SPIKE_CDS
+    effects_df["protein_site"] = effects_df["site"]
+    phenotypes = snakemake.params.spike_phenotypes  # dict: tsv_name -> display_name
+    scorers = {}  # display_name -> MutationScorer
+    for pheno_key, pheno_display in phenotypes.items():
+        pheno_df = effects_df[effects_df["phenotype"] == pheno_key]
+        scorers[pheno_display] = MutationScorer(pheno_df)
+    print(f"Built scorers for phenotypes: {list(scorers)}")
+
     actual_labels = set(df["branch_type"].unique())
     expected_labels = {pos, neg}
     if not actual_labels <= expected_labels:
@@ -369,6 +447,13 @@ def main():
             b3.loc[bt, "noncoding"] = int(noncoding.loc[bt])
 
     spike_aa_mutations = build_spike_aa_table(df, pos, neg)
+
+    for pheno_display, scorer in scorers.items():
+        col = []
+        for _, row in spike_aa_mutations.iterrows():
+            wt, site, mutant = parse_aa_mut(row["aa_mutation"])
+            col.append(scorer.single_mut_effect(wt, site, mutant))
+        spike_aa_mutations[pheno_display] = col
 
     # ---- Compose report ----
     sections = []
@@ -546,16 +631,21 @@ def main():
     if spike_aa_mutations.empty:
         sections.append("(no spike aa mutations)\n")
     else:
-        rows4 = [
-            (
+        pheno_cols = list(scorers.keys())
+        headers4 = ("S aa mutation", pos, neg, "total") + tuple(pheno_cols)
+        rows4 = []
+        for _, r in spike_aa_mutations.iterrows():
+            row = (
                 str(r["aa_mutation"]),
                 str(int(r[pos])),
                 str(int(r[neg])),
                 str(int(r["total"])),
             )
-            for _, r in spike_aa_mutations.iterrows()
-        ]
-        sections.append(fmt_table(("S aa mutation", pos, neg, "total"), rows4))
+            for pheno in pheno_cols:
+                v = r[pheno]
+                row += (f"{v:.3f}" if v is not None else "NA",)
+            rows4.append(row)
+        sections.append(fmt_table(headers4, rows4))
 
     report = "\n".join(sections) + "\n"
     with open(out.report, "w") as f:
