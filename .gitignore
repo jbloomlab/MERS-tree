@@ -3,5 +3,7 @@
 _*
 *.out
 
-results/*
+results/**
+!results/**/
 !results/experimental_validation_spikes
+!results/trees/*/h2h_analysis_report.txt

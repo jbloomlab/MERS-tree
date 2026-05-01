@@ -15,6 +15,7 @@ rule all:
         ),
         config["experimental_validation_spikes"]["output_tsv"],
         expand("results/trees/{tree}/h2h_mutation_list.tsv", tree=config["trees"]),
+        expand("results/trees/{tree}/h2h_analysis_report.txt", tree=config["trees"]),
 
 
 rule download_mers_sequences:
@@ -458,6 +459,23 @@ rule classify_h2h_branches:
         **config["h2h_params"],
     script:
         "scripts/classify_h2h_branches.py"
+
+
+rule analyze_h2h_mutations:
+    """Analyze human-to-human versus non-human-to-human branch mutations."""
+    input:
+        h2h_mutation_list=rules.classify_h2h_branches.output.h2h_mutation_list,
+        tree=rules.refine.output.tree,
+        nt_muts=rules.ancestral.output.node_data,
+        aa_muts=rules.translate.output.node_data,
+    output:
+        report="results/trees/{tree}/h2h_analysis_report.txt",
+    log:
+        "results/logs/analyze_h2h_mutations_{tree}.txt",
+    conda:
+        "environment.yml"
+    script:
+        "scripts/analyze_h2h_mutations.py"
 
 
 rule export:

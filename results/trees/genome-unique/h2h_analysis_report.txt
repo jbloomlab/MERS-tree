@@ -1,0 +1,367 @@
+=== H2H Mutation Analysis Report ===
+
+Total mutation rows: 6702  (H2H: 181, non-H2H: 6521)
+Counts are per-(branch, mutation) row — a recurrent mutation occurring on
+two branches contributes 2. Multi-CDS rows are assigned to the first CDS only.
+
+--- Breakdown 1: by mutation effect ---
+
+class       H2H  non-H2H
+----------  ---  -------
+aa          105     2678
+synonymous   72     3823
+noncoding     4       20
+total       181     6521
+
+aa:syn ratios — H2H: 1.458,  non-H2H: 0.700
+odds ratio (H2H aa vs. non-H2H aa | coding): 2.08 (95% CI 1.52–2.86)
+Fisher exact p = 2e-06
+
+--- Breakdown 2: per-CDS ---
+
+CDS    H2H aa  H2H syn  non-H2H aa  non-H2H syn
+-----  ------  -------  ----------  -----------
+E           3        1          24           14
+M           5        4          81           79
+N           4        1          74          103
+ORF3        2        2         170           77
+ORF4a       4        0          64           78
+ORF4b       2        3         103           82
+ORF5        7        0          81          132
+ORF8b       0        0           0            0
+S          21       12         442          763
+orf1a      37       28        1182         1570
+orf1b      20       21         457          925
+
+noncoding rows — H2H: 4, non-H2H: 20
+
+CDS    H2H aa:syn  non-H2H aa:syn    OR    OR 95% CI        p  q (BH)
+-----  ----------  --------------  ----  -----------  -------  ------
+E           3.000           1.714  1.73   0.12–98.34        1       1
+M           1.250           1.025  1.22    0.25–6.37        1       1
+N           4.000           0.718  5.52  0.53–276.79    0.166   0.277
+ORF3        1.000           2.208  0.45    0.03–6.38    0.592   0.822
+ORF4a         inf           0.821   inf     0.77–inf   0.0448  0.0897
+ORF4b       0.667           1.256  0.53    0.04–4.76    0.658   0.822
+ORF5          inf           0.614   inf     2.27–inf  0.00141  0.0141
+S           1.750           0.579  3.02    1.40–6.80  0.00288  0.0144
+orf1a       1.321           0.753  1.75    1.04–3.00   0.0307  0.0897
+orf1b       0.952           0.494  1.93    0.98–3.78   0.0435  0.0897
+
+Skipped (no coding mutations in either branch_type): ORF8b
+
+--- Breakdown 3: Spike vs. other CDSs ---
+
+class                 H2H  non-H2H
+--------------------  ---  -------
+S aa                   21      442
+S synonymous           12      763
+other-CDS aa           84     2236
+other-CDS synonymous   60     3060
+noncoding               4       20
+
+S:           aa:syn  H2H 1.750,  non-H2H 0.579;  OR 3.02 (95% CI 1.40–6.80), p = 0.00288
+other-CDS:   aa:syn  H2H 1.400,  non-H2H 0.731;  OR 1.92 (95% CI 1.35–2.73), p = 0.00015
+Interaction (S vs. other × H2H vs. non-H2H), logistic regression LRT:
+  ratio of odds ratios = 1.58 (95% CI 0.71–3.49), p = 0.256
+
+--- Spike amino-acid mutations ---
+
+S aa mutation  H2H  non-H2H  total
+-------------  ---  -------  -----
+V26F             0        8      8
+F473S            0        8      8
+S459T            0        7      7
+S28P             0        6      6
+T424I            0        6      6
+P710S            0        6      6
+S1193A           0        6      6
+V26L             0        5      5
+F723L            0        5      5
+L745F            0        5      5
+A1193S           0        5      5
+G1224S           0        5      5
+F26V             0        4      4
+P97L             0        4      4
+D158Y            0        4      4
+S191P            0        4      4
+F228L            0        4      4
+T459S            0        4      4
+S465F            0        4      4
+V527L            0        4      4
+S710P            0        4      4
+T1216I           0        4      4
+V26I             0        3      3
+T95I             0        3      3
+Y194H            0        3      3
+G198D            0        3      3
+T212I            0        3      3
+R301L            0        3      3
+Y314C            1        2      3
+S390F            0        3      3
+K400N            0        3      3
+S416L            0        3      3
+L495P            0        3      3
+S612L            0        3      3
+S687F            0        3      3
+Q792H            0        3      3
+Q914H            0        3      3
+A962D            0        3      3
+Q1031H           0        3      3
+T1216F           0        3      3
+P23L             0        2      2
+K27E             0        2      2
+A29V             0        2      2
+S29A             0        2      2
+S51F             0        2      2
+A89S             0        2      2
+G94V             0        2      2
+P97S             0        2      2
+Q98L             0        2      2
+T139I            0        2      2
+H167Y            0        2      2
+S205A            0        2      2
+A312S            0        2      2
+L411F            0        2      2
+S419F            0        2      2
+I424T            0        2      2
+L450F            0        2      2
+S508L            0        2      2
+D509G            1        1      2
+V514L            0        2      2
+I529T            0        2      2
+L588I            0        2      2
+S683F            0        2      2
+M696I            0        2      2
+S743I            0        2      2
+E756Q            0        2      2
+A763S            0        2      2
+L773F            0        2      2
+N848D            0        2      2
+S855I            0        2      2
+S878F            0        2      2
+R884L            0        2      2
+E992D            0        2      2
+R1020H           0        2      2
+R1020Q           0        2      2
+A1083S           1        1      2
+S1158A           0        2      2
+T1227I           0        2      2
+G1250F           0        2      2
+S1251F           0        2      2
+E1346Q           0        2      2
+I2V              1        0      1
+A26V             0        1      1
+I26L             0        1      1
+P28S             0        1      1
+A29S             0        1      1
+D34H             0        1      1
+Q36H             0        1      1
+K52N             0        1      1
+Y58H             0        1      1
+Q60R             0        1      1
+M84R             0        1      1
+H91Y             1        0      1
+I95T             0        1      1
+T95S             0        1      1
+L98Q             0        1      1
+Q98K             0        1      1
+Q98R             0        1      1
+D108N            1        0      1
+V109A            0        1      1
+A123S            0        1      1
+N125Y            1        0      1
+S126A            0        1      1
+T127I            1        0      1
+S133N            1        0      1
+S137R            0        1      1
+A138S            0        1      1
+R141Q            0        1      1
+I143F            0        1      1
+V153A            0        1      1
+G154S            0        1      1
+D158H            0        1      1
+R163L            0        1      1
+S200Y            0        1      1
+Y201H            0        1      1
+A205S            0        1      1
+T206I            0        1      1
+H208Y            0        1      1
+A211S            0        1      1
+A211T            0        1      1
+D213N            0        1      1
+S224T            0        1      1
+L228F            0        1      1
+Y243F            0        1      1
+E252D            0        1      1
+G255S            0        1      1
+V271F            0        1      1
+L284F            0        1      1
+H298Y            0        1      1
+I300T            1        0      1
+R301C            1        0      1
+I303F            0        1      1
+Q304K            0        1      1
+D306G            0        1      1
+R335T            0        1      1
+H348Y            0        1      1
+K369I            0        1      1
+G372A            0        1      1
+E379D            0        1      1
+G380V            0        1      1
+V381F            0        1      1
+P387T            0        1      1
+T392A            0        1      1
+F399C            1        0      1
+N406S            0        1      1
+L417F            0        1      1
+L417H            0        1      1
+S426R            0        1      1
+A431P            0        1      1
+A431T            0        1      1
+A434S            0        1      1
+A434V            0        1      1
+L443V            0        1      1
+S457G            0        1      1
+S459N            0        1      1
+S460F            0        1      1
+A461S            0        1      1
+S473F            0        1      1
+A482V            0        1      1
+P485S            0        1      1
+H486Y            0        1      1
+T492P            0        1      1
+K493M            0        1      1
+L495F            0        1      1
+N501D            1        0      1
+R505L            0        1      1
+L506F            0        1      1
+L507R            0        1      1
+D509H            0        1      1
+D510G            0        1      1
+P515L            0        1      1
+A520S            0        1      1
+S528P            0        1      1
+V530A            0        1      1
+V530L            0        1      1
+S532P            0        1      1
+V534A            0        1      1
+E536K            1        0      1
+W553R            0        1      1
+S559P            1        0      1
+T560I            0        1      1
+V584A            0        1      1
+C585S            1        0      1
+L588F            0        1      1
+A597V            0        1      1
+V611I            0        1      1
+L612S            0        1      1
+T621S            0        1      1
+R626L            0        1      1
+R626P            0        1      1
+Q628R            1        0      1
+Q636H            0        1      1
+S656T            0        1      1
+E666K            0        1      1
+V677L            0        1      1
+M686I            0        1      1
+Y689H            0        1      1
+R694Q            0        1      1
+M696T            0        1      1
+R699Q            0        1      1
+R700L            0        1      1
+Q708E            0        1      1
+P710H            0        1      1
+V718I            1        0      1
+F723S            0        1      1
+K728N            0        1      1
+Q733R            0        1      1
+T744P            0        1      1
+T746A            0        1      1
+P747L            0        1      1
+R748C            1        0      1
+P754S            0        1      1
+R758C            0        1      1
+S761F            0        1      1
+V770I            0        1      1
+D771G            0        1      1
+S776T            0        1      1
+V804I            0        1      1
+V810I            0        1      1
+Q815H            0        1      1
+R822L            0        1      1
+E823D            0        1      1
+Q826H            0        1      1
+S829A            0        1      1
+Q833R            0        1      1
+D843N            0        1      1
+A851E            0        1      1
+S855N            0        1      1
+S856Y            0        1      1
+R884P            0        1      1
+A886S            0        1      1
+S888I            0        1      1
+T899I            0        1      1
+D902G            0        1      1
+Q914K            0        1      1
+A918S            0        1      1
+S950T            0        1      1
+V958A            0        1      1
+A962S            0        1      1
+E992K            0        1      1
+G1006E           0        1      1
+G1006S           0        1      1
+Q1009L           0        1      1
+T1010K           0        1      1
+Q1020H           0        1      1
+Q1020R           0        1      1
+S1034A           0        1      1
+E1039Q           0        1      1
+Q1056R           0        1      1
+D1059G           1        0      1
+V1060F           0        1      1
+L1070F           0        1      1
+L1094I           0        1      1
+S1114F           0        1      1
+M1137I           0        1      1
+H1146Q           0        1      1
+E1148D           0        1      1
+V1150A           0        1      1
+A1158S           0        1      1
+A1158V           0        1      1
+S1158L           0        1      1
+A1159S           0        1      1
+A1159V           0        1      1
+N1163K           0        1      1
+A1166T           0        1      1
+T1178I           0        1      1
+R1179M           0        1      1
+R1179S           0        1      1
+R1179T           0        1      1
+I1180V           0        1      1
+V1181A           0        1      1
+G1188S           0        1      1
+L1200F           0        1      1
+A1206S           0        1      1
+Q1208H           0        1      1
+V1209L           0        1      1
+P1221L           0        1      1
+N1225Y           0        1      1
+D1230E           0        1      1
+V1242F           0        1      1
+P1247S           0        1      1
+N1248I           0        1      1
+G1250S           0        1      1
+G1250V           0        1      1
+Q1254H           0        1      1
+N1256D           0        1      1
+T1257I           0        1      1
+L1267S           0        1      1
+G1302S           0        1      1
+C1313S           0        1      1
+V1314A           0        1      1
+I1317T           0        1      1
+K1332N           0        1      1
+C1333F           0        1      1
+C1333R           0        1      1
+C1333S           1        0      1
