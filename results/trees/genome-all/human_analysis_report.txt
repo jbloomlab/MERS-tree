@@ -67,14 +67,22 @@ Interaction (S vs. other × human vs. non-human), logistic regression LRT:
 
 --- Spike mutation effect distribution (occurrence-weighted) ---
 
-Each branch×mutation pair counted once; mutations with no measured effect excluded.
+For each phenotype, the table below shows the distribution of measured spike
+mutation effects separately for human and non-human branches. Effects are weighted
+by occurrence count: a mutation appearing on two branches contributes two values
+to the distribution. Mutations with no measured effect for a given phenotype are
+excluded from that phenotype's rows. The Mann-Whitney p-value tests whether the
+two branch types tend to accumulate mutations with different phenotypic effects
+(two-sided Wilcoxon rank-sum test on the occurrence-weighted effect values);
+note that the same mutation can appear in both groups, so the p-value is
+approximate.
 
-phenotype             branch_type  n mutations  n occurrences     p25  median    p75
---------------------  -----------  -----------  -------------  ------  ------  -----
-cDPP4 binding               human          116            140  -0.351  -0.065  0.084
-cDPP4 binding           non-human          178            266  -0.198   0.012  0.205
-anti-RBD sera escape        human          117            141  -0.040   0.011  0.124
-anti-RBD sera escape    non-human          176            260  -0.084   0.001  0.071
+phenotype             branch_type  n mutations  n occurrences     p25  median    p75  Mann-Whitney p
+--------------------  -----------  -----------  -------------  ------  ------  -----  --------------
+cDPP4 binding               human          116            140  -0.351  -0.065  0.084         0.00023
+cDPP4 binding           non-human          178            266  -0.198   0.012  0.205         0.00023
+anti-RBD sera escape        human          117            141  -0.040   0.011  0.124          0.0171
+anti-RBD sera escape    non-human          176            260  -0.084   0.001  0.071          0.0171
 
 --- Spike amino-acid mutations ---
 

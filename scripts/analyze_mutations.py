@@ -457,25 +457,36 @@ def main():
 
     dist_records = []
     for pheno_display in scorers:
+        pheno_expanded = {}
+        pheno_rows = []
         for branch, col in [(pos, pos), (neg, neg)]:
             sub = spike_aa_mutations[
                 spike_aa_mutations[pheno_display].notna()
                 & (spike_aa_mutations[col] > 0)
             ]
-            expanded = (
-                sub[pheno_display].repeat(sub[col].astype(int)).reset_index(drop=True)
-            )
-            dist_records.append(
+            exp = sub[pheno_display].repeat(sub[col].astype(int)).reset_index(drop=True)
+            pheno_expanded[branch] = exp
+            pheno_rows.append(
                 {
                     "phenotype": pheno_display,
                     "branch_type": branch,
                     "n_mutations": len(sub),
                     "n_occurrences": int(sub[col].sum()),
-                    "p25": expanded.quantile(0.25),
-                    "median": expanded.quantile(0.50),
-                    "p75": expanded.quantile(0.75),
+                    "p25": exp.quantile(0.25),
+                    "median": exp.quantile(0.50),
+                    "p75": exp.quantile(0.75),
                 }
             )
+        exp_pos, exp_neg = pheno_expanded[pos], pheno_expanded[neg]
+        if len(exp_pos) > 0 and len(exp_neg) > 0:
+            _, mw_p = scipy_stats.mannwhitneyu(
+                exp_pos, exp_neg, alternative="two-sided"
+            )
+        else:
+            mw_p = float("nan")
+        for row in pheno_rows:
+            row["MW_p"] = mw_p
+        dist_records.extend(pheno_rows)
     dist_df = pd.DataFrame(dist_records)
 
     # ---- Compose report ----
@@ -654,7 +665,15 @@ def main():
         "--- Spike mutation effect distribution (occurrence-weighted) ---\n"
     )
     sections.append(
-        "Each branch×mutation pair counted once; mutations with no measured effect excluded.\n"
+        f"For each phenotype, the table below shows the distribution of measured spike\n"
+        f"mutation effects separately for {pos} and {neg} branches. Effects are weighted\n"
+        f"by occurrence count: a mutation appearing on two branches contributes two values\n"
+        f"to the distribution. Mutations with no measured effect for a given phenotype are\n"
+        f"excluded from that phenotype's rows. The Mann-Whitney p-value tests whether the\n"
+        f"two branch types tend to accumulate mutations with different phenotypic effects\n"
+        f"(two-sided Wilcoxon rank-sum test on the occurrence-weighted effect values);\n"
+        f"note that the same mutation can appear in both groups, so the p-value is\n"
+        f"approximate.\n"
     )
     dist_rows = [
         (
@@ -665,6 +684,7 @@ def main():
             f"{r['p25']:.3f}",
             f"{r['median']:.3f}",
             f"{r['p75']:.3f}",
+            _fmt_p(r["MW_p"]),
         )
         for _, r in dist_df.iterrows()
     ]
@@ -678,6 +698,7 @@ def main():
                 "p25",
                 "median",
                 "p75",
+                "Mann-Whitney p",
             ),
             dist_rows,
         )

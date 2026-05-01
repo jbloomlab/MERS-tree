@@ -20,14 +20,22 @@ Fisher exact p = 1.7e-06
 
 --- Spike mutation effect distribution (occurrence-weighted) ---
 
-Each branch×mutation pair counted once; mutations with no measured effect excluded.
+For each phenotype, the table below shows the distribution of measured spike
+mutation effects separately for H2H and non-H2H branches. Effects are weighted
+by occurrence count: a mutation appearing on two branches contributes two values
+to the distribution. Mutations with no measured effect for a given phenotype are
+excluded from that phenotype's rows. The Mann-Whitney p-value tests whether the
+two branch types tend to accumulate mutations with different phenotypic effects
+(two-sided Wilcoxon rank-sum test on the occurrence-weighted effect values);
+note that the same mutation can appear in both groups, so the p-value is
+approximate.
 
-phenotype             branch_type  n mutations  n occurrences     p25  median     p75
---------------------  -----------  -----------  -------------  ------  ------  ------
-cDPP4 binding                 H2H           65             71  -1.462  -0.271  -0.004
-cDPP4 binding             non-H2H          237            333  -0.212   0.003   0.148
-anti-RBD sera escape          H2H           67             73  -0.017   0.101   0.245
-anti-RBD sera escape      non-H2H          237            329  -0.071   0.001   0.075
+phenotype             branch_type  n mutations  n occurrences     p25  median     p75  Mann-Whitney p
+--------------------  -----------  -----------  -------------  ------  ------  ------  --------------
+cDPP4 binding                 H2H           65             71  -1.462  -0.271  -0.004         8.6e-09
+cDPP4 binding             non-H2H          237            333  -0.212   0.003   0.148         8.6e-09
+anti-RBD sera escape          H2H           67             73  -0.017   0.101   0.245         2.6e-05
+anti-RBD sera escape      non-H2H          237            329  -0.071   0.001   0.075         2.6e-05
 
 --- Spike amino-acid mutations ---
 

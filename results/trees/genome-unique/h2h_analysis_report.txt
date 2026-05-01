@@ -67,14 +67,22 @@ Interaction (S vs. other × H2H vs. non-H2H), logistic regression LRT:
 
 --- Spike mutation effect distribution (occurrence-weighted) ---
 
-Each branch×mutation pair counted once; mutations with no measured effect excluded.
+For each phenotype, the table below shows the distribution of measured spike
+mutation effects separately for H2H and non-H2H branches. Effects are weighted
+by occurrence count: a mutation appearing on two branches contributes two values
+to the distribution. Mutations with no measured effect for a given phenotype are
+excluded from that phenotype's rows. The Mann-Whitney p-value tests whether the
+two branch types tend to accumulate mutations with different phenotypic effects
+(two-sided Wilcoxon rank-sum test on the occurrence-weighted effect values);
+note that the same mutation can appear in both groups, so the p-value is
+approximate.
 
-phenotype             branch_type  n mutations  n occurrences     p25  median     p75
---------------------  -----------  -----------  -------------  ------  ------  ------
-cDPP4 binding                 H2H           15             15  -1.505  -0.351  -0.073
-cDPP4 binding             non-H2H          243            392  -0.241   0.003   0.154
-anti-RBD sera escape          H2H           16             16  -0.040   0.063   0.189
-anti-RBD sera escape      non-H2H          243            385  -0.071   0.001   0.075
+phenotype             branch_type  n mutations  n occurrences     p25  median     p75  Mann-Whitney p
+--------------------  -----------  -----------  -------------  ------  ------  ------  --------------
+cDPP4 binding                 H2H           15             15  -1.505  -0.351  -0.073         0.00116
+cDPP4 binding             non-H2H          243            392  -0.241   0.003   0.154         0.00116
+anti-RBD sera escape          H2H           16             16  -0.040   0.063   0.189           0.109
+anti-RBD sera escape      non-H2H          243            385  -0.071   0.001   0.075           0.109
 
 --- Spike amino-acid mutations ---
 
