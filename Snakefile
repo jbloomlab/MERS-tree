@@ -24,6 +24,11 @@ rule all:
             tree=config["trees"],
             branch_type=["human", "h2h"],
         ),
+        expand(
+            "results/trees/{tree}/{branch_type}_effect_dist.svg",
+            tree=config["trees"],
+            branch_type=["human", "h2h"],
+        ),
 
 
 rule download_mers_sequences:
@@ -500,6 +505,7 @@ rule analyze_mutations:
         spike_mutation_effects=config["spike_mutation_effects"],
     output:
         report="results/trees/{tree}/{branch_type}_analysis_report.txt",
+        effect_dist_plot="results/trees/{tree}/{branch_type}_effect_dist.svg",
     log:
         "results/logs/analyze_h2h_mutations_{tree}_{branch_type}.txt",
     params:

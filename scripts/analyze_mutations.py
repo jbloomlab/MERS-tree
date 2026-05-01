@@ -14,6 +14,12 @@ import re
 import sys
 import warnings
 
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mticker
+import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
 from Bio import Phylo
@@ -29,6 +35,8 @@ sys.stderr = sys.stdout = open(snakemake.log[0], "w")
 SPIKE_CDS = "S"
 AA_POS_RE = re.compile(r"^[A-Z\*](\d+)[A-Z\*]$")
 AA_MUT_RE = re.compile(r"^([A-Z\*])(\d+)([A-Z\*])$")
+
+_N_BINS = 31  # must be odd so the middle bin sits exactly at 0
 
 
 def parse_aa_mut(mut_str):
@@ -209,6 +217,21 @@ def _fmt_p(p):
     return f"{p:.3g}"
 
 
+def _fmt_p_sci(p):
+    """P-value as matplotlib mathtext scientific notation with 1 significant figure."""
+    if math.isnan(p):
+        return "nan"
+    if p == 0:
+        return r"$P = 0$"
+    exp = math.floor(math.log10(abs(p)))
+    mantissa = round(p / 10**exp)
+    if mantissa == 10:
+        mantissa, exp = 1, exp + 1
+    if mantissa == 1:
+        return rf"$P = 10^{{{exp}}}$"
+    return rf"$P = {mantissa} \times 10^{{{exp}}}$"
+
+
 def fisher_2x2(a, b, c, d):
     """Run Fisher exact + conditional OR/CI on the 2x2 [[a, b], [c, d]].
 
@@ -348,6 +371,142 @@ def build_spike_aa_table(df, pos, neg):
     return pivot
 
 
+def plot_effect_pyramids(
+    all_expanded,
+    phenotypes_order,
+    pos,
+    neg,
+    pos_color,
+    neg_color,
+    pheno_pvals,
+    out_path,
+    show_median=False,
+):
+    """Age-pyramid histograms of occurrence-weighted mutation effects by branch type.
+
+    _N_BINS bins of equal width, middle bin centered at 0. neg extends left,
+    pos extends right; each side scales independently to its own fraction maximum.
+    """
+    n_half = _N_BINS // 2  # bins on each side of centre
+
+    n = len(phenotypes_order)
+    fig, axes = plt.subplots(n, 1, figsize=(2.76, 2.125 * n), squeeze=False)
+
+    for row_idx, pheno in enumerate(phenotypes_order):
+        ax = axes[row_idx, 0]
+        exp_pos = all_expanded.get((pheno, pos), pd.Series(dtype=float))
+        exp_neg = all_expanded.get((pheno, neg), pd.Series(dtype=float))
+
+        combined = list(pd.concat([exp_pos, exp_neg]))
+
+        # Bin width: symmetric around 0, max |value| lands in outermost bin.
+        max_abs = max((abs(v) for v in combined), default=0.0)
+        w = max_abs / (n_half + 0.5) if max_abs > 0 else 0.1
+
+        centers = np.array([k * w for k in range(-n_half, n_half + 1)])
+        edges = np.array([(k - 0.5) * w for k in range(-n_half, n_half + 2)])
+
+        pos_counts, _ = np.histogram(exp_pos, bins=edges)
+        neg_counts, _ = np.histogram(exp_neg, bins=edges)
+
+        pos_fracs = pos_counts / max(len(exp_pos), 1)
+        neg_fracs = neg_counts / max(len(exp_neg), 1)
+
+        ax.barh(centers, pos_fracs, height=w * 0.9, color=pos_color)
+        ax.barh(centers, -neg_fracs, height=w * 0.9, color=neg_color)
+        ax.axvline(0, color="black", linewidth=0.8, zorder=3)
+
+        # Each side scales to its own fraction maximum.
+        right_max = max(float(pos_fracs.max()), 1e-9)
+        left_max = max(float(neg_fracs.max()), 1e-9)
+        xlim_left = -left_max * 1.1
+        xlim_right = right_max * 1.1
+        ax.set_xlim(xlim_left, xlim_right)
+
+        # Y-axis: one bin width beyond the outermost occupied bin.
+        combined_counts = pos_counts + neg_counts
+        nonzero = np.where(combined_counts > 0)[0]
+        if len(nonzero):
+            y_lo = edges[nonzero[0]] - w
+            y_hi = edges[nonzero[-1] + 1] + w
+        else:
+            y_lo, y_hi = edges[0] - w, edges[-1] + w
+        ax.set_ylim(y_lo, y_hi)
+
+        if show_median:
+            if len(exp_neg) > 0:
+                med = float(exp_neg.median())
+                ax.plot(
+                    [xlim_left, 0],
+                    [med, med],
+                    color="black",
+                    linestyle="--",
+                    linewidth=0.8,
+                    zorder=4,
+                )
+            if len(exp_pos) > 0:
+                med = float(exp_pos.median())
+                ax.plot(
+                    [0, xlim_right],
+                    [med, med],
+                    color="black",
+                    linestyle="--",
+                    linewidth=0.8,
+                    zorder=4,
+                )
+
+        ax.xaxis.set_major_locator(mticker.MaxNLocator(nbins=4))
+        ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"{abs(x):g}"))
+        ax.yaxis.set_major_locator(mticker.MaxNLocator(nbins=4))
+        ax.tick_params(labelsize=7)
+        ax.set_ylabel(f"mutation effect on\n{pheno}", fontsize=9)
+
+        # Branch-type name (bold) and count (smaller) written on each side.
+        for x_pos, ha, label, n_val, color in [
+            (0.03, "left", neg, len(exp_neg), neg_color),
+            (0.97, "right", pos, len(exp_pos), pos_color),
+        ]:
+            ax.text(
+                x_pos,
+                0.98,
+                label,
+                transform=ax.transAxes,
+                ha=ha,
+                va="top",
+                color=color,
+                fontsize=9,
+                fontweight="bold",
+            )
+            ax.text(
+                x_pos,
+                0.90,
+                f"n = {n_val}",
+                transform=ax.transAxes,
+                ha=ha,
+                va="top",
+                color=color,
+                fontsize=8,
+            )
+
+        # P-value in lower-left in scientific notation.
+        p = pheno_pvals.get(pheno, float("nan"))
+        ax.text(
+            0.03,
+            0.04,
+            _fmt_p_sci(p),
+            transform=ax.transAxes,
+            ha="left",
+            va="bottom",
+            fontsize=8,
+        )
+
+    axes[-1, 0].set_xlabel("fraction of mutations", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(out_path, format="svg", bbox_inches="tight")
+    plt.close(fig)
+    print(f"Wrote effect distribution plot to {out_path}")
+
+
 def main():
     inp = snakemake.input
     out = snakemake.output
@@ -455,6 +614,14 @@ def main():
             col.append(scorer.single_mut_effect(wt, site, mutant))
         spike_aa_mutations[pheno_display] = col
 
+    # H2H: golden orange / medium gray; human: deep orange / dark gray.
+    if pos == "H2H":
+        pos_color, neg_color = "#E69F00", "#999999"
+    else:
+        pos_color, neg_color = "#D55E00", "#666666"
+
+    all_expanded = {}
+    mw_pvals = {}
     dist_records = []
     for pheno_display in scorers:
         pheno_expanded = {}
@@ -466,6 +633,7 @@ def main():
             ]
             exp = sub[pheno_display].repeat(sub[col].astype(int)).reset_index(drop=True)
             pheno_expanded[branch] = exp
+            all_expanded[(pheno_display, branch)] = exp
             pheno_rows.append(
                 {
                     "phenotype": pheno_display,
@@ -486,8 +654,20 @@ def main():
             mw_p = float("nan")
         for row in pheno_rows:
             row["MW_p"] = mw_p
+        mw_pvals[pheno_display] = mw_p
         dist_records.extend(pheno_rows)
     dist_df = pd.DataFrame(dist_records)
+
+    plot_effect_pyramids(
+        all_expanded,
+        list(scorers.keys()),
+        pos,
+        neg,
+        pos_color,
+        neg_color,
+        mw_pvals,
+        out.effect_dist_plot,
+    )
 
     # ---- Compose report ----
     sections = []
