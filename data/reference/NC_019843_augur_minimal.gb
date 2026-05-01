@@ -1,566 +1,81 @@
-LOCUS       NC_019843              30119 bp    RNA     linear   VRL 08-AUG-2020
+LOCUS       NC_019843              30119 bp    RNA     linear   VRL 23-JUL-2014
 DEFINITION  Middle East respiratory syndrome-related coronavirus isolate
-            HCoV-EMC/2012, complete genome.
+            HCoV-EMC/2012, complete genome; minimal CDS annotations for
+            augur translate.
 ACCESSION   NC_019843
 VERSION     NC_019843.3
-DBLINK      BioProject: PRJNA485481
 KEYWORDS    RefSeq.
-SOURCE      Middle East respiratory syndrome-related coronavirus (MERS-CoV)
+SOURCE      Middle East respiratory syndrome-related coronavirus
   ORGANISM  Middle East respiratory syndrome-related coronavirus
             Viruses; Riboviria; Orthornavirae; Pisuviricota; Pisoniviricetes;
             Nidovirales; Cornidovirineae; Coronaviridae; Orthocoronavirinae;
-            Betacoronavirus; Merbecovirus; Betacoronavirus cameli.
-REFERENCE   1  (bases 1 to 30119)
-  AUTHORS   Zaki,A.M., van Boheemen,S., Bestebroer,T.M., Osterhaus,A.D. and
-            Fouchier,R.A.
-  TITLE     Isolation of a novel coronavirus from a man with pneumonia in Saudi
-            Arabia
-  JOURNAL   N. Engl. J. Med. 367 (19), 1814-1820 (2012)
-   PUBMED   23075143
-  REMARK    Erratum:[N Engl J Med. 2013 Jul 25;369(4):394]
-REFERENCE   2  (bases 1 to 30119)
-  AUTHORS   van Boheemen,S., de Graaf,M., Lauber,C., Bestebroer,T.M., Raj,V.S.,
-            Zaki,A.M., Osterhaus,A.D., Haagmans,B.L., Gorbalenya,A.E.,
-            Snijder,E.J. and Fouchier,R.A.
-  TITLE     Genomic characterization of a newly discovered coronavirus
-            associated with acute respiratory distress syndrome in humans
-  JOURNAL   MBio 3 (6), e00473-12 (2012)
-   PUBMED   23170002
-  REMARK    Publication Status: Online-Only
-REFERENCE   3  (bases 1 to 30119)
-  CONSRTM   NCBI Genome Project
-  TITLE     Direct Submission
-  JOURNAL   Submitted (22-JUL-2014) National Center for Biotechnology
-            Information, NIH, Bethesda, MD 20894, USA
-REFERENCE   4  (bases 1 to 30119)
-  AUTHORS   van Boheemen,S., de Graaf,M., Lauber,C., Bestebroer,T.M.,
-            Victor,S.R., Zaki,A.M., Osterhaus,A.D.M.E., Haagmans,B.L.,
-            Gorbalenya,A.E., Snijder,E.J. and Fouchier,R.A.M.
-  TITLE     Direct Submission
-  JOURNAL   Submitted (16-OCT-2012) Viroscience Lab, Erasmus MC, Dr.
-            Molewaterplein 50, Rotterdam 3015 GE, The Netherlands
-  REMARK    Sequence update by submitter
-REFERENCE   5  (bases 1 to 30119)
-  AUTHORS   van Boheemen,S., de Graaf,M., Lauber,C., Bestebroer,T.M.,
-            Victor,S.R., Zaki,A.M., Osterhaus,A.D.M.E., Haagmans,B.L.,
-            Gorbalenya,A.E., Snijder,E.J. and Fouchier,R.A.M.
-  TITLE     Direct Submission
-  JOURNAL   Submitted (26-SEP-2012) Viroscience Lab, Erasmus MC, Dr.
-            Molewaterplein 50, Rotterdam 3015 GE, The Netherlands
-COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
-            reference sequence is identical to JX869059.
-            
-            On Jul 23, 2014 this sequence version replaced NC_019843.2.
-            The annotation was added based on JX869059.2 and the information
-            found in PMID: 23170002 and PMID: 2581041.
-            
-            ##Assembly-Data-START##
-            Assembly Method       :: CLC Genomics Workbench v. 5.5.1
-            Sequencing Technology :: 454; Sanger dideoxy sequencing
-            ##Assembly-Data-END##
-            COMPLETENESS: full length.
+            Betacoronavirus; Merbecovirus.
+COMMENT     Minimal reference generated for Augur translate. The original
+            frameshifted ORF1ab CDS join(279..13433,13433..21514) is
+            represented as two simple CDS features, orf1a and orf1b, to avoid
+            compound-location or ribosomal-slippage parsing issues.
 FEATURES             Location/Qualifiers
      source          1..30119
-                     /organism="Middle East respiratory syndrome-related
-                     coronavirus"
+                     /organism="Middle East respiratory syndrome-related coronavirus"
                      /mol_type="genomic RNA"
-                     /strain="HCoV-EMC"
                      /isolate="HCoV-EMC/2012"
-                     /host="Homo sapiens"
-                     /db_xref="taxon:1335626"
-                     /collection_date="13-Jun-2012"
-     5'UTR           1..278
-     gene            279..21514
-                     /gene="orf1ab"
-                     /db_xref="GeneID:14254602"
-     CDS             join(279..13433,13433..21514)
-                     /gene="orf1ab"
-                     /ribosomal_slippage
-                     /note="ORF1ab product; pp1ab"
+     CDS             279..13433
+                     /gene="orf1a"
                      /codon_start=1
-                     /product="1AB polyprotein"
-                     /protein_id="YP_009047202.1"
-                     /db_xref="GeneID:14254602"
-                     /translation="MSFVAGVTAQGARGTYRAALNSEKHQDHVSLTVPLCGSGNLVEK
-                     LSPWFMDGENAYEVVKAMLLKKEPLLYVPIRLAGHTRHLPGPRVYLVERLIACENPFM
-                     VNQLAYSSSANGSLVGTTLQGKPIGMFFPYDIELVTGKQNILLRKYGRGGYHYTPFHY
-                     ERDNTSCPEWMDDFEADPKGKYAQNLLKKLIGGDVTPVDQYMCGVDGKPISAYAFLMA
-                     KDGITKLADVEADVAARADDEGFITLKNNLYRLVWHVERKDVPYPKQSIFTINSVVQK
-                     DGVENTPPHYFTLGCKILTLTPRNKWSGVSDLSLKQKLLYTFYGKESLENPTYIYHSA
-                     FIECGSCGNDSWLTGNAIQGFACGCGASYTANDVEVQSSGMIKPNALLCATCPFAKGD
-                     SCSSNCKHSVAQLVSYLSERCNVIADSKSFTLIFGGVAYAYFGCEEGTMYFVPRAKSV
-                     VSRIGDSIFTGCTGSWNKVTQIANMFLEQTQHSLNFVGEFVVNDVVLAILSGTTTNVD
-                     KIRQLLKGVTLDKLRDYLADYDVAVTAGPFMDNAINVGGTGLQYAAITAPYVVLTGLG
-                     ESFKKVATIPYKVCNSVKDTLAYYAHSVLYRVFPYDMDSGVSSFSELLFDCVDLSVAS
-                     TYFLVRILQDKTGDFMSTIITSCQTAVSKLLDTCFEATEATFNFLLDLAGLFRIFLRN
-                     AYVYTSQGFVVVNGKVSTLVKQVLDLLNKGMQLLHTKVSWAGSKIIAVIYSGRESLIF
-                     PSGTYYCVTTKAKSVQQDLDVILPGEFSKKQLGLLQPTDNSTTVSVTVSSNMVETVVG
-                     QLEQTNMHSPDVIVGDYVIISEKLFVRSKEEDGFAFYPACTNGHAVPTLFRLKGGAPV
-                     KKVAFGGDQVHEVAAVRSVTVEYNIHAVLDTLLASSSLRTFVVDKSLSIEEFADVVKE
-                     QVSDLLVKLLRGMPIPDFDLDDFIDAPCYCFNAEGDASWSSTMIFSLHPVECDEECSE
-                     VEASDLEEGESECISETSTEQVDVSHETSDDEWAAAVDEAFPLDEAEDVTESVQEEAQ
-                     PVEVPVEDIAQVVIADTLQETPVVPDTVEVPPQVVKLPSAPQTIQPEVKEVAPVYEAD
-                     TEQTQNVTVKPKRLRKKRNVDPLSNFEHKVITECVTIVLGDAIQVAKCYGESVLVNAA
-                     NTHLKHGGGIAGAINAASKGAVQKESDEYILAKGPLQVGDSVLLQGHSLAKNILHVVG
-                     PDARAKQDVSLLSKCYKAMNAYPLVVTPLVSAGIFGVKPAVSFDYLIREAKTRVLVVV
-                     NSQDVYKSLTIVDIPQSLTFSYDGLRGAIRKAKDYGFTVFVCTDNSANTKVLRNKGVD
-                     YTKKFLTVDGVQYYCYTSKDTLDDILQQANKSVGIISMPLGYVSHGLDLMQAGSVVRR
-                     VNVPYVCLLANKEQEAILMSEDVKLNPSEDFIKHVRTNGGYNSWHLVEGELLVQDLRL
-                     NKLLHWSDQTICYKDSVFYVVKNSTAFPFETLSACRAYLDSRTTQQLTIEVLVTVDGV
-                     NFRTVVLNNKNTYRSQLGCVFFNGADISDTIPDEKQNGHSLYLADNLTADETKALKEL
-                     YGPVDPTFLHRFYSLKAAVHGWKMVVCDKVRSLKLSDNNCYLNAVIMTLDLLKDIKFV
-                     IPALQHAFMKHKGGDSTDFIALIMAYGNCTFGAPDDASRLLHTVLAKAELCCSARMVW
-                     REWCNVCGIKDVVLQGLKACCYVGVQTVEDLRARMTYVCQCGGERHRQLVEHTTPWLL
-                     LSGTPNEKLVTTSTAPDFVAFNVFQGIETAVGHYVHARLKGGLILKFDSGTVSKTSDW
-                     KCKVTDVLFPGQKYSSDCNVVRYSLDGNFRTEVDPDLSAFYVKDGKYFTSEPPVTYSP
-                     ATILAGSVYTNSCLVSSDGQPGGDAISLSFNNLLGFDSSKPVTKKYTYSFLPKEDGDV
-                     LLAEFDTYDPIYKNGAMYKGKPILWVNKASYDTNLNKFNRASLRQIFDVAPIELENKF
-                     TPLSVESTPVEPPTVDVVALQQEMTIVKCKGLNKPFVKDNVSFVADDSGTPVVEYLSK
-                     EDLHTLYVDPKYQVIVLKDNVLSSMLRLHTVESGDINVVAASGSLTRKVKLLFRASFY
-                     FKEFATRTFTATTAVGSCIKSVVRHLGVTKGILTGCFSFAKMLFMLPLAYFSDSKLGT
-                     TEVKVSALKTAGVVTGNVVKQCCTAAVDLSMDKLRRVDWKSTLRLLLMLCTTMVLLSS
-                     VYHLYVFNQVLSSDVMFEDAQGLKKFYKEVRAYLGISSACDGLASAYRANSFDVPTFC
-                     ANRSAMCNWCLISQDSITHYPALKMVQTHLSHYVLNIDWLWFAFETGLAYMLYTSAFN
-                     WLLLAGTLHYFFAQTSIFVDWRSYNYAVSSAFWLFTHIPMAGLVRMYNLLACLWLLRK
-                     FYQHVINGCKDTACLLCYKRNRLTRVEASTVVCGGKRTFYITANGGISFCRRHNWNCV
-                     DCDTAGVGNTFICEEVANDLTTALRRPINATDRSHYYVDSVTVKETVVQFNYRRDGQP
-                     FYERFPLCAFTNLDKLKFKEVCKTTTGIPEYNFIIYDSSDRGQESLARSACVYYSQVL
-                     CKSILLVDSSLVTSVGDSSEIATKMFDSFVNSFVSLYNVTRDKLEKLISTARDGVRRG
-                     DNFHSVLTTFIDAARGPAGVESDVETNEIVDSVQYAHKHDIQITNESYNNYVPSYVKP
-                     DSVSTSDLGSLIDCNAASVNQIVLRNSNGACIWNAAAYMKLSDALKRQIRIACRKCNL
-                     AFRLTTSKLRANDNILSVRFTANKIVGGAPTWFNALRDFTLKGYVLATIIVFLCAVLM
-                     YLCLPTFSMAPVEFYEDRILDFKVLDNGIIRDVNPDDKCFANKHRSFTQWYHEHVGGV
-                     YDNSITCPLTVAVIAGVAGARIPDVPTTLAWVNNQIIFFVSRVFANTGSVCYTPIDEI
-                     PYKSFSDSGCILPSECTMFRDAEGRMTPYCHDPTVLPGAFAYSQMRPHVRYDLYDGNM
-                     FIKFPEVVFESTLRITRTLSTQYCRFGSCEYAQEGVCITTNGSWAIFNDHHLNRPGVY
-                     CGSDFIDIVRRLAVSLFQPITYFQLTTSLVLGIGLCAFLTLLFYYINKVKRAFADYTQ
-                     CAVIAVVAAVLNSLCICFVTSIPLCIVPYTALYYYATFYFTNEPAFIMHVSWYIMFGP
-                     IVPIWMTCVYTVAMCFRHFFWVLAYFSKKHVEVFTDGKLNCSFQDAASNIFVINKDTY
-                     AALRNSLTNDAYSRFLGLFNKYKYFSGAMETAAYREAAACHLAKALQTYSETGSDLLY
-                     QPPNCSITSGVLQSGLVKMSHPSGDVEACMVQVTCGSMTLNGLWLDNTVWCPRHVMCP
-                     ADQLSDPNYDALLISMTNHSFSVQKHIGAPANLRVVGHAMQGTLLKLTVDVANPSTPA
-                     YTFTTVKPGAAFSVLACYNGRPTGTFTVVMRPNYTIKGSFLCGSCGSVGYTKEGSVIN
-                     FCYMHQMELANGTHTGSAFDGTMYGAFMDKQVHQVQLTDKYCSVNVVAWLYAAILNGC
-                     AWFVKPNRTSVVSFNEWALANQFTEFVGTQSVDMLAVKTGVAIEQLLYAIQQLYTGFQ
-                     GKQILGSTMLEDEFTPEDVNMQIMGVVMQSGVRKVTYGTAHWLFATLVSTYVIILQAT
-                     KFTLWNYLFETIPTQLFPLLFVTMAFVMLLVKHKHTFLTLFLLPVAICLTYANIVYEP
-                     TTPISSALIAVANWLAPTNAYMRTTHTDIGVYISMSLVLVIVVKRLYNPSLSNFALAL
-                     CSGVMWLYTYSIGEASSPIAYLVFVTTLTSDYTITVFVTVNLAKVCTYAIFAYSPQLT
-                     LVFPEVKMILLLYTCLGFMCTCYFGVFSLLNLKLRAPMGVYDFKVSTQEFRFMTANNL
-                     TAPRNSWEAMALNFKLIGIGGTPCIKVAAMQSKLTDLKCTSVVLLSVLQQLHLEANSR
-                     AWAFCVKCHNDILAATDPSEAFEKFVSLFATLMTFSGNVDLDALASDIFDTPSVLQAT
-                     LSEFSHLATFAELEAAQKAYQEAMDSGDTSPQVLKALQKAVNIAKNAYEKDKAVARKL
-                     ERMADQAMTSMYKQARAEDKKAKIVSAMQTMLFGMIKKLDNDVLNGIISNARNGCIPL
-                     SVIPLCASNKLRVVIPDFTVWNQVVTYPSLNYAGALWDITVINNVDNEIVKSSDVVDS
-                     NENLTWPLVLECTRASTSAVKLQNNEIKPSGLKTMVVSAGQEQTNCNTSSLAYYEPVQ
-                     GRKMLMALLSDNAYLKWARVEGKDGFVSVELQPPCKFLIAGPKGPEIRYLYFVKNLNN
-                     LHRGQVLGHIAATVRLQAGSNTEFASNSSVLSLVNFTVDPQKAYLDFVNAGGAPLTNC
-                     VKMLTPKTGTGIAISVKPESTADQETYGGASVCLYCRAHIEHPDVSGVCKYKGKFVQI
-                     PAQCVRDPVGFCLSNTPCNVCQYWIGYGCNCDSLRQAALPQSKDSNFLNRVRGSIVNA
-                     RIEPCSSGLSTDVVFRAFDICNYKAKVAGIGKYYKTNTCRFVELDDQGHHLDSYFVVK
-                     RHTMENYELEKHCYDLLRDCDAVAPHDFFIFDVDKVKTPHIVRQRLTEYTMMDLVYAL
-                     RHFDQNSEVLKAILVKYGCCDVTYFENKLWFDFVENPSVIGVYHKLGERVRQAILNTV
-                     KFCDHMVKAGLVGVLTLDNQDLNGKWYDFGDFVITQPGSGVAIVDSYYSYLMPVLSMT
-                     DCLAAETHRDCDFNKPLIEWPLTEYDFTDYKVQLFEKYFKYWDQTYHANCVNCTDDRC
-                     VLHCANFNVLFAMTMPKTCFGPIVRKIFVDGVPFVVSCGYHYKELGLVMNMDVSLHRH
-                     RLSLKELMMYAADPAMHIASSNAFLDLRTSCFSVAALTTGLTFQTVRPGNFNQDFYDF
-                     VVSKGFFKEGSSVTLKHFFFAQDGNAAITDYNYYSYNLPTMCDIKQMLFCMEVVNKYF
-                     EIYDGGCLNASEVVVNNLDKSAGHPFNKFGKARVYYESMSYQEQDELFAMTKRNVIPT
-                     MTQMNLKYAISAKNRARTVAGVSILSTMTNRQYHQKMLKSMAATRGATCVIGTTKFYG
-                     GWDFMLKTLYKDVDNPHLMGWDYPKCDRAMPNMCRIFASLILARKHGTCCTTRDRFYR
-                     LANECAQVLSEYVLCGGGYYVKPGGTSSGDATTAYANSVFNILQATTANVSALMGANG
-                     NKIVDKEVKDMQFDLYVNVYRSTSPDPKFVDKYYAFLNKHFSMMILSDDGVVCYNSDY
-                     AAKGYIAGIQNFKETLYYQNNVFMSEAKCWVETDLKKGPHEFCSQHTLYIKDGDDGYF
-                     LPYPDPSRILSAGCFVDDIVKTDGTLMVERFVSLAIDAYPLTKHEDIEYQNVFWVYLQ
-                     YIEKLYKDLTGHMLDSYSVMLCGDNSAKFWEEAFYRDLYSSPTTLQAVGSCVVCHSQT
-                     SLRCGTCIRRPFLCCKCCYDHVIATPHKMVLSVSPYVCNAPGCGVSDVTKLYLGGMSY
-                     FCVDHRPVCSFPLCANGLVFGLYKNMCTGSPSIVEFNRLATCDWTESGDYTLANTTTE
-                     PLKLFAAETLRATEEASKQSYAIATIKEIVGERQLLLVWEAGKSKPPLNRNYVFTGYH
-                     ITKNSKVQLGEYIFERIDYSDAVSYKSSTTYKLTVGDIFVLTSHSVATLTAPTIVNQE
-                     RYVKITGLYPTITVPEEFASHVANFQKSGYSKYVTVQGPPGTGKSHFAIGLAIYYPTA
-                     RVVYTACSHAAVDALCEKAFKYLNIAKCSRIIPAKARVECYDRFKVNETNSQYLFSTI
-                     NALPETSADILVVDEVSMCTNYDLSIINARIKAKHIVYVGDPAQLPAPRTLLTRGTLE
-                     PENFNSVTRLMCNLGPDIFLSMCYRCPKEIVSTVSALVYNNKLLAKKELSGQCFKILY
-                     KGNVTHDASSAINRPQLTFVKNFITANPAWSKAVFISPYNSQNAVSRSMLGLTTQTVD
-                     SSQGSEYQYVIFCQTADTAHANNINRFNVAITRAQKGILCVMTSQALFESLEFTELSF
-                     TNYKLQSQIVTGLFKDCSRETSGLSPAYAPTYVSVDDKYKTSDELCVNLNLPANVPYS
-                     RVISRMGFKLDATVPGYPKLFITREEAVRQVRSWIGFDVEGAHASRNACGTNVPLQLG
-                     FSTGVNFVVQPVGVVDTEWGNMLTGIAARPPPGEQFKHLVPLMHKGAAWPIVRRRIVQ
-                     MLSDTLDKLSDYCTFVCWAHGFELTSASYFCKIGKEQKCCMCNRRAAAYSSPLQSYAC
-                     WTHSCGYDYVYNPFFVDVQQWGYVGNLATNHDRYCSVHQGAHVASNDAIMTRCLAIHS
-                     CFIERVDWDIEYPYISHEKKLNSCCRIVERNVVRAALLAGSFDKVYDIGNPKGIPIVD
-                     DPVVDWHYFDAQPLTRKVQQLFYTEDMASRFADGLCLFWNCNVPKYPNNAIVCRFDTR
-                     VHSEFNLPGCDGGSLYVNKHAFHTPAYDVSAFRDLKPLPFFYYSTTPCEVHGNGSMIE
-                     DIDYVPLKSAVCITACNLGGAVCRKHATEYREYMEAYNLVSASGFRLWCYKTFDIYNL
-                     WSTFTKVQGLENIAFNVVKQGHFIGVEGELPVAVVNDKIFTKSGVNDICMFENKTTLP
-                     TNIAFELYAKRAVRSHPDFKLLHNLQADICYKFVLWDYERSNIYGTATIGVCKYTDID
-                     VNSALNICFDIRDNCSLEKFMSTPNAIFISDRKIKKYPCMVGPDYAYFNGAIIRDSDV
-                     VKQPVKFYLYKKVNNEFIDPTECIYTQSRSCSDFLPLSDMEKDFLSFDSDVFIKKYGL
-                     ENYAFEHVVYGDFSHTTLGGLHLLIGLYKKQQEGHIIMEEMLKGSSTIHNYFITETNT
-                     AAFKAVCSVIDLKLDDFVMILKSQDLGVVSKVVKVPIDLTMIEFMLWCKDGQVQTFYP
-                     RLQASADWKPGHAMPSLFKVQNVNLERCELANYKQSIPMPRGVHMNIAKYMQLCQYLN
-                     TCTLAVPANMRVIHFGAGSDKGIAPGTSVLRQWLPTDAIIIDNDLNEFVSDADITLFG
-                     DCVTVRVGQQVDLVISDMYDPTTKNVTGSNESKALFFTYLCNLINNNLALGGSVAIKI
-                     TEHSWSVELYELMGKFAWWTVFCTNANASSSEGFLLGINYLGTIKENIDGGAMHANYI
-                     FWRNSTPMNLSTYSLFDLSKFQLKLKGTPVLQLKESQINELVISLLSQGKLLIRDNDT
-                     LSVSTDVLVNTYRKLR"
-     mat_peptide     279..857
-                     /gene="orf1ab"
-                     /product="nsp1 protein"
-                     /protein_id="YP_009047213.1"
-     mat_peptide     858..2837
-                     /gene="orf1ab"
-                     /product="nsp2 protein"
-                     /protein_id="YP_009047214.1"
-     mat_peptide     2838..8498
-                     /gene="orf1ab"
-                     /product="nsp3 protein"
-                     /note="putative ADP-ribose 1'-phosphatase, putative
-                     papain-like proteinase 2, putative transmembrane domain 1"
-                     /protein_id="YP_009047215.1"
-     mat_peptide     8499..10019
-                     /gene="orf1ab"
-                     /product="nsp4 protein"
-                     /note="putative transmembrane domain 2"
-                     /protein_id="YP_009047216.1"
-     mat_peptide     10020..10937
-                     /gene="orf1ab"
-                     /product="nsp5 protein"
-                     /note="3C-like cysteine proteinase"
-                     /protein_id="YP_009047217.1"
-     mat_peptide     10938..11813
-                     /gene="orf1ab"
-                     /product="nsp6 protein"
-                     /note="putative transmembrane protein 3"
-                     /protein_id="YP_009047218.1"
-     mat_peptide     11814..12062
-                     /gene="orf1ab"
-                     /product="nsp7 protein"
-                     /protein_id="YP_009047219.1"
-     mat_peptide     12063..12659
-                     /gene="orf1ab"
-                     /product="nsp8 protein"
-                     /note="putative primase"
-                     /protein_id="YP_009047220.1"
-     mat_peptide     12660..12989
-                     /gene="orf1ab"
-                     /product="nsp9 protein"
-                     /protein_id="YP_009047221.1"
-     mat_peptide     12990..13409
-                     /gene="orf1ab"
-                     /product="nsp10 protein"
-                     /protein_id="YP_009047222.1"
-     mat_peptide     join(13410..13433,13433..16207)
-                     /gene="orf1ab"
-                     /product="RNA-dependent RNA polymerase"
-                     /note="RdRp; nsp12 protein"
-                     /protein_id="YP_009047223.1"
-     mat_peptide     16208..18001
-                     /gene="orf1ab"
-                     /product="Hel"
-                     /note="putative zinc-binding domain, putative superfamily
-                     1 helicase; nsp13 protein"
-                     /protein_id="YP_009047224.1"
-     mat_peptide     18002..19573
-                     /gene="orf1ab"
-                     /product="ExoN"
-                     /note="3' to 5' exonuclease, N7-methyltransferase; nsp14
-                     protein"
-                     /protein_id="YP_009047225.1"
-     mat_peptide     19574..20602
-                     /gene="orf1ab"
-                     /product="NendoU"
-                     /note="nidoviral endoribonuclease specific for U;
-                     endoRNAse; nsp15 protein"
-                     /protein_id="YP_009047226.1"
-     mat_peptide     20603..21511
-                     /gene="orf1ab"
-                     /product="2'-O-methyltransferase"
-                     /note="S-adenosylmethionine-dependent ribose
-                     2'-O-methyltransferase; 2'O-MTase; nsp16 protein"
-                     /protein_id="YP_009047227.1"
-     CDS             279..13454
-                     /gene="orf1ab"
-                     /note="ORF1a product; pp1a"
+                     /transl_table=1
+                     /product="ORF1a polyprotein"
+     CDS             13433..21514
+                     /gene="orf1b"
                      /codon_start=1
-                     /product="1A polyprotein"
-                     /protein_id="YP_009047203.1"
-                     /db_xref="GeneID:14254602"
-                     /translation="MSFVAGVTAQGARGTYRAALNSEKHQDHVSLTVPLCGSGNLVEK
-                     LSPWFMDGENAYEVVKAMLLKKEPLLYVPIRLAGHTRHLPGPRVYLVERLIACENPFM
-                     VNQLAYSSSANGSLVGTTLQGKPIGMFFPYDIELVTGKQNILLRKYGRGGYHYTPFHY
-                     ERDNTSCPEWMDDFEADPKGKYAQNLLKKLIGGDVTPVDQYMCGVDGKPISAYAFLMA
-                     KDGITKLADVEADVAARADDEGFITLKNNLYRLVWHVERKDVPYPKQSIFTINSVVQK
-                     DGVENTPPHYFTLGCKILTLTPRNKWSGVSDLSLKQKLLYTFYGKESLENPTYIYHSA
-                     FIECGSCGNDSWLTGNAIQGFACGCGASYTANDVEVQSSGMIKPNALLCATCPFAKGD
-                     SCSSNCKHSVAQLVSYLSERCNVIADSKSFTLIFGGVAYAYFGCEEGTMYFVPRAKSV
-                     VSRIGDSIFTGCTGSWNKVTQIANMFLEQTQHSLNFVGEFVVNDVVLAILSGTTTNVD
-                     KIRQLLKGVTLDKLRDYLADYDVAVTAGPFMDNAINVGGTGLQYAAITAPYVVLTGLG
-                     ESFKKVATIPYKVCNSVKDTLAYYAHSVLYRVFPYDMDSGVSSFSELLFDCVDLSVAS
-                     TYFLVRILQDKTGDFMSTIITSCQTAVSKLLDTCFEATEATFNFLLDLAGLFRIFLRN
-                     AYVYTSQGFVVVNGKVSTLVKQVLDLLNKGMQLLHTKVSWAGSKIIAVIYSGRESLIF
-                     PSGTYYCVTTKAKSVQQDLDVILPGEFSKKQLGLLQPTDNSTTVSVTVSSNMVETVVG
-                     QLEQTNMHSPDVIVGDYVIISEKLFVRSKEEDGFAFYPACTNGHAVPTLFRLKGGAPV
-                     KKVAFGGDQVHEVAAVRSVTVEYNIHAVLDTLLASSSLRTFVVDKSLSIEEFADVVKE
-                     QVSDLLVKLLRGMPIPDFDLDDFIDAPCYCFNAEGDASWSSTMIFSLHPVECDEECSE
-                     VEASDLEEGESECISETSTEQVDVSHETSDDEWAAAVDEAFPLDEAEDVTESVQEEAQ
-                     PVEVPVEDIAQVVIADTLQETPVVPDTVEVPPQVVKLPSAPQTIQPEVKEVAPVYEAD
-                     TEQTQNVTVKPKRLRKKRNVDPLSNFEHKVITECVTIVLGDAIQVAKCYGESVLVNAA
-                     NTHLKHGGGIAGAINAASKGAVQKESDEYILAKGPLQVGDSVLLQGHSLAKNILHVVG
-                     PDARAKQDVSLLSKCYKAMNAYPLVVTPLVSAGIFGVKPAVSFDYLIREAKTRVLVVV
-                     NSQDVYKSLTIVDIPQSLTFSYDGLRGAIRKAKDYGFTVFVCTDNSANTKVLRNKGVD
-                     YTKKFLTVDGVQYYCYTSKDTLDDILQQANKSVGIISMPLGYVSHGLDLMQAGSVVRR
-                     VNVPYVCLLANKEQEAILMSEDVKLNPSEDFIKHVRTNGGYNSWHLVEGELLVQDLRL
-                     NKLLHWSDQTICYKDSVFYVVKNSTAFPFETLSACRAYLDSRTTQQLTIEVLVTVDGV
-                     NFRTVVLNNKNTYRSQLGCVFFNGADISDTIPDEKQNGHSLYLADNLTADETKALKEL
-                     YGPVDPTFLHRFYSLKAAVHGWKMVVCDKVRSLKLSDNNCYLNAVIMTLDLLKDIKFV
-                     IPALQHAFMKHKGGDSTDFIALIMAYGNCTFGAPDDASRLLHTVLAKAELCCSARMVW
-                     REWCNVCGIKDVVLQGLKACCYVGVQTVEDLRARMTYVCQCGGERHRQLVEHTTPWLL
-                     LSGTPNEKLVTTSTAPDFVAFNVFQGIETAVGHYVHARLKGGLILKFDSGTVSKTSDW
-                     KCKVTDVLFPGQKYSSDCNVVRYSLDGNFRTEVDPDLSAFYVKDGKYFTSEPPVTYSP
-                     ATILAGSVYTNSCLVSSDGQPGGDAISLSFNNLLGFDSSKPVTKKYTYSFLPKEDGDV
-                     LLAEFDTYDPIYKNGAMYKGKPILWVNKASYDTNLNKFNRASLRQIFDVAPIELENKF
-                     TPLSVESTPVEPPTVDVVALQQEMTIVKCKGLNKPFVKDNVSFVADDSGTPVVEYLSK
-                     EDLHTLYVDPKYQVIVLKDNVLSSMLRLHTVESGDINVVAASGSLTRKVKLLFRASFY
-                     FKEFATRTFTATTAVGSCIKSVVRHLGVTKGILTGCFSFAKMLFMLPLAYFSDSKLGT
-                     TEVKVSALKTAGVVTGNVVKQCCTAAVDLSMDKLRRVDWKSTLRLLLMLCTTMVLLSS
-                     VYHLYVFNQVLSSDVMFEDAQGLKKFYKEVRAYLGISSACDGLASAYRANSFDVPTFC
-                     ANRSAMCNWCLISQDSITHYPALKMVQTHLSHYVLNIDWLWFAFETGLAYMLYTSAFN
-                     WLLLAGTLHYFFAQTSIFVDWRSYNYAVSSAFWLFTHIPMAGLVRMYNLLACLWLLRK
-                     FYQHVINGCKDTACLLCYKRNRLTRVEASTVVCGGKRTFYITANGGISFCRRHNWNCV
-                     DCDTAGVGNTFICEEVANDLTTALRRPINATDRSHYYVDSVTVKETVVQFNYRRDGQP
-                     FYERFPLCAFTNLDKLKFKEVCKTTTGIPEYNFIIYDSSDRGQESLARSACVYYSQVL
-                     CKSILLVDSSLVTSVGDSSEIATKMFDSFVNSFVSLYNVTRDKLEKLISTARDGVRRG
-                     DNFHSVLTTFIDAARGPAGVESDVETNEIVDSVQYAHKHDIQITNESYNNYVPSYVKP
-                     DSVSTSDLGSLIDCNAASVNQIVLRNSNGACIWNAAAYMKLSDALKRQIRIACRKCNL
-                     AFRLTTSKLRANDNILSVRFTANKIVGGAPTWFNALRDFTLKGYVLATIIVFLCAVLM
-                     YLCLPTFSMAPVEFYEDRILDFKVLDNGIIRDVNPDDKCFANKHRSFTQWYHEHVGGV
-                     YDNSITCPLTVAVIAGVAGARIPDVPTTLAWVNNQIIFFVSRVFANTGSVCYTPIDEI
-                     PYKSFSDSGCILPSECTMFRDAEGRMTPYCHDPTVLPGAFAYSQMRPHVRYDLYDGNM
-                     FIKFPEVVFESTLRITRTLSTQYCRFGSCEYAQEGVCITTNGSWAIFNDHHLNRPGVY
-                     CGSDFIDIVRRLAVSLFQPITYFQLTTSLVLGIGLCAFLTLLFYYINKVKRAFADYTQ
-                     CAVIAVVAAVLNSLCICFVTSIPLCIVPYTALYYYATFYFTNEPAFIMHVSWYIMFGP
-                     IVPIWMTCVYTVAMCFRHFFWVLAYFSKKHVEVFTDGKLNCSFQDAASNIFVINKDTY
-                     AALRNSLTNDAYSRFLGLFNKYKYFSGAMETAAYREAAACHLAKALQTYSETGSDLLY
-                     QPPNCSITSGVLQSGLVKMSHPSGDVEACMVQVTCGSMTLNGLWLDNTVWCPRHVMCP
-                     ADQLSDPNYDALLISMTNHSFSVQKHIGAPANLRVVGHAMQGTLLKLTVDVANPSTPA
-                     YTFTTVKPGAAFSVLACYNGRPTGTFTVVMRPNYTIKGSFLCGSCGSVGYTKEGSVIN
-                     FCYMHQMELANGTHTGSAFDGTMYGAFMDKQVHQVQLTDKYCSVNVVAWLYAAILNGC
-                     AWFVKPNRTSVVSFNEWALANQFTEFVGTQSVDMLAVKTGVAIEQLLYAIQQLYTGFQ
-                     GKQILGSTMLEDEFTPEDVNMQIMGVVMQSGVRKVTYGTAHWLFATLVSTYVIILQAT
-                     KFTLWNYLFETIPTQLFPLLFVTMAFVMLLVKHKHTFLTLFLLPVAICLTYANIVYEP
-                     TTPISSALIAVANWLAPTNAYMRTTHTDIGVYISMSLVLVIVVKRLYNPSLSNFALAL
-                     CSGVMWLYTYSIGEASSPIAYLVFVTTLTSDYTITVFVTVNLAKVCTYAIFAYSPQLT
-                     LVFPEVKMILLLYTCLGFMCTCYFGVFSLLNLKLRAPMGVYDFKVSTQEFRFMTANNL
-                     TAPRNSWEAMALNFKLIGIGGTPCIKVAAMQSKLTDLKCTSVVLLSVLQQLHLEANSR
-                     AWAFCVKCHNDILAATDPSEAFEKFVSLFATLMTFSGNVDLDALASDIFDTPSVLQAT
-                     LSEFSHLATFAELEAAQKAYQEAMDSGDTSPQVLKALQKAVNIAKNAYEKDKAVARKL
-                     ERMADQAMTSMYKQARAEDKKAKIVSAMQTMLFGMIKKLDNDVLNGIISNARNGCIPL
-                     SVIPLCASNKLRVVIPDFTVWNQVVTYPSLNYAGALWDITVINNVDNEIVKSSDVVDS
-                     NENLTWPLVLECTRASTSAVKLQNNEIKPSGLKTMVVSAGQEQTNCNTSSLAYYEPVQ
-                     GRKMLMALLSDNAYLKWARVEGKDGFVSVELQPPCKFLIAGPKGPEIRYLYFVKNLNN
-                     LHRGQVLGHIAATVRLQAGSNTEFASNSSVLSLVNFTVDPQKAYLDFVNAGGAPLTNC
-                     VKMLTPKTGTGIAISVKPESTADQETYGGASVCLYCRAHIEHPDVSGVCKYKGKFVQI
-                     PAQCVRDPVGFCLSNTPCNVCQYWIGYGCNCDSLRQAALPQSKDSNFLNESGVLL"
-     mat_peptide     279..857
-                     /gene="orf1ab"
-                     /product="nsp1 protein"
-                     /protein_id="YP_009047229.1"
-     mat_peptide     858..2837
-                     /gene="orf1ab"
-                     /product="nsp2 protein"
-                     /protein_id="YP_009047230.1"
-     mat_peptide     2838..8498
-                     /gene="orf1ab"
-                     /product="nsp3 protein"
-                     /note="putative ADP-ribose 1'-phosphatase, putative
-                     papain-like proteinase 2, putative transmembrane domain 1"
-                     /protein_id="YP_009047231.1"
-     mat_peptide     8499..10019
-                     /gene="orf1ab"
-                     /product="nsp4 protein"
-                     /note="putative transmembrane domain 2"
-                     /protein_id="YP_009047232.1"
-     mat_peptide     10020..10937
-                     /gene="orf1ab"
-                     /product="nsp5 protein"
-                     /note="3C-like cysteine proteinase"
-                     /protein_id="YP_009047233.1"
-     mat_peptide     10938..11813
-                     /gene="orf1ab"
-                     /product="nsp6 protein"
-                     /note="putative transmembrane domain 3"
-                     /protein_id="YP_009047234.1"
-     mat_peptide     11814..12062
-                     /gene="orf1ab"
-                     /product="nsp7 protein"
-                     /protein_id="YP_009047235.1"
-     mat_peptide     12063..12659
-                     /gene="orf1ab"
-                     /product="nsp8 protein"
-                     /note="putative primase"
-                     /protein_id="YP_009047236.1"
-     mat_peptide     12660..12989
-                     /gene="orf1ab"
-                     /product="nsp9 protein"
-                     /protein_id="YP_009047237.1"
-     mat_peptide     12990..13409
-                     /gene="orf1ab"
-                     /product="nsp10 protein"
-                     /protein_id="YP_009047238.1"
-     mat_peptide     13410..13451
-                     /gene="orf1ab"
-                     /product="nsp11 protein"
-                     /protein_id="YP_009047228.1"
-     gene            21456..25517
-                     /gene="S"
-                     /db_xref="GeneID:14254594"
+                     /transl_table=1
+                     /product="ORF1b frameshift region"
      CDS             21456..25517
                      /gene="S"
-                     /note="S protein; surface glycoprotein"
                      /codon_start=1
-                     /product="spike protein"
-                     /protein_id="YP_009047204.1"
-                     /db_xref="GeneID:14254594"
-                     /translation="MIHSVFLLMFLLTPTESYVDVGPDSVKSACIEVDIQQTFFDKTW
-                     PRPIDVSKADGIIYPQGRTYSNITITYQGLFPYQGDHGDMYVYSAGHATGTTPQKLFV
-                     ANYSQDVKQFANGFVVRIGAAANSTGTVIISPSTSATIRKIYPAFMLGSSVGNFSDGK
-                     MGRFFNHTLVLLPDGCGTLLRAFYCILEPRSGNHCPAGNSYTSFATYHTPATDCSDGN
-                     YNRNASLNSFKEYFNLRNCTFMYTYNITEDEILEWFGITQTAQGVHLFSSRYVDLYGG
-                     NMFQFATLPVYDTIKYYSIIPHSIRSIQSDRKAWAAFYVYKLQPLTFLLDFSVDGYIR
-                     RAIDCGFNDLSQLHCSYESFDVESGVYSVSSFEAKPSGSVVEQAEGVECDFSPLLSGT
-                     PPQVYNFKRLVFTNCNYNLTKLLSLFSVNDFTCSQISPAAIASNCYSSLILDYFSYPL
-                     SMKSDLSVSSAGPISQFNYKQSFSNPTCLILATVPHNLTTITKPLKYSYINKCSRLLS
-                     DDRTEVPQLVNANQYSPCVSIVPSTVWEDGDYYRKQLSPLEGGGWLVASGSTVAMTEQ
-                     LQMGFGITVQYGTDTNSVCPKLEFANDTKIASQLGNCVEYSLYGVSGRGVFQNCTAVG
-                     VRQQRFVYDAYQNLVGYYSDDGNYYCLRACVSVPVSVIYDKETKTHATLFGSVACEHI
-                     SSTMSQYSRSTRSMLKRRDSTYGPLQTPVGCVLGLVNSSLFVEDCKLPLGQSLCALPD
-                     TPSTLTPRSVRSVPGEMRLASIAFNHPIQVDQLNSSYFKLSIPTNFSFGVTQEYIQTT
-                     IQKVTVDCKQYVCNGFQKCEQLLREYGQFCSKINQALHGANLRQDDSVRNLFASVKSS
-                     QSSPIIPGFGGDFNLTLLEPVSISTGSRSARSAIEDLLFDKVTIADPGYMQGYDDCMQ
-                     QGPASARDLICAQYVAGYKVLPPLMDVNMEAAYTSSLLGSIAGVGWTAGLSSFAAIPF
-                     AQSIFYRLNGVGITQQVLSENQKLIANKFNQALGAMQTGFTTTNEAFQKVQDAVNNNA
-                     QALSKLASELSNTFGAISASIGDIIQRLDVLEQDAQIDRLINGRLTTLNAFVAQQLVR
-                     SESAALSAQLAKDKVNECVKAQSKRSGFCGQGTHIVSFVVNAPNGLYFMHVGYYPSNH
-                     IEVVSAYGLCDAANPTNCIAPVNGYFIKTNNTRIVDEWSYTGSSFYAPEPITSLNTKY
-                     VAPQVTYQNISTNLPPPLLGNSTGIDFQDELDEFFKNVSTSIPNFGSLTQINTTLLDL
-                     TYEMLSLQQVVKALNESYIDLKELGNYTYYNKWPWYIWLGFIAGLVALALCVFFILCC
-                     TGCGTNCMGKLKCNRCCDRYEEYDLEPHKVHVH"
-     gene            25532..25843
-                     /gene="orf3"
-                     /db_xref="GeneID:14254595"
+                     /transl_table=1
+                     /product="spike glycoprotein"
      CDS             25532..25843
-                     /gene="orf3"
-                     /note="ORF3 protein"
+                     /gene="ORF3"
                      /codon_start=1
+                     /transl_table=1
                      /product="NS3 protein"
-                     /protein_id="YP_009047205.1"
-                     /db_xref="GeneID:14254595"
-                     /translation="MRVQRPPTLLLVFSLSLLVTASSKPLYVPEHCQNYSGCMLRACI
-                     KTAQADTAGLYTNFRIDVPSAESTGTQSVSVDLESTSTHDGPTEHVTSVNLFDVGYSV
-                     N"
-     gene            25852..26181
-                     /gene="orf4a"
-                     /db_xref="GeneID:14254596"
      CDS             25852..26181
-                     /gene="orf4a"
-                     /note="ORF4a protein"
+                     /gene="ORF4a"
                      /codon_start=1
+                     /transl_table=1
                      /product="NS4A protein"
-                     /protein_id="YP_009047206.1"
-                     /db_xref="GeneID:14254596"
-                     /translation="MDYVSLLNQIWQKYLNSPYTTCLYIPKPTAKYTPLVGTSLHPVL
-                     WNCQLSFAGYTESAVNSTKALAKQDAAQRIAWLLHKDGGIPDGCSLYLRHSSLFAQSE
-                     EEEPFSN"
-     gene            26093..26833
-                     /gene="orf4b"
-                     /db_xref="GeneID:14254597"
      CDS             26093..26833
-                     /gene="orf4b"
-                     /note="ORF4b protein"
+                     /gene="ORF4b"
                      /codon_start=1
+                     /transl_table=1
                      /product="NS4B protein"
-                     /protein_id="YP_009047207.1"
-                     /db_xref="GeneID:14254597"
-                     /translation="MEESLMDVPSTSGTQVYSRKARKRSHSPTKKLRYVKRRFSLLRH
-                     EDLSVIVQPTHYVRVTFSDPNMWYLRSGHHLHSVHNWLKPYGGQPVSEYHITLALLNL
-                     TDEDLARDFSPIALFLRNVRFELHEFALLRKTLVLNASEIYCANIHRFKPVYRVNTAI
-                     PTIKDWLLVQGFSLYHSGLPLHMSISKLHALDDVTRNYIITMPCFRTYPQQMFVTPLA
-                     VDVVSIRSSNQGNKQIVHSYPILHHPGF"
-     gene            26840..27514
-                     /gene="orf5"
-                     /db_xref="GeneID:14254598"
      CDS             26840..27514
-                     /gene="orf5"
-                     /note="ORF5 protein"
+                     /gene="ORF5"
                      /codon_start=1
+                     /transl_table=1
                      /product="NS5 protein"
-                     /protein_id="YP_009047208.1"
-                     /db_xref="GeneID:14254598"
-                     /translation="MAFSASLFKPVQLVPVSPAFHRIESTDSIVFTYIPASGYVAALA
-                     VNVCLIPLLLLLRQDTCRRSIIRTMVLYFLVLYNFLLAIVLVNGVHYPTGSCLIAFLV
-                     ILIILWFVDRIRFCLMLNSYIPLFDMRSHFIRVSTVSSHGMVPVIHTKPLFIRNFDQR
-                     CSCSRCFYLHSSTYIECTYISRFSKISLVSVTDFSLNGNVSTVFVPATRDSVPLHIIA
-                     PSSLIV"
-     gene            27590..27838
-                     /gene="E"
-                     /db_xref="GeneID:14254599"
      CDS             27590..27838
                      /gene="E"
-                     /note="E protein"
                      /codon_start=1
+                     /transl_table=1
                      /product="envelope protein"
-                     /protein_id="YP_009047209.1"
-                     /db_xref="GeneID:14254599"
-                     /translation="MLPFVQERIGLFIVNFFIFTVVCAITLLVCMAFLTATRLCVQCM
-                     TGFNTLLVQPALYLYNTGRSVYVKFQDSKPPLPPDEWV"
-     gene            27853..28512
-                     /gene="M"
-                     /db_xref="GeneID:14254600"
      CDS             27853..28512
                      /gene="M"
-                     /note="M protein"
                      /codon_start=1
-                     /product="membrane protein"
-                     /protein_id="YP_009047210.1"
-                     /db_xref="GeneID:14254600"
-                     /translation="MSNMTQLTEAQIIAIIKDWNFAWSLIFLLITIVLQYGYPSRSMT
-                     VYVFKMFVLWLLWPSSMALSIFSAVYPIDLASQIISGIVAAVSAMMWISYFVQSIRLF
-                     MRTGSWWSFNPETNCLLNVPFGGTTVVRPLVEDSTSVTAVVTNGHLKMAGMHFGACDY
-                     DRLPNEVTVAKPNVLIALKMVKRQSYGTNSGVAIYHRYKAGNYRSPPITADIELALLR
-                     A"
-     gene            28566..29807
-                     /gene="N"
-                     /db_xref="GeneID:14254601"
+                     /transl_table=1
+                     /product="membrane glycoprotein"
      CDS             28566..29807
                      /gene="N"
-                     /note="N protein; nucleoprotein"
                      /codon_start=1
-                     /product="nucleocapsid protein"
-                     /protein_id="YP_009047211.1"
-                     /db_xref="GeneID:14254601"
-                     /translation="MASPAAPRAVSFADNNDITNTNLSRGRGRNPKPRAAPNNTVSWY
-                     TGLTQHGKVPLTFPPGQGVPLNANSTPAQNAGYWRRQDRKINTGNGIKQLAPRWYFYY
-                     TGTGPEAALPFRAVKDGIVWVHEDGATDAPSTFGTRNPNNDSAIVTQFAPGTKLPKNF
-                     HIEGTGGNSQSSSRASSLSRNSSRSSSQGSRSGNSTRGTSPGPSGIGAVGGDLLYLDL
-                     LNRLQALESGKVKQSQPKVITKKDAAAAKNKMRHKRTSTKSFNMVQAFGLRGPGDLQG
-                     NFGDLQLNKLGTEDPRWPQIAELAPTASAFMGMSQFKLTHQNNDDHGNPVYFLRYSGA
-                     IKLDPKNPNYNKWLELLEQNIDAYKTFPKKEKKQKAPKEESTDQMSEPPKEQRVQGSI
-                     TQRTRTRPSVQPGPMIDVNTD"
-     gene            28762..29100
-                     /gene="orf8b"
-                     /db_xref="GeneID:19910005"
+                     /transl_table=1
+                     /product="nucleocapsid phosphoprotein"
      CDS             28762..29100
-                     /gene="orf8b"
+                     /gene="ORF8b"
                      /codon_start=1
-                     /product="ORF8b protein"
-                     /protein_id="YP_009047212.1"
-                     /db_xref="GeneID:19910005"
-                     /translation="MPILPLRKMLGIGGDRTEKLIPGMELSNWLPGGTSTTLELDPKQ
-                     HSHSGLLRMASFGSMKMAPLMLLQLLGRGTLTMIQLLLHNSRPVLSFLKTSTLRGLEA
-                     IVNHLQEPLA"
-     3'UTR           29101..30119
-ORIGIN      
+                     /transl_table=1
+                     /product="ORF8b protein; internal ORF in N"
+BASE COUNT      7900 a    6116 c    6304 g    9799 t
+ORIGIN
         1 gatttaagtg aatagcttgg ctatctcact tcccctcgtt ctcttgcaga actttgattt
        61 taacgaactt aaataaaagc cctgttgttt agcgtatcgt tgcacttgtc tggtgggatt
       121 gtggcattaa tttgcctgct catctaggca gtggacatat gctcaacact gggtataatt
@@ -1064,4 +579,3 @@ ORIGIN
     30001 ctgcttgatt gcaagtgaac agtgcccccc gggaagagct ctacagtgtg aaatgtaaat
     30061 aaaaaatagc tattattcaa ttagattagg ctaattagat gatttgcaaa aaaaaaaaa
 //
-

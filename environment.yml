@@ -11,5 +11,7 @@ dependencies:
   - pandas=2.3
   - python=3.13
   - ruff
+  - scipy=1.17
   - snakefmt
   - snakemake=9.16
+  - statsmodels=0.14

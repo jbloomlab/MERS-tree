@@ -22,11 +22,16 @@ accession_annotations:
     tsv: data/accession_annotations/experimental_validation_accessions.tsv
     annotation_name: experimental_group
 
+# for classifying branches as human-to-human
+h2h_params:
+  max_time_interval_days: 30  # require parent cluster to have sequence collected within this many days of descendant
+  max_parent_clusters: 2  # trace up a max of this many clusters to a potential parent (eg, through internal nodes)
+
 # trees to build
 trees:
   genome-all: &genome-all
     sequences: "results/sequences/genomes.fasta"
-    reference_gb: "data/reference/genome.gb"  # reference sequence for alignment
+    reference_gb: "data/reference/NC_019843_augur_minimal.gb"  # reference sequence for alignment
     mask_bed: "data/mask/genome_mask.bed"  # sites to mask in alignment
     max_reference_divergence: 0.1  # only keep sequences w <= divergence to reference
     title: "MERS-CoV genome phylogeny annotated by spike phenotypes"

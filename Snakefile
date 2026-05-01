@@ -14,6 +14,7 @@ rule all:
             tree=config["trees"],
         ),
         config["experimental_validation_spikes"]["output_tsv"],
+        expand("results/trees/{tree}/h2h_mutation_list.tsv", tree=config["trees"]),
 
 
 rule download_mers_sequences:
@@ -434,6 +435,31 @@ rule generate_annotation_auspice_config:
         "scripts/generate_annotation_auspice_config.py"
 
 
+rule classify_h2h_branches:
+    """Classify human-to-human transmission branches."""
+    input:
+        tree=rules.refine.output.tree,
+        branch_lengths=rules.refine.output.node_data,
+        nt_muts=rules.ancestral.output.node_data,
+        aa_muts=rules.translate.output.node_data,
+        metadata=lambda wc: (
+            f"results/trees/{wc.tree}/metadata_annotated.tsv"
+            if config["accession_annotations"]
+            else f"results/trees/{wc.tree}/metadata_with_country.tsv"
+        ),
+    output:
+        h2h_branches="results/trees/{tree}/h2h_branches.json",
+        h2h_mutation_list="results/trees/{tree}/h2h_mutation_list.tsv",
+    log:
+        "results/logs/classify_h2h_branches_{tree}.txt",
+    conda:
+        "environment.yml"
+    params:
+        **config["h2h_params"],
+    script:
+        "scripts/classify_h2h_branches.py"
+
+
 rule export:
     """Export auspice JSON for visualization."""
     input:
@@ -442,6 +468,7 @@ rule export:
         nt_muts=rules.ancestral.output.node_data,
         aa_muts=rules.translate.output.node_data,
         mutation_effects_scores=rules.score_mutation_effects.output.node_data,
+        h2h_branches=rules.classify_h2h_branches.output.h2h_branches,
         metadata=lambda wc: (
             f"results/trees/{wc.tree}/metadata_annotated.tsv"
             if config["accession_annotations"]
@@ -465,7 +492,7 @@ rule export:
         augur export v2 \
             --tree {input.tree} \
             --node-data {input.branch_lengths} {input.nt_muts} {input.aa_muts} \
-                {input.mutation_effects_scores} \
+                {input.mutation_effects_scores} {input.h2h_branches} \
             --include-root-sequence-inline \
             --metadata {input.metadata} \
             --metadata-id-columns {params.strain_id} \
