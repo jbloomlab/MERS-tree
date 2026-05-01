@@ -14,8 +14,16 @@ rule all:
             tree=config["trees"],
         ),
         config["experimental_validation_spikes"]["output_tsv"],
-        expand("results/trees/{tree}/h2h_mutation_list.tsv", tree=config["trees"]),
-        expand("results/trees/{tree}/h2h_analysis_report.txt", tree=config["trees"]),
+        expand(
+            "results/trees/{tree}/{branch_type}_mutation_list.tsv",
+            tree=config["trees"],
+            branch_type=["human", "h2h"],
+            ),
+        expand(
+            "results/trees/{tree}/{branch_type}_analysis_report.txt",
+            tree=config["trees"],
+            branch_type=["human", "h2h"],
+        ),
 
 
 rule download_mers_sequences:
@@ -461,21 +469,44 @@ rule classify_h2h_branches:
         "scripts/classify_h2h_branches.py"
 
 
-rule analyze_h2h_mutations:
-    """Analyze human-to-human versus non-human-to-human branch mutations."""
+rule classify_human_branches:
     input:
-        h2h_mutation_list=rules.classify_h2h_branches.output.h2h_mutation_list,
+        tree=rules.refine.output.tree,
+        nt_muts=rules.ancestral.output.node_data,
+        aa_muts=rules.translate.output.node_data,
+        metadata=lambda wc: (
+            f"results/trees/{wc.tree}/metadata_annotated.tsv"
+            if config["accession_annotations"]
+            else f"results/trees/{wc.tree}/metadata_with_country.tsv"
+        ),
+    output:
+        human_branches="results/trees/{tree}/human_branches.json",
+        human_mutation_list="results/trees/{tree}/human_mutation_list.tsv",
+    log:
+        "results/logs/classify_human_branches_{tree}.txt",
+    conda:
+        "environment.yml"
+    script:
+        "scripts/classify_human_branches.py"
+
+
+rule analyze_mutations:
+    """Analyze mutations on different branch types (eg, human or h2h)."""
+    input:
+        mutation_list="results/trees/{tree}/{branch_type}_mutation_list.tsv",
         tree=rules.refine.output.tree,
         nt_muts=rules.ancestral.output.node_data,
         aa_muts=rules.translate.output.node_data,
     output:
-        report="results/trees/{tree}/h2h_analysis_report.txt",
+        report="results/trees/{tree}/{branch_type}_analysis_report.txt",
     log:
-        "results/logs/analyze_h2h_mutations_{tree}.txt",
+        "results/logs/analyze_h2h_mutations_{tree}_{branch_type}.txt",
+    wildcard_constraints:
+        branch_type="h2h|human",
     conda:
         "environment.yml"
     script:
-        "scripts/analyze_h2h_mutations.py"
+        "scripts/analyze_mutations.py"
 
 
 rule export:
@@ -487,6 +518,7 @@ rule export:
         aa_muts=rules.translate.output.node_data,
         mutation_effects_scores=rules.score_mutation_effects.output.node_data,
         h2h_branches=rules.classify_h2h_branches.output.h2h_branches,
+        human_branches=rules.classify_human_branches.output.human_branches,
         metadata=lambda wc: (
             f"results/trees/{wc.tree}/metadata_annotated.tsv"
             if config["accession_annotations"]
@@ -511,6 +543,7 @@ rule export:
             --tree {input.tree} \
             --node-data {input.branch_lengths} {input.nt_muts} {input.aa_muts} \
                 {input.mutation_effects_scores} {input.h2h_branches} \
+                {input.human_branches} \
             --include-root-sequence-inline \
             --metadata {input.metadata} \
             --metadata-id-columns {params.strain_id} \

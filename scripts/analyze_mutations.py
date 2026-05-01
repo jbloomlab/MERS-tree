@@ -1,8 +1,10 @@
-"""Analyze H2H vs non-H2H mutation tallies and write a plain-text report.
+"""Analyze mutation tallies on classified vs. unclassified branches.
 
-See ``README.md`` for the conceptual overview. Invoked from the
-``analyze_h2h_mutations`` rule in the ``Snakefile``; reads its inputs/outputs
-from the ``snakemake`` object.
+The same analysis runs over either the H2H or human classification: the rule
+``analyze_mutations`` in the ``Snakefile`` is wildcarded on ``branch_type`` and
+this script reads ``snakemake.wildcards.branch_type`` to pick the (positive,
+negative) class labels — ``("H2H", "non-H2H")`` or ``("human", "non-human")``.
+See ``README.md`` for the conceptual overview.
 """
 
 import collections
@@ -197,7 +199,7 @@ def _woolf_interaction(s_table, o_table):
     }
 
 
-def interaction_test(coding_df):
+def interaction_test(coding_df, pos, neg):
     """Test branch_type x cds_group (S/other) interaction on aa probability.
 
     Primary: logistic regression likelihood-ratio test. Falls back to Woolf's
@@ -211,8 +213,8 @@ def interaction_test(coding_df):
     cdf["is_aa"] = (cdf["_class"] == "aa").astype(int)
 
     def two_by_two(group_df):
-        h = group_df[group_df["branch_type"] == "H2H"]
-        n = group_df[group_df["branch_type"] == "non-H2H"]
+        h = group_df[group_df["branch_type"] == pos]
+        n = group_df[group_df["branch_type"] == neg]
         return [
             [
                 int((h["_class"] == "aa").sum()),
@@ -255,7 +257,7 @@ def interaction_test(coding_df):
         return _woolf_interaction(s_table, o_table)
 
 
-def build_spike_aa_table(df):
+def build_spike_aa_table(df, pos, neg):
     spike = df[(df["_cds"] == SPIKE_CDS) & (df["_class"] == "aa")].copy()
     spike["aa_mutation"] = (
         spike["aa_mutation"]
@@ -264,15 +266,15 @@ def build_spike_aa_table(df):
         .str.removeprefix(f"{SPIKE_CDS}:")
     )
     pivot = spike.groupby(["aa_mutation", "branch_type"]).size().unstack(fill_value=0)
-    for col in ("H2H", "non-H2H"):
+    for col in (pos, neg):
         if col not in pivot.columns:
             pivot[col] = 0
-    pivot = pivot[["H2H", "non-H2H"]]
-    pivot["total"] = pivot["H2H"] + pivot["non-H2H"]
-    pivot["_pos"] = [aa_position(m) for m in pivot.index]
+    pivot = pivot[[pos, neg]]
+    pivot["total"] = pivot[pos] + pivot[neg]
+    pivot["_aapos"] = [aa_position(m) for m in pivot.index]
     pivot = (
-        pivot.sort_values(["total", "_pos"], ascending=[False, True])
-        .drop(columns="_pos")
+        pivot.sort_values(["total", "_aapos"], ascending=[False, True])
+        .drop(columns="_aapos")
         .reset_index()
     )
     return pivot
@@ -282,8 +284,28 @@ def main():
     inp = snakemake.input
     out = snakemake.output
 
-    df = pd.read_csv(inp.h2h_mutation_list, sep="\t", dtype=str)
-    print(f"Loaded {len(df)} mutation rows from {inp.h2h_mutation_list}")
+    wildcard = snakemake.wildcards.branch_type
+    if wildcard == "h2h":
+        pos, neg = "H2H", "non-H2H"
+    elif wildcard == "human":
+        pos, neg = "human", "non-human"
+    else:
+        raise ValueError(
+            f"unexpected branch_type wildcard {wildcard!r}; expected 'h2h' or 'human'"
+        )
+    print(f"branch_type wildcard = {wildcard!r}; class labels = ({pos!r}, {neg!r})")
+
+    df = pd.read_csv(inp.mutation_list, sep="\t", dtype=str)
+    print(f"Loaded {len(df)} mutation rows from {inp.mutation_list}")
+
+    actual_labels = set(df["branch_type"].unique())
+    expected_labels = {pos, neg}
+    if not actual_labels <= expected_labels:
+        raise ValueError(
+            f"TSV {inp.mutation_list!r} branch_type column has unexpected values "
+            f"{sorted(actual_labels - expected_labels)}; expected only "
+            f"{sorted(expected_labels)} for wildcard {wildcard!r}"
+        )
 
     validate_tsv_against_tree(df, inp.tree, inp.nt_muts)
 
@@ -291,7 +313,7 @@ def main():
     df["_cds"] = [c for c, _ in classes]
     df["_class"] = [k for _, k in classes]
 
-    branch_types = ["H2H", "non-H2H"]
+    branch_types = [pos, neg]
     class_keys = ["aa", "synonymous", "noncoding"]
 
     # Breakdown 1: branch_type x class.
@@ -346,15 +368,15 @@ def main():
             )
             b3.loc[bt, "noncoding"] = int(noncoding.loc[bt])
 
-    spike_aa_mutations = build_spike_aa_table(df)
+    spike_aa_mutations = build_spike_aa_table(df, pos, neg)
 
     # ---- Compose report ----
     sections = []
-    sections.append("=== H2H Mutation Analysis Report ===\n")
+    sections.append(f"=== {pos} Mutation Analysis Report ===\n")
     sections.append(
         f"Total mutation rows: {len(df)}  "
-        f"(H2H: {(df['branch_type'] == 'H2H').sum()}, "
-        f"non-H2H: {(df['branch_type'] == 'non-H2H').sum()})\n"
+        f"({pos}: {(df['branch_type'] == pos).sum()}, "
+        f"{neg}: {(df['branch_type'] == neg).sum()})\n"
         "Counts are per-(branch, mutation) row — a recurrent mutation occurring on\n"
         "two branches contributes 2. Multi-CDS rows are assigned to the first CDS only.\n"
     )
@@ -367,27 +389,24 @@ def main():
         )
     sections.append(b1_heading)
     rows1 = [
-        (k, str(int(b1.loc["H2H", k])), str(int(b1.loc["non-H2H", k])))
-        for k in class_keys
+        (k, str(int(b1.loc[pos, k])), str(int(b1.loc[neg, k]))) for k in class_keys
     ]
-    rows1.append(
-        ("total", str(int(b1.loc["H2H"].sum())), str(int(b1.loc["non-H2H"].sum())))
-    )
-    sections.append(fmt_table(("class", "H2H", "non-H2H"), rows1))
+    rows1.append(("total", str(int(b1.loc[pos].sum())), str(int(b1.loc[neg].sum()))))
+    sections.append(fmt_table(("class", pos, neg), rows1))
     sections.append("")
 
-    # Breakdown 1 stats: single Fisher 2x2 on aa vs syn, H2H vs non-H2H.
-    b1_aa_h, b1_syn_h = int(b1.loc["H2H", "aa"]), int(b1.loc["H2H", "synonymous"])
+    # Breakdown 1 stats: single Fisher 2x2 on aa vs syn, pos vs neg.
+    b1_aa_h, b1_syn_h = int(b1.loc[pos, "aa"]), int(b1.loc[pos, "synonymous"])
     b1_aa_n, b1_syn_n = (
-        int(b1.loc["non-H2H", "aa"]),
-        int(b1.loc["non-H2H", "synonymous"]),
+        int(b1.loc[neg, "aa"]),
+        int(b1.loc[neg, "synonymous"]),
     )
     r_h, r_n, b1_or, b1_lo, b1_hi, b1_p = fisher_2x2(
         b1_aa_h, b1_syn_h, b1_aa_n, b1_syn_n
     )
     b1_stats = (
-        f"aa:syn ratios — H2H: {_fmt_ratio(r_h)},  non-H2H: {_fmt_ratio(r_n)}\n"
-        f"odds ratio (H2H aa vs. non-H2H aa | coding): "
+        f"aa:syn ratios — {pos}: {_fmt_ratio(r_h)},  {neg}: {_fmt_ratio(r_n)}\n"
+        f"odds ratio ({pos} aa vs. {neg} aa | coding): "
         f"{_fmt_or(b1_or)} (95% CI {_fmt_ci(b1_lo, b1_hi)})\n"
         f"Fisher exact p = {_fmt_p(b1_p)}"
     )
@@ -400,35 +419,38 @@ def main():
         rows2 = []
         per_cds_counts = []
         for c in cds_list:
-            h2h_aa = (
-                int(b2.loc[(c, "H2H"), "aa"])
-                if (c, "H2H") in b2.index and "aa" in b2.columns
+            pos_aa = (
+                int(b2.loc[(c, pos), "aa"])
+                if (c, pos) in b2.index and "aa" in b2.columns
                 else 0
             )
-            h2h_syn = (
-                int(b2.loc[(c, "H2H"), "synonymous"])
-                if (c, "H2H") in b2.index and "synonymous" in b2.columns
+            pos_syn = (
+                int(b2.loc[(c, pos), "synonymous"])
+                if (c, pos) in b2.index and "synonymous" in b2.columns
                 else 0
             )
-            non_aa = (
-                int(b2.loc[(c, "non-H2H"), "aa"])
-                if (c, "non-H2H") in b2.index and "aa" in b2.columns
+            neg_aa = (
+                int(b2.loc[(c, neg), "aa"])
+                if (c, neg) in b2.index and "aa" in b2.columns
                 else 0
             )
-            non_syn = (
-                int(b2.loc[(c, "non-H2H"), "synonymous"])
-                if (c, "non-H2H") in b2.index and "synonymous" in b2.columns
+            neg_syn = (
+                int(b2.loc[(c, neg), "synonymous"])
+                if (c, neg) in b2.index and "synonymous" in b2.columns
                 else 0
             )
-            rows2.append((c, str(h2h_aa), str(h2h_syn), str(non_aa), str(non_syn)))
-            per_cds_counts.append((c, h2h_aa, h2h_syn, non_aa, non_syn))
+            rows2.append((c, str(pos_aa), str(pos_syn), str(neg_aa), str(neg_syn)))
+            per_cds_counts.append((c, pos_aa, pos_syn, neg_aa, neg_syn))
         sections.append(
-            fmt_table(("CDS", "H2H aa", "H2H syn", "non-H2H aa", "non-H2H syn"), rows2)
+            fmt_table(
+                ("CDS", f"{pos} aa", f"{pos} syn", f"{neg} aa", f"{neg} syn"),
+                rows2,
+            )
         )
         sections.append("")
         sections.append(
-            f"noncoding rows — H2H: {int(noncoding.loc['H2H'])}, "
-            f"non-H2H: {int(noncoding.loc['non-H2H'])}\n"
+            f"noncoding rows — {pos}: {int(noncoding.loc[pos])}, "
+            f"{neg}: {int(noncoding.loc[neg])}\n"
         )
 
         # Breakdown 2 stats: per-CDS Fisher 2x2 with BH FDR across tested CDSs.
@@ -455,8 +477,8 @@ def main():
             fmt_table(
                 (
                     "CDS",
-                    "H2H aa:syn",
-                    "non-H2H aa:syn",
+                    f"{pos} aa:syn",
+                    f"{neg} aa:syn",
                     "OR",
                     "OR 95% CI",
                     "p",
@@ -475,27 +497,27 @@ def main():
 
         sections.append("--- Breakdown 3: Spike vs. other CDSs ---\n")
         rows3 = [
-            (cat, str(int(b3.loc["H2H", cat])), str(int(b3.loc["non-H2H", cat])))
+            (cat, str(int(b3.loc[pos, cat])), str(int(b3.loc[neg, cat])))
             for cat in b3.columns
         ]
-        sections.append(fmt_table(("class", "H2H", "non-H2H"), rows3))
+        sections.append(fmt_table(("class", pos, neg), rows3))
         sections.append("")
 
         # Breakdown 3a: S-only and other-only Fisher tests.
-        s_h_aa = int(b3.loc["H2H", "S aa"])
-        s_h_syn = int(b3.loc["H2H", "S synonymous"])
-        s_n_aa = int(b3.loc["non-H2H", "S aa"])
-        s_n_syn = int(b3.loc["non-H2H", "S synonymous"])
-        o_h_aa = int(b3.loc["H2H", "other-CDS aa"])
-        o_h_syn = int(b3.loc["H2H", "other-CDS synonymous"])
-        o_n_aa = int(b3.loc["non-H2H", "other-CDS aa"])
-        o_n_syn = int(b3.loc["non-H2H", "other-CDS synonymous"])
+        s_h_aa = int(b3.loc[pos, "S aa"])
+        s_h_syn = int(b3.loc[pos, "S synonymous"])
+        s_n_aa = int(b3.loc[neg, "S aa"])
+        s_n_syn = int(b3.loc[neg, "S synonymous"])
+        o_h_aa = int(b3.loc[pos, "other-CDS aa"])
+        o_h_syn = int(b3.loc[pos, "other-CDS synonymous"])
+        o_n_aa = int(b3.loc[neg, "other-CDS aa"])
+        o_n_syn = int(b3.loc[neg, "other-CDS synonymous"])
         s_rh, s_rn, s_or, s_lo, s_hi, s_p = fisher_2x2(s_h_aa, s_h_syn, s_n_aa, s_n_syn)
         o_rh, o_rn, o_or, o_lo, o_hi, o_p = fisher_2x2(o_h_aa, o_h_syn, o_n_aa, o_n_syn)
         b3_lines = [
-            f"S:           aa:syn  H2H {_fmt_ratio(s_rh)},  non-H2H {_fmt_ratio(s_rn)};"
+            f"S:           aa:syn  {pos} {_fmt_ratio(s_rh)},  {neg} {_fmt_ratio(s_rn)};"
             f"  OR {_fmt_or(s_or)} (95% CI {_fmt_ci(s_lo, s_hi)}), p = {_fmt_p(s_p)}",
-            f"other-CDS:   aa:syn  H2H {_fmt_ratio(o_rh)},  non-H2H {_fmt_ratio(o_rn)};"
+            f"other-CDS:   aa:syn  {pos} {_fmt_ratio(o_rh)},  {neg} {_fmt_ratio(o_rn)};"
             f"  OR {_fmt_or(o_or)} (95% CI {_fmt_ci(o_lo, o_hi)}), p = {_fmt_p(o_p)}",
         ]
         for line in b3_lines:
@@ -503,14 +525,14 @@ def main():
 
         # Breakdown 3b: interaction test (logistic LRT, Woolf fallback).
         coding = df[df["_class"].isin(["aa", "synonymous"])]
-        inter = interaction_test(coding)
+        inter = interaction_test(coding, pos, neg)
         method_label = (
             "logistic regression LRT"
             if inter["method"] == "logistic_LRT"
             else "Woolf homogeneity test"
         )
         b3b_lines = [
-            f"Interaction (S vs. other × H2H vs. non-H2H), {method_label}:",
+            f"Interaction (S vs. other × {pos} vs. {neg}), {method_label}:",
             f"  ratio of odds ratios = {_fmt_or(inter['ror'])}"
             f" (95% CI {_fmt_ci(inter['ror_low'], inter['ror_high'])}),"
             f" p = {_fmt_p(inter['p'])}",
@@ -527,13 +549,13 @@ def main():
         rows4 = [
             (
                 str(r["aa_mutation"]),
-                str(int(r["H2H"])),
-                str(int(r["non-H2H"])),
+                str(int(r[pos])),
+                str(int(r[neg])),
                 str(int(r["total"])),
             )
             for _, r in spike_aa_mutations.iterrows()
         ]
-        sections.append(fmt_table(("S aa mutation", "H2H", "non-H2H", "total"), rows4))
+        sections.append(fmt_table(("S aa mutation", pos, neg, "total"), rows4))
 
     report = "\n".join(sections) + "\n"
     with open(out.report, "w") as f:

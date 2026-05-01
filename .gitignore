@@ -6,4 +6,5 @@ _*
 results/**
 !results/**/
 !results/experimental_validation_spikes
-!results/trees/*/h2h_analysis_report.txt
+!results/trees/*/*_analysis_report.txt
+!results/trees/*/*_mutation_list.tsv
