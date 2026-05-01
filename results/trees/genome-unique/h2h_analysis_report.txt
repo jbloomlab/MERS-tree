@@ -1,6 +1,6 @@
 === H2H Mutation Analysis Report ===
 
-Total mutation rows: 6607  (H2H: 177, non-H2H: 6430)
+Total mutation rows: 6607  (H2H: 176, non-H2H: 6431)
 Counts are per-(branch, mutation) row — a recurrent mutation occurring on
 two branches contributes 2. Multi-CDS rows are assigned to the first CDS only.
 
@@ -9,13 +9,13 @@ two branches contributes 2. Multi-CDS rows are assigned to the first CDS only.
 class       H2H  non-H2H
 ----------  ---  -------
 aa          102     2653
-synonymous   71     3757
+synonymous   70     3758
 noncoding     4       20
-total       177     6430
+total       176     6431
 
-aa:syn ratios — H2H: 1.437,  non-H2H: 0.706
-odds ratio (H2H aa vs. non-H2H aa | coding): 2.03 (95% CI 1.48–2.81)
-Fisher exact p = 5e-06
+aa:syn ratios — H2H: 1.457,  non-H2H: 0.706
+odds ratio (H2H aa vs. non-H2H aa | coding): 2.06 (95% CI 1.50–2.85)
+Fisher exact p = 3.3e-06
 
 --- Breakdown 2: per-CDS ---
 
@@ -29,7 +29,7 @@ ORF4a       4        0          60           76
 ORF4b       2        3         100           82
 ORF5        7        0          80          121
 ORF8b       0        0           0            0
-S          21       13         440          749
+S          21       12         440          750
 orf1a      35       27        1169         1537
 orf1b      19       20         444          916
 
@@ -43,8 +43,8 @@ N           4.000           0.750  5.29  0.51–265.12     0.17   0.284
 ORF3        1.000           2.299  0.44    0.03–6.12    0.588   0.826
 ORF4a         inf           0.789   inf     0.80–inf   0.0414  0.0829
 ORF4b       0.667           1.220  0.55    0.04–4.91    0.661   0.826
-ORF5          inf           0.661   inf     2.10–inf  0.00194  0.0194
-S           1.615           0.587  2.75    1.30–6.04  0.00617  0.0309
+ORF5          inf           0.661   inf     2.10–inf  0.00194  0.0149
+S           1.750           0.587  2.98    1.38–6.71  0.00298  0.0149
 orf1a       1.296           0.761  1.70    1.00–2.95   0.0389  0.0829
 orf1b       0.950           0.485  1.96    0.98–3.91   0.0394  0.0829
 
@@ -55,15 +55,15 @@ Skipped (no coding mutations in either branch_type): ORF8b
 class                 H2H  non-H2H
 --------------------  ---  -------
 S aa                   21      440
-S synonymous           13      749
+S synonymous           12      750
 other-CDS aa           81     2213
 other-CDS synonymous   58     3008
 noncoding               4       20
 
-S:           aa:syn  H2H 1.615,  non-H2H 0.587;  OR 2.75 (95% CI 1.30–6.04), p = 0.00617
+S:           aa:syn  H2H 1.750,  non-H2H 0.587;  OR 2.98 (95% CI 1.38–6.71), p = 0.00298
 other-CDS:   aa:syn  H2H 1.397,  non-H2H 0.736;  OR 1.90 (95% CI 1.33–2.72), p = 0.00024
 Interaction (S vs. other × H2H vs. non-H2H), logistic regression LRT:
-  ratio of odds ratios = 1.45 (95% CI 0.66–3.16), p = 0.348
+  ratio of odds ratios = 1.57 (95% CI 0.71–3.48), p = 0.261
 
 --- Spike amino-acid mutations ---
 

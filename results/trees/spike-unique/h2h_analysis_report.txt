@@ -1,6 +1,6 @@
 === H2H Mutation Analysis Report ===
 
-Total mutation rows: 1134  (H2H: 153, non-H2H: 981)
+Total mutation rows: 1134  (H2H: 149, non-H2H: 985)
 Counts are per-(branch, mutation) row — a recurrent mutation occurring on
 two branches contributes 2. Multi-CDS rows are assigned to the first CDS only.
 
@@ -9,14 +9,14 @@ Spike (S) is the only annotated CDS, so all aa and synonymous mutations below ar
 
 class       H2H  non-H2H
 ----------  ---  -------
-aa           91      370
-synonymous   62      611
+aa           88      373
+synonymous   61      612
 noncoding     0        0
-total       153      981
+total       149      985
 
-aa:syn ratios — H2H: 1.468,  non-H2H: 0.606
-odds ratio (H2H aa vs. non-H2H aa | coding): 2.42 (95% CI 1.69–3.49)
-Fisher exact p = 5.6e-07
+aa:syn ratios — H2H: 1.443,  non-H2H: 0.609
+odds ratio (H2H aa vs. non-H2H aa | coding): 2.37 (95% CI 1.64–3.42)
+Fisher exact p = 1.7e-06
 
 --- Spike amino-acid mutations ---
 
@@ -60,7 +60,7 @@ A29V             0        2      2
 S51F             1        1      2
 Y58H             1        1      2
 A89S             0        2      2
-H91Y             2        0      2
+H91Y             1        1      2
 G94V             0        2      2
 T95I             0        2      2
 P97S             0        2      2
@@ -106,7 +106,7 @@ L1267S           1        1      2
 E1346Q           1        1      2
 I2V              1        0      1
 F6Y              1        0      1
-P23S             1        0      1
+P23S             0        1      1
 L26I             0        1      1
 V26A             0        1      1
 K27E             0        1      1
@@ -331,7 +331,7 @@ V1209L           0        1      1
 P1221L           0        1      1
 G1228R           1        0      1
 D1230E           0        1      1
-E1237D           1        0      1
+E1237D           0        1      1
 V1242F           0        1      1
 P1247S           0        1      1
 G1250S           0        1      1
