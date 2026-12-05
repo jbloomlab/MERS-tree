@@ -1,0 +1,23 @@
+name: MERS-tree
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - augur=33.0.0
+  - baltic=1.0
+  - biopython=1.86  # imported directly by the scripts (also a dependency of augur)
+  - black
+  - cairosvg  # renders SVGs to PNG for visual checks of figures (not used by the workflow)
+  - iqtree=3.0.1
+  - mafft=7.526
+  - matplotlib=3.10
+  - ncbi-datasets-cli=18.18
+  - neutcurve=2.5.0
+  - pandas=2.3
+  - python=3.13
+  - ruff
+  - scipy=1.17
+  - snakefmt
+  - snakemake=9.16
+  - statsmodels=0.14
+  - treetime=0.11.4

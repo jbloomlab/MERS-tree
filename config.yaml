@@ -1,0 +1,183 @@
+# Configuration file
+
+mers_taxon_id: 1335626  # download NCBI sequences from this taxon
+
+# for filtering sequencings
+min_genome_length: 29000  # approximate MERS-CoV genome length ~30kb; threshold for "full-length"
+min_spike_length: 4000  # MERS-CoV spike CDS is ~4062 nt; drop shorter fragments
+max_ambiguous_frac: 0.05  # drop sequences with >5% ambiguous (non-ACTG) nucleotides
+
+# mutation effects used to map spike phenotypes on tree
+spike_mutation_effects: data/mutation_effects/spike_mutation_effects.tsv
+spike_phenotypes:  # phenotypes to map and name used on tree
+  camel DPP4 binding: cDPP4 binding
+  escape from anti-RBD sera: anti-RBD sera escape
+
+# curated host overrides for accessions whose NCBI record lacks a host (or has a wrong one);
+# TSV with columns accession, host (human or camel), notes. Set to null to skip.
+host_overrides: data/accession_annotations/host_overrides.tsv
+
+# additional annotations for each accession
+accession_annotations:
+  outbreak:
+    tsv: data/accession_annotations/outbreak_accessions.tsv
+    annotation_name: outbreak
+  experimental_group:
+    tsv: data/accession_annotations/experimental_validation_accessions.tsv
+    annotation_name: experimental_group
+
+# for classifying branches as human-to-human
+h2h_params:
+  max_time_interval_days: 30  # require parent cluster to have a sequence dated within this many days of the descendant (dates are the `numdate` inferred by `augur refine`, which equals the collection date when that date is complete)
+  max_parent_clusters: 2  # trace up a max of this many clusters to a potential parent (eg, through internal nodes)
+
+# trees to build
+trees:
+  genome-all: &genome-all
+    sequences: "results/sequences/genomes.fasta"
+    reference_gb: "data/reference/NC_019843_augur_minimal.gb"  # reference sequence for alignment
+    # sites to mask in the alignment: the 5' UTR and everything past the end of ORF8b
+    # (so the poorly sequenced 3' end, including the last ~700 nt of the N CDS)
+    mask_bed: "data/mask/genome_mask.bed"
+    max_reference_divergence: 0.1  # only keep sequences w <= divergence to reference
+    title: "MERS-CoV genome phylogeny annotated by spike phenotypes"
+    remove_multi_accessions: false
+    # complete IQ-TREE arguments (these replace augur's defaults); this is augur's shallow default search plus a seed, which is stable for the informative full-genome alignment; always use -T 1 (augur's default -T AUTO makes the search nondeterministic)
+    iqtree_args: "--ninit 2 -n 2 --epsilon 0.05 -T 1 --redo -seed 1 -czb"
+  spike-all: &spike-all
+    sequences: "results/sequences/spike_cds.fasta"
+    reference_gb: "data/reference/spike.gb"  # reference sequence for alignment
+    mask_bed: null  # sites to mask in alignment
+    max_reference_divergence: 0.1  # only keep sequences w <= divergence to reference
+    title: "MERS-CoV spike phylogeny annotated by spike phenotypes"
+    remove_multi_accessions: false
+    # complete IQ-TREE arguments (these replace augur's defaults); IQ-TREE's default thorough search with a seed, because the shallow search gives unstable, often non-clock-like spike trees (see CLAUDE.md)
+    iqtree_args: "-T 1 --redo -seed 2 -czb"
+  genome-unique:
+    <<: *genome-all
+    remove_multi_accessions: data/accession_annotations/multi_subject_accessions.tsv
+  spike-unique:
+    <<: *spike-all
+    remove_multi_accessions: data/accession_annotations/multi_subject_accessions.tsv
+
+spike_gene_name: S  # gene name in augur translate output for spike, used for mapping mutation effects
+
+phenotype_color_scale:  # viridis color scale
+  - "#440154"
+  - "#472d7b"
+  - "#3b528b"
+  - "#2c728e"
+  - "#21918c"
+  - "#28ae80"
+  - "#5ec962"
+  - "#addc30"
+  - "#fde725"
+
+auspice_prefix: "MERS-tree"  # prefix on final trees, should match repo name for Nextstrain Community builds
+
+# spikes to write to file with sequences for experimental validations
+experimental_validation_spikes:
+  strains_to_include: data/accession_annotations/experimental_validation_accessions.tsv
+  output_tsv: results/experimental_validation_spikes/experimental_validation_spikes.tsv
+  report_muts_from: JX869059.2
+
+# paper-style figure (made for each branch classification in `branch_classes`): panel a is
+# the tree (with zoomed outbreak clades), panel b a table of spike mutation counts on the
+# plotted tree, panel c a table of spike vs. non-spike mutation counts on `genome_tree`,
+# panel d the distributions of the effects of the spike mutations on each phenotype, and
+# panel e the IC50s of the neutralization curves of the strains of the outbreaks, and panel f
+# the curves of the binding of hDPP4 to cell-surface spikes (the `binding` fits below); panels e and f
+# are drawn only for the branch classes with `experimental_panels` (in `branch_classes` below)
+figure:
+  tree: spike-unique  # key in `trees` for the tree to plot (and for the table in panel b)
+  genome_tree: genome-unique  # key in `trees` of the full-genome tree for the table in panel c
+  width_in: 11.15  # total figure width (panel a, the tree, takes this minus `tables_width_in`)
+  height_in: 8.8  # height of panels a-d (the tree and the right column with the tables and panel d)
+  tables_width_in: 4.06  # width of the right column with the tables and panel d (panels b, c and d)
+  effects_height_in: 2.6  # height of panel d (distributions of mutation effects), under panels b and c
+  ic50_height_in: 3.412  # height of the row at the bottom with panel e (IC50s of the neutralization curves, from the `neutcurve` strains, assays and fits)
+  ic50_inverse_assays: [cDPP4, hDPP4]  # assays (names in `neutcurve.assays`) for which panel e plots 1 / IC50, so that smaller values mean weaker binding
+  effect_titles:  # titles of the columns of panel d, for each phenotype name in `spike_phenotypes`
+    cDPP4 binding: cDPP4 binding
+    anti-RBD sera escape: reduction anti-RBD sera neutralization
+  label_strains_tsv: results/experimental_validation_spikes/experimental_validation_spikes.tsv  # strains to label (columns accession, strain); in the zoomed panel if shown there (in a zoomed clade, or the closest non-human strain, which must be listed), else in the full tree
+  reference_strain:  # strain labeled on the tree
+    accession: JX869059.2
+    label: EMC/2012
+  outbreaks:  # clades shown zoomed to the right of the tree, each with the closest non-human (camel) strain in the tree
+    - annotation_value: 2014 Jeddah  # value of the `outbreak` annotation (see accession_annotations)
+      label: 2014 Jeddah outbreak
+      scale_bar_gap_pt: 3.0  # space (points) between the lowest circle of the panel and its scale bar
+    - annotation_value: 2015 South Korea
+      label: 2015 South Korea outbreak
+      scale_bar_gap_pt: 6.4
+  tip_colors:  # tips must have host `human` or `camel`; any other host raises an error
+    human: "#D55E00"
+    camel: "#0072B2"
+  branch_classes:  # coloring of branches for each branch type (wildcard in the figure rule)
+    human:
+      experimental_panels: true  # draw panels e and f (neutralization IC50s and binding curves); they are the same for every branch class, so only this figure shows them
+      label_key: Human class for mutated branches  # branch label written by classify_human_branches
+      positive: {value: human, color: "#D55E00", legend: human branch}
+      negative: {value: non-human, color: "#0072B2", legend: non-human branch}
+    h2h:
+      experimental_panels: false  # only panels a-d, since panels e and f are in the human figure
+      label_key: H2H class for mutated branches  # branch label written by classify_h2h_branches
+      positive: {value: H2H, color: "#CC79A7", legend: human-to-human (H2H) branch}
+      negative: {value: not-H2H, color: "#8C8C8C", legend: not H2H branch}
+
+# fit neutralization curves with neutcurve to the tidy neutralization data (fraction infectivity vs.
+# concentration); one figure with a column for each of the `assays` and a row for each of the `sets` below
+neutcurve:
+  data: data/experimental_data/neut_assays_tidy.csv  # tidy CSV of the neutralization data
+  output_svg: results/neutralization_curves/neutralization_curves.svg  # the figure of the curves
+  infectivity_or_neutralized: infectivity  # the data are fraction infectivity, which falls as concentration rises
+  fixtop: 1  # fix top of curves (infectivity with no inhibitor) at this; false fits it
+  fixbottom: 0  # fix bottom of curves at this; false fits it
+  fixslope: [0.5, 4]  # [min, max] bounds on the fit Hill slope; false fits it freely, a number fixes it
+  ics: [50]  # percent inhibitory concentrations reported (50 is the IC50)
+  reference_label: EMC/2012  # legend label of the spike with no mutations, which is plotted in black
+  assays:  # columns of the figure (left to right); the x-axis label of a column is made from the assay name and the units of the data
+    - assay: cDPP4  # assay name in the data
+      title: cDPP4 binding  # title above the column
+    - assay: hDPP4
+      title: hDPP4 binding
+    - assay: anti-RBD sera
+      title: anti-RBD sera neutralization
+  sets:  # rows of the figure (top to bottom): the reference spike plus the strains of one experimental group
+    - experimental_group: 2014 Jeddah outbreak  # value of `experimental_group` in the strains for experimental validation
+      title: 2014 Jeddah outbreak  # title of the row, to the right of it (the legend of the row is right of that)
+    - experimental_group: 2015 South Korea outbreak
+      title: 2015 South Korea outbreak
+  colors:  # colors of the curves in each row
+    reference: black  # spike with no mutations
+    camel: "#0072B2"  # strains with host camel (the camel color of the tree figure)
+    human_colormap: YlOrRd  # strains with host human: this matplotlib colormap, sampled at evenly spaced points in the range below
+    human_colormap_range: [0.4, 1.0]  # from light orange (0.4) to dark red (1.0); the human strains of each panel span it, in the order they are listed
+  markers:  # point styles of the curves in each panel; all different within a panel
+    reference: "o"
+    camel: "s"
+    human: ["^", "D", "v", "P", "X", "<", ">"]  # in the order the human strains are listed; at least as many as the humans in a panel
+
+# direct binding of soluble hDPP4 to spikes on the surface of cells (flow cytometry, one replicate), fit with
+# neutcurve and plotted as panel f of the tree figures; the spikes are identified by their mutations, and their
+# strain names must be the reference label (`neutcurve.reference_label`, no mutations) or strains for experimental validation
+binding:
+  data: data/experimental_data/hDPP4_cell_surface_binding.csv  # CSV with a row per spike and concentration, including a control with no hDPP4
+  output_fits: results/binding_curves/binding_fits.csv  # the parameters of the fits
+  output_points: results/binding_curves/binding_points.csv  # the points that were fit (the control with no hDPP4 is not included)
+  concentration_column: hDPP4 (μg/mL)  # column of the concentration of hDPP4 (the header has a Greek mu)
+  concentration_units: µg/mL
+  # column of the binding: the log of the MFI scaled linearly between 0 with no hDPP4
+  # and 1 at the highest concentration (so it is normalized on a log scale, not on MFI)
+  fraction_column: fraction binding
+  assay: hDPP4 cell-surface binding  # name of the assay in the neutcurve fits
+  infectivity_or_neutralized: neutralized  # the binding rises with the concentration, which neutcurve fits as `neutralized`
+  fixtop: 1  # fix top of curves (the data are scaled to 1 at the highest concentration); false fits it
+  fixbottom: 0  # fix bottom of curves at this; false fits it
+  fixslope: [0.5, 4]  # [min, max] bounds on the fit Hill slope; false fits it freely, a number fixes it
+  min_r2: 0.9  # the script raises if the fit to a spike has a lower R²
+  human_colors: ["#F3841C", "#B63600"]  # colors of the human strains in panel f, in the order they are in panel e: lighter and darker shades centered on the human color of the tips (`figure.tip_colors.human`, #D55E00), +/-12 in CIELAB lightness and +/-6 degrees of hue
+  title: hDPP4 binding to cell-surface spike  # title of panel f
+  xlabel: hDPP4 (µg/mL)  # x-axis label of panel f
+  ylabel: fraction binding  # y-axis label of panel f

@@ -1,0 +1,4 @@
+assay,mutations,strain,concentration_units,replicate,nreplicates,ic50,ic50_bound,ic50_str,midpoint,midpoint_bound,midpoint_bound_type,slope,top,bottom,r2,rmsd
+hDPP4 cell-surface binding,,EMC/2012,µg/mL,average,1,1.192,interpolated,1.19,1.192,1.192,interpolated,1.016,1,0,0.9937,0.02741
+hDPP4 cell-surface binding,N166Y Q833R Q1020R,Jeddah_C7554/KSA/2014,µg/mL,average,1,5.939,interpolated,5.94,5.939,5.939,interpolated,1.037,1,0,0.992,0.03115
+hDPP4 cell-surface binding,S137R V530L Q1020R,MERS-CoV/KOR/KNIH/002_05_2015,µg/mL,average,1,2.729,interpolated,2.73,2.729,2.729,interpolated,0.9823,1,0,0.9948,0.02531

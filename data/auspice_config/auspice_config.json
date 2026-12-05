@@ -1,0 +1,57 @@
+{
+  "build_url": "https://github.com/jbloomlab/MERS-tree",
+  "maintainers": [
+    {"name": "Jesse Bloom", "url": "https://jbloomlab.org/"}
+  ],
+  "data_provenance": [
+    {
+      "name": "GenBank",
+      "url": "https://www.ncbi.nlm.nih.gov/genbank/"
+    }
+  ],
+  "colorings": [
+    {
+      "key": "gt",
+      "title": "Genotype",
+      "type": "categorical"
+    },
+    {
+      "key": "num_date",
+      "title": "Date",
+      "type": "continuous"
+    },
+    {
+      "key": "host",
+      "title": "Host",
+      "type": "categorical"
+    },
+    {
+      "key": "region",
+      "title": "Region",
+      "type": "categorical"
+    },
+    {
+      "key": "country",
+      "title": "Country",
+      "type": "categorical"
+    }
+  ],
+  "metadata_columns": [
+    "strain",
+    "location"
+  ],
+  "panels": [
+    "tree",
+    "entropy"
+  ],
+  "display_defaults": {
+    "color_by": "host",
+    "transmission_lines": false,
+    "tip_label": "strain"
+  },
+  "filters": [
+    "host",
+    "region",
+    "country"
+  ]
+}

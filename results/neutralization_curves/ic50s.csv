@@ -1,0 +1,131 @@
+assay,mutations,strain,strain_alias,concentration_units,replicate,nreplicates,ic50,ic50_bound,ic50_str,midpoint,midpoint_bound,midpoint_bound_type,slope,top,bottom,r2,rmsd
+anti-RBD sera,Q1020R,KSA-CAMEL-378,camel/Riyadh/Ry159(b)/2015,dilution,1,,0.0006941,interpolated,0.000694,0.0006941,0.0006941,interpolated,4,1,0,0.9704,0.07961
+anti-RBD sera,Q1020R,KSA-CAMEL-378,camel/Riyadh/Ry159(b)/2015,dilution,2,,0.0006608,interpolated,0.000661,0.0006608,0.0006608,interpolated,3.85,1,0,0.9164,0.1154
+anti-RBD sera,Q1020R,KSA-CAMEL-378,camel/Riyadh/Ry159(b)/2015,dilution,average,2,0.0006788,interpolated,0.000679,0.0006788,0.0006788,interpolated,4,1,0,0.9626,0.08324
+anti-RBD sera,Q833R Q1020R,Jeddah_C7149/KSA/2014-04-05,,dilution,1,,0.0008318,interpolated,0.000832,0.0008318,0.0008318,interpolated,4,1,0,0.9733,0.0805
+anti-RBD sera,Q833R Q1020R,Jeddah_C7149/KSA/2014-04-05,,dilution,2,,0.0008058,interpolated,0.000806,0.0008058,0.0008058,interpolated,3.195,1,0,0.9934,0.03553
+anti-RBD sera,Q833R Q1020R,Jeddah_C7149/KSA/2014-04-05,,dilution,average,2,0.0008117,interpolated,0.000812,0.0008117,0.0008117,interpolated,4,1,0,0.9958,0.03017
+anti-RBD sera,Q522H Q833R Q1020R,Jeddah_C9313/KSA/2014,,dilution,1,,0.0006524,interpolated,0.000652,0.0006524,0.0006524,interpolated,2.601,1,0,0.959,0.08056
+anti-RBD sera,Q522H Q833R Q1020R,Jeddah_C9313/KSA/2014,,dilution,2,,0.0007283,interpolated,0.000728,0.0007283,0.0007283,interpolated,4,1,0,0.9532,0.1084
+anti-RBD sera,Q522H Q833R Q1020R,Jeddah_C9313/KSA/2014,,dilution,3,,0.0007599,interpolated,0.00076,0.0007599,0.0007599,interpolated,4,1,0,0.9705,0.08553
+anti-RBD sera,Q522H Q833R Q1020R,Jeddah_C9313/KSA/2014,,dilution,average,3,0.000717,interpolated,0.000717,0.000717,0.000717,interpolated,4,1,0,0.9869,0.0531
+anti-RBD sera,V374F Q833R Q1020R,Jeddah_C8965/KSA/2014,,dilution,1,,0.0007386,interpolated,0.000739,0.0007386,0.0007386,interpolated,3.002,1,0,0.9842,0.05413
+anti-RBD sera,V374F Q833R Q1020R,Jeddah_C8965/KSA/2014,,dilution,2,,0.0006672,interpolated,0.000667,0.0006672,0.0006672,interpolated,2.564,1,0,0.9586,0.09317
+anti-RBD sera,V374F Q833R Q1020R,Jeddah_C8965/KSA/2014,,dilution,3,,0.0008476,interpolated,0.000848,0.0008476,0.0008476,interpolated,2.907,1,0,0.9806,0.05877
+anti-RBD sera,V374F Q833R Q1020R,Jeddah_C8965/KSA/2014,,dilution,average,3,0.0007521,interpolated,0.000752,0.0007521,0.0007521,interpolated,2.705,1,0,0.9844,0.05413
+anti-RBD sera,N166Y Q833R Q1020R,Jeddah_C7554/KSA/2014,,dilution,1,,0.001043,interpolated,0.00104,0.001043,0.001043,interpolated,1.821,1,0,0.9802,0.05758
+anti-RBD sera,N166Y Q833R Q1020R,Jeddah_C7554/KSA/2014,,dilution,2,,0.00117,interpolated,0.00117,0.00117,0.00117,interpolated,1.88,1,0,0.9883,0.04495
+anti-RBD sera,N166Y Q833R Q1020R,Jeddah_C7554/KSA/2014,,dilution,3,,0.001277,interpolated,0.00128,0.001277,0.001277,interpolated,1.916,1,0,0.9779,0.06463
+anti-RBD sera,N166Y Q833R Q1020R,Jeddah_C7554/KSA/2014,,dilution,average,3,0.001159,interpolated,0.00116,0.001159,0.001159,interpolated,1.867,1,0,0.9887,0.0446
+anti-RBD sera,D510G Q1020R,MERS-CoV/KOR/Seoul/050-1-2015,,dilution,1,,0.0009929,interpolated,0.000993,0.0009929,0.0009929,interpolated,2.584,1,0,0.9284,0.1309
+anti-RBD sera,D510G Q1020R,MERS-CoV/KOR/Seoul/050-1-2015,,dilution,2,,0.001133,interpolated,0.00113,0.001133,0.001133,interpolated,2.893,1,0,0.9506,0.1049
+anti-RBD sera,D510G Q1020R,MERS-CoV/KOR/Seoul/050-1-2015,,dilution,3,,0.000931,interpolated,0.000931,0.000931,0.000931,interpolated,4,1,0,0.9791,0.06874
+anti-RBD sera,D510G Q1020R,MERS-CoV/KOR/Seoul/050-1-2015,,dilution,average,3,0.00103,interpolated,0.00103,0.00103,0.00103,interpolated,3.159,1,0,0.9773,0.07114
+anti-RBD sera,I529T Q1020R,MERS-CoV/KOR/Seoul/169-2015,,dilution,1,,0.0009069,interpolated,0.000907,0.0009069,0.0009069,interpolated,2.66,1,0,0.9746,0.06506
+anti-RBD sera,I529T Q1020R,MERS-CoV/KOR/Seoul/169-2015,,dilution,2,,0.001057,interpolated,0.00106,0.001057,0.001057,interpolated,4,1,0,0.939,0.1242
+anti-RBD sera,I529T Q1020R,MERS-CoV/KOR/Seoul/169-2015,,dilution,3,,0.0009672,interpolated,0.000967,0.0009672,0.0009672,interpolated,2.39,1,0,0.8645,0.1935
+anti-RBD sera,I529T Q1020R,MERS-CoV/KOR/Seoul/169-2015,,dilution,average,3,0.001001,interpolated,0.001,0.001001,0.001001,interpolated,3.029,1,0,0.9736,0.07636
+anti-RBD sera,Q1020R Q1056R,KOREA/Seoul/163-1-2015,,dilution,1,,0.0007632,interpolated,0.000763,0.0007632,0.0007632,interpolated,4,1,0,0.9646,0.08055
+anti-RBD sera,Q1020R Q1056R,KOREA/Seoul/163-1-2015,,dilution,2,,0.0008707,interpolated,0.000871,0.0008707,0.0008707,interpolated,2.649,1,0,0.9573,0.09748
+anti-RBD sera,Q1020R Q1056R,KOREA/Seoul/163-1-2015,,dilution,3,,0.0008255,interpolated,0.000826,0.0008255,0.0008255,interpolated,2.427,1,0,0.9087,0.1556
+anti-RBD sera,Q1020R Q1056R,KOREA/Seoul/163-1-2015,,dilution,average,3,0.0008255,interpolated,0.000825,0.0008255,0.0008255,interpolated,2.884,1,0,0.9785,0.06817
+anti-RBD sera,S137R V530L Q1020R,MERS-CoV/KOR/KNIH/002_05_2015,,dilution,1,,0.0008002,interpolated,0.0008,0.0008002,0.0008002,interpolated,1.333,1,0,0.8474,0.1388
+anti-RBD sera,S137R V530L Q1020R,MERS-CoV/KOR/KNIH/002_05_2015,,dilution,2,,0.001134,interpolated,0.00113,0.001134,0.001134,interpolated,3.692,1,0,0.9215,0.1439
+anti-RBD sera,S137R V530L Q1020R,MERS-CoV/KOR/KNIH/002_05_2015,,dilution,3,,0.001272,interpolated,0.00127,0.001272,0.001272,interpolated,4,1,0,0.9448,0.112
+anti-RBD sera,S137R V530L Q1020R,MERS-CoV/KOR/KNIH/002_05_2015,,dilution,average,3,0.0011,interpolated,0.0011,0.0011,0.0011,interpolated,3.156,1,0,0.9638,0.08487
+anti-RBD sera,I529T R629H Q1020R,MERS-CoV/KOR/KNIH/042_05_2015,,dilution,1,,0.0009914,interpolated,0.000991,0.0009914,0.0009914,interpolated,1.908,1,0,0.9184,0.1326
+anti-RBD sera,I529T R629H Q1020R,MERS-CoV/KOR/KNIH/042_05_2015,,dilution,2,,0.001051,interpolated,0.00105,0.001051,0.001051,interpolated,1.863,1,0,0.9255,0.1251
+anti-RBD sera,I529T R629H Q1020R,MERS-CoV/KOR/KNIH/042_05_2015,,dilution,3,,0.000564,interpolated,0.000564,0.000564,0.000564,interpolated,0.9743,1,0,0.891,0.1121
+anti-RBD sera,I529T R629H Q1020R,MERS-CoV/KOR/KNIH/042_05_2015,,dilution,average,3,0.0008682,interpolated,0.000868,0.0008682,0.0008682,interpolated,1.719,1,0,0.9746,0.06609
+anti-RBD sera,,HCoV-EMC,,dilution,1,,0.0001167,interpolated,0.000117,0.0001167,0.0001167,interpolated,0.5,1,0,0.4482,0.1993
+anti-RBD sera,,HCoV-EMC,,dilution,2,,0.0006051,interpolated,0.000605,0.0006051,0.0006051,interpolated,2.462,1,0,0.982,0.06118
+anti-RBD sera,,HCoV-EMC,,dilution,3,,0.0006119,interpolated,0.000612,0.0006119,0.0006119,interpolated,2.641,1,0,0.9508,0.1023
+anti-RBD sera,,HCoV-EMC,,dilution,average,3,0.0005708,interpolated,0.000571,0.0005708,0.0005708,interpolated,1.994,1,0,0.9353,0.09822
+cDPP4,Q1020R,KSA-CAMEL-378,camel/Riyadh/Ry159(b)/2015,µg/mL,1,,0.4519,interpolated,0.452,0.4519,0.4519,interpolated,0.7863,1,0,0.9423,0.0829
+cDPP4,Q1020R,KSA-CAMEL-378,camel/Riyadh/Ry159(b)/2015,µg/mL,2,,1.153,interpolated,1.15,1.153,1.153,interpolated,1.462,1,0,0.9754,0.0723
+cDPP4,Q1020R,KSA-CAMEL-378,camel/Riyadh/Ry159(b)/2015,µg/mL,3,,0.9356,interpolated,0.936,0.9356,0.9356,interpolated,2.03,1,0,0.9773,0.06895
+cDPP4,Q1020R,KSA-CAMEL-378,camel/Riyadh/Ry159(b)/2015,µg/mL,average,3,0.8831,interpolated,0.883,0.8831,0.8831,interpolated,1.355,1,0,0.9986,0.0157
+cDPP4,Q833R Q1020R,Jeddah_C7149/KSA/2014-04-05,,µg/mL,1,,1.884,interpolated,1.88,1.884,1.884,interpolated,1.695,1,0,0.9636,0.09069
+cDPP4,Q833R Q1020R,Jeddah_C7149/KSA/2014-04-05,,µg/mL,2,,1.628,interpolated,1.63,1.628,1.628,interpolated,1.534,1,0,0.9657,0.08673
+cDPP4,Q833R Q1020R,Jeddah_C7149/KSA/2014-04-05,,µg/mL,3,,1.074,interpolated,1.07,1.074,1.074,interpolated,1.046,1,0,0.9068,0.1095
+cDPP4,Q833R Q1020R,Jeddah_C7149/KSA/2014-04-05,,µg/mL,average,3,1.536,interpolated,1.54,1.536,1.536,interpolated,1.475,1,0,0.992,0.03873
+cDPP4,Q522H Q833R Q1020R,Jeddah_C9313/KSA/2014,,µg/mL,1,,1.537,interpolated,1.54,1.537,1.537,interpolated,1.121,1,0,0.9953,0.02688
+cDPP4,Q522H Q833R Q1020R,Jeddah_C9313/KSA/2014,,µg/mL,2,,1.443,interpolated,1.44,1.443,1.443,interpolated,1.281,1,0,0.9825,0.05753
+cDPP4,Q522H Q833R Q1020R,Jeddah_C9313/KSA/2014,,µg/mL,3,,2.061,interpolated,2.06,2.061,2.061,interpolated,1.857,1,0,0.9776,0.06413
+cDPP4,Q522H Q833R Q1020R,Jeddah_C9313/KSA/2014,,µg/mL,average,3,1.716,interpolated,1.72,1.716,1.716,interpolated,1.369,1,0,0.994,0.03212
+cDPP4,V374F Q833R Q1020R,Jeddah_C8965/KSA/2014,,µg/mL,1,,1.725,interpolated,1.73,1.725,1.725,interpolated,1.173,1,0,0.983,0.05119
+cDPP4,V374F Q833R Q1020R,Jeddah_C8965/KSA/2014,,µg/mL,2,,2.368,interpolated,2.37,2.368,2.368,interpolated,0.8743,1,0,0.9503,0.07786
+cDPP4,V374F Q833R Q1020R,Jeddah_C8965/KSA/2014,,µg/mL,3,,2.44,interpolated,2.44,2.44,2.44,interpolated,0.9267,1,0,0.9642,0.06892
+cDPP4,V374F Q833R Q1020R,Jeddah_C8965/KSA/2014,,µg/mL,average,3,2.164,interpolated,2.16,2.164,2.164,interpolated,0.9774,1,0,0.9888,0.03863
+cDPP4,N166Y Q833R Q1020R,Jeddah_C7554/KSA/2014,,µg/mL,1,,4.477,interpolated,4.48,4.477,4.477,interpolated,0.9014,1,0,0.9514,0.07321
+cDPP4,N166Y Q833R Q1020R,Jeddah_C7554/KSA/2014,,µg/mL,2,,5.999,interpolated,6,5.999,5.999,interpolated,1.226,1,0,0.9681,0.06852
+cDPP4,N166Y Q833R Q1020R,Jeddah_C7554/KSA/2014,,µg/mL,3,,6.691,interpolated,6.69,6.691,6.691,interpolated,1.005,1,0,0.9684,0.05777
+cDPP4,N166Y Q833R Q1020R,Jeddah_C7554/KSA/2014,,µg/mL,average,3,5.723,interpolated,5.72,5.723,5.723,interpolated,1.035,1,0,0.9925,0.02976
+cDPP4,D510G Q1020R,MERS-CoV/KOR/Seoul/050-1-2015,,µg/mL,1,,0.6467,interpolated,0.647,0.6467,0.6467,interpolated,1.124,1,0,0.9957,0.02614
+cDPP4,D510G Q1020R,MERS-CoV/KOR/Seoul/050-1-2015,,µg/mL,2,,1.202,interpolated,1.2,1.202,1.202,interpolated,1.62,1,0,0.9544,0.1029
+cDPP4,D510G Q1020R,MERS-CoV/KOR/Seoul/050-1-2015,,µg/mL,3,,0.5404,interpolated,0.54,0.5404,0.5404,interpolated,0.8506,1,0,0.9775,0.0536
+cDPP4,D510G Q1020R,MERS-CoV/KOR/Seoul/050-1-2015,,µg/mL,average,3,0.8109,interpolated,0.811,0.8109,0.8109,interpolated,1.24,1,0,0.9975,0.02042
+cDPP4,I529T Q1020R,MERS-CoV/KOR/Seoul/169-2015,,µg/mL,1,,0.8898,interpolated,0.89,0.8898,0.8898,interpolated,0.8477,1,0,0.9537,0.07599
+cDPP4,I529T Q1020R,MERS-CoV/KOR/Seoul/169-2015,,µg/mL,2,,1.618,interpolated,1.62,1.618,1.618,interpolated,1.346,1,0,0.997,0.02269
+cDPP4,I529T Q1020R,MERS-CoV/KOR/Seoul/169-2015,,µg/mL,3,,0.4544,interpolated,0.454,0.4544,0.4544,interpolated,0.6265,1,0,0.9562,0.06742
+cDPP4,I529T Q1020R,MERS-CoV/KOR/Seoul/169-2015,,µg/mL,average,3,0.9627,interpolated,0.963,0.9627,0.9627,interpolated,0.8881,1,0,0.9756,0.05665
+cDPP4,Q1020R Q1056R,KOREA/Seoul/163-1-2015,,µg/mL,1,,2.607,interpolated,2.61,2.607,2.607,interpolated,1.151,1,0,0.9764,0.06368
+cDPP4,Q1020R Q1056R,KOREA/Seoul/163-1-2015,,µg/mL,2,,3.793,interpolated,3.79,3.793,3.793,interpolated,1.541,1,0,0.9733,0.06523
+cDPP4,Q1020R Q1056R,KOREA/Seoul/163-1-2015,,µg/mL,3,,1.691,interpolated,1.69,1.691,1.691,interpolated,0.7554,1,0,0.9192,0.09985
+cDPP4,Q1020R Q1056R,KOREA/Seoul/163-1-2015,,µg/mL,average,3,2.718,interpolated,2.72,2.718,2.718,interpolated,1.122,1,0,0.9787,0.05615
+cDPP4,S137R V530L Q1020R,MERS-CoV/KOR/KNIH/002_05_2015,,µg/mL,1,,1.334,interpolated,1.33,1.334,1.334,interpolated,1.357,1,0,0.9789,0.05837
+cDPP4,S137R V530L Q1020R,MERS-CoV/KOR/KNIH/002_05_2015,,µg/mL,2,,1.619,interpolated,1.62,1.619,1.619,interpolated,1.859,1,0,0.9514,0.101
+cDPP4,S137R V530L Q1020R,MERS-CoV/KOR/KNIH/002_05_2015,,µg/mL,3,,2.055,interpolated,2.05,2.055,2.055,interpolated,4,1,0,0.9909,0.04455
+cDPP4,S137R V530L Q1020R,MERS-CoV/KOR/KNIH/002_05_2015,,µg/mL,average,3,1.737,interpolated,1.74,1.737,1.737,interpolated,1.979,1,0,0.9875,0.04909
+cDPP4,I529T R629H Q1020R,MERS-CoV/KOR/KNIH/042_05_2015,,µg/mL,1,,2.568,interpolated,2.57,2.568,2.568,interpolated,1.783,1,0,0.965,0.08444
+cDPP4,I529T R629H Q1020R,MERS-CoV/KOR/KNIH/042_05_2015,,µg/mL,2,,3.443,interpolated,3.44,3.443,3.443,interpolated,2.205,1,0,0.9428,0.1129
+cDPP4,I529T R629H Q1020R,MERS-CoV/KOR/KNIH/042_05_2015,,µg/mL,3,,2.276,interpolated,2.28,2.276,2.276,interpolated,1.169,1,0,0.9812,0.05617
+cDPP4,I529T R629H Q1020R,MERS-CoV/KOR/KNIH/042_05_2015,,µg/mL,average,3,2.856,interpolated,2.86,2.856,2.856,interpolated,1.656,1,0,0.9728,0.07298
+cDPP4,,HCoV-EMC,,µg/mL,1,,0.6668,interpolated,0.667,0.6668,0.6668,interpolated,1.428,1,0,0.9804,0.06253
+cDPP4,,HCoV-EMC,,µg/mL,2,,0.3786,interpolated,0.379,0.3786,0.3786,interpolated,0.9052,1,0,0.9656,0.06712
+cDPP4,,HCoV-EMC,,µg/mL,3,,0.8445,interpolated,0.845,0.8445,0.8445,interpolated,2.011,1,0,0.9724,0.08205
+cDPP4,,HCoV-EMC,,µg/mL,average,3,0.6581,interpolated,0.658,0.6581,0.6581,interpolated,1.453,1,0,0.9982,0.01813
+hDPP4,Q1020R,KSA-CAMEL-378,camel/Riyadh/Ry159(b)/2015,µg/mL,1,,30.46,interpolated,30.5,30.46,30.46,interpolated,1.245,1,0,0.9717,0.04888
+hDPP4,Q1020R,KSA-CAMEL-378,camel/Riyadh/Ry159(b)/2015,µg/mL,2,,48.24,interpolated,48.2,48.24,48.24,interpolated,2.112,1,0,0.9052,0.0963
+hDPP4,Q1020R,KSA-CAMEL-378,camel/Riyadh/Ry159(b)/2015,µg/mL,3,,43.93,interpolated,43.9,43.93,43.93,interpolated,2.305,1,0,0.9066,0.1018
+hDPP4,Q1020R,KSA-CAMEL-378,camel/Riyadh/Ry159(b)/2015,µg/mL,average,3,41.98,interpolated,42,41.98,41.98,interpolated,1.88,1,0,0.9722,0.05125
+hDPP4,Q833R Q1020R,Jeddah_C7149/KSA/2014-04-05,,µg/mL,1,,55.21,interpolated,55.2,55.21,55.21,interpolated,0.9405,1,0,0.759,0.1021
+hDPP4,Q833R Q1020R,Jeddah_C7149/KSA/2014-04-05,,µg/mL,2,,65.61,interpolated,65.6,65.61,65.61,interpolated,1.231,1,0,0.7136,0.1405
+hDPP4,Q833R Q1020R,Jeddah_C7149/KSA/2014-04-05,,µg/mL,3,,88.13,interpolated,88.1,88.13,88.13,interpolated,1.824,1,0,0.5768,0.1837
+hDPP4,Q833R Q1020R,Jeddah_C7149/KSA/2014-04-05,,µg/mL,average,3,70.34,interpolated,70.3,70.34,70.34,interpolated,1.334,1,0,0.8838,0.08232
+hDPP4,Q522H Q833R Q1020R,Jeddah_C9313/KSA/2014,,µg/mL,1,,40.19,interpolated,40.2,40.19,40.19,interpolated,0.5,1,0,0.4427,0.1239
+hDPP4,Q522H Q833R Q1020R,Jeddah_C9313/KSA/2014,,µg/mL,2,,83.67,interpolated,83.7,83.67,83.67,interpolated,1.55,1,0,0.8926,0.0766
+hDPP4,Q522H Q833R Q1020R,Jeddah_C9313/KSA/2014,,µg/mL,3,,63.41,interpolated,63.4,63.41,63.41,interpolated,1.112,1,0,0.7409,0.1448
+hDPP4,Q522H Q833R Q1020R,Jeddah_C9313/KSA/2014,,µg/mL,average,3,66.25,interpolated,66.3,66.25,66.25,interpolated,1.027,1,0,0.9462,0.05106
+hDPP4,V374F Q833R Q1020R,Jeddah_C8965/KSA/2014,,µg/mL,1,,120,lower,>120,206.8,120,lower,0.6919,1,0,0.7333,0.07772
+hDPP4,V374F Q833R Q1020R,Jeddah_C8965/KSA/2014,,µg/mL,2,,120,lower,>120,178.8,120,lower,0.6837,1,0,0.6818,0.0999
+hDPP4,V374F Q833R Q1020R,Jeddah_C8965/KSA/2014,,µg/mL,3,,120,lower,>120,171.4,120,lower,1.181,1,0,0.7032,0.09042
+hDPP4,V374F Q833R Q1020R,Jeddah_C8965/KSA/2014,,µg/mL,average,3,120,lower,>120,164.7,120,lower,0.9431,1,0,0.8784,0.05272
+hDPP4,N166Y Q833R Q1020R,Jeddah_C7554/KSA/2014,,µg/mL,1,,120,lower,>120,259.3,120,lower,0.5,1,0,-2.123,0.1166
+hDPP4,N166Y Q833R Q1020R,Jeddah_C7554/KSA/2014,,µg/mL,2,,120,lower,>120,261.4,120,lower,1.106,1,0,0.7375,0.06138
+hDPP4,N166Y Q833R Q1020R,Jeddah_C7554/KSA/2014,,µg/mL,3,,120,lower,>120,197.6,120,lower,1.463,1,0,0.5852,0.09467
+hDPP4,N166Y Q833R Q1020R,Jeddah_C7554/KSA/2014,,µg/mL,average,3,120,lower,>120,294.2,120,lower,0.8264,1,0,0.8497,0.04075
+hDPP4,D510G Q1020R,MERS-CoV/KOR/Seoul/050-1-2015,,µg/mL,1,,14.07,interpolated,14.1,14.07,14.07,interpolated,0.6275,1,0,0.8116,0.1481
+hDPP4,D510G Q1020R,MERS-CoV/KOR/Seoul/050-1-2015,,µg/mL,2,,40.28,interpolated,40.3,40.28,40.28,interpolated,0.6485,1,0,0.8606,0.1
+hDPP4,D510G Q1020R,MERS-CoV/KOR/Seoul/050-1-2015,,µg/mL,3,,52.41,interpolated,52.4,52.41,52.41,interpolated,0.5516,1,0,0.9025,0.06798
+hDPP4,D510G Q1020R,MERS-CoV/KOR/Seoul/050-1-2015,,µg/mL,average,3,31.29,interpolated,31.3,31.29,31.29,interpolated,0.5918,1,0,0.8788,0.09417
+hDPP4,I529T Q1020R,MERS-CoV/KOR/Seoul/169-2015,,µg/mL,1,,32.81,interpolated,32.8,32.81,32.81,interpolated,0.5,1,0,0.07736,0.1194
+hDPP4,I529T Q1020R,MERS-CoV/KOR/Seoul/169-2015,,µg/mL,2,,80.4,interpolated,80.4,80.4,80.4,interpolated,0.8936,1,0,0.7763,0.1196
+hDPP4,I529T Q1020R,MERS-CoV/KOR/Seoul/169-2015,,µg/mL,3,,88.58,interpolated,88.6,88.58,88.58,interpolated,1.361,1,0,0.6795,0.1468
+hDPP4,I529T Q1020R,MERS-CoV/KOR/Seoul/169-2015,,µg/mL,average,3,79.71,interpolated,79.7,79.71,79.71,interpolated,0.8432,1,0,0.9778,0.02999
+hDPP4,Q1020R Q1056R,KOREA/Seoul/163-1-2015,,µg/mL,1,,40.34,interpolated,40.3,40.34,40.34,interpolated,1.07,1,0,0.8408,0.123
+hDPP4,Q1020R Q1056R,KOREA/Seoul/163-1-2015,,µg/mL,2,,55.16,interpolated,55.2,55.16,55.16,interpolated,0.5142,1,0,0.8945,0.07072
+hDPP4,Q1020R Q1056R,KOREA/Seoul/163-1-2015,,µg/mL,3,,120,lower,>120,161.1,120,lower,0.5208,1,0,0.7719,0.07579
+hDPP4,Q1020R Q1056R,KOREA/Seoul/163-1-2015,,µg/mL,average,3,63.36,interpolated,63.4,63.36,63.36,interpolated,0.6869,1,0,0.9366,0.0549
+hDPP4,S137R V530L Q1020R,MERS-CoV/KOR/KNIH/002_05_2015,,µg/mL,1,,19.81,interpolated,19.8,19.81,19.81,interpolated,0.5,1,0,0.8256,0.09375
+hDPP4,S137R V530L Q1020R,MERS-CoV/KOR/KNIH/002_05_2015,,µg/mL,2,,48.43,interpolated,48.4,48.43,48.43,interpolated,1.6,1,0,0.7857,0.1524
+hDPP4,S137R V530L Q1020R,MERS-CoV/KOR/KNIH/002_05_2015,,µg/mL,3,,81.19,interpolated,81.2,81.19,81.19,interpolated,2.111,1,0,0.8223,0.1041
+hDPP4,S137R V530L Q1020R,MERS-CoV/KOR/KNIH/002_05_2015,,µg/mL,average,3,54.06,interpolated,54.1,54.06,54.06,interpolated,1.287,1,0,0.9513,0.05522
+hDPP4,I529T R629H Q1020R,MERS-CoV/KOR/KNIH/042_05_2015,,µg/mL,1,,84.62,interpolated,84.6,84.62,84.62,interpolated,1.264,1,0,0.585,0.1849
+hDPP4,I529T R629H Q1020R,MERS-CoV/KOR/KNIH/042_05_2015,,µg/mL,2,,111,interpolated,111,111,111,interpolated,1.224,1,0,0.7145,0.1173
+hDPP4,I529T R629H Q1020R,MERS-CoV/KOR/KNIH/042_05_2015,,µg/mL,3,,120,lower,>120,130.8,120,lower,1.604,1,0,0.7089,0.103
+hDPP4,I529T R629H Q1020R,MERS-CoV/KOR/KNIH/042_05_2015,,µg/mL,average,3,109.6,interpolated,110,109.6,109.6,interpolated,1.307,1,0,0.7022,0.1232
+hDPP4,,HCoV-EMC,,µg/mL,1,,12.09,interpolated,12.1,12.09,12.09,interpolated,1.171,1,0,0.8941,0.1162
+hDPP4,,HCoV-EMC,,µg/mL,2,,17.61,interpolated,17.6,17.61,17.61,interpolated,1.519,1,0,0.9067,0.1166
+hDPP4,,HCoV-EMC,,µg/mL,3,,13.97,interpolated,14,13.97,13.97,interpolated,1.282,1,0,0.9635,0.06483
+hDPP4,,HCoV-EMC,,µg/mL,average,3,14.56,interpolated,14.6,14.56,14.56,interpolated,1.325,1,0,0.96,0.07061

@@ -1,0 +1,49 @@
+MERS-CoV Sequence Download Summary
+========================================
+Download date: 2026-11-24
+
+Sequence counts (the kept counts are after the ambiguity and length filters,
+so they do not sum to the total downloaded):
+  Total MERS-CoV sequences downloaded: 1815
+  Partial sequences dropped (< 29000 bp): 1004
+  Full genomes kept (>= 29000 bp, <= 5.0% ambiguous): 796
+  Spike CDS sequences kept (>= 4000 bp, <= 5.0% ambiguous): 994
+
+Host species breakdown:
+  Homo sapiens: 754
+  Camelus dromedarius: 683
+  unknown: 160
+  Camelus: 137
+  Vespertilio sinensis: 40
+  Camelus bactrianus: 8
+  Chiroptera: 4
+  Hypsugo pulveratus: 4
+  Ovis aries: 3
+  Pipistrellus nathusii: 3
+  Vespertilio murinus: 3
+  Capra hircus: 3
+  Ia io: 2
+  Laephotis capensis: 2
+  Pipistrellus sp.: 1
+  Rhinolophus ferrumequinum: 1
+  Hypsugo: 1
+  Lama glama: 1
+  Hypsugo savii: 1
+  Pipistrellus kuhlii: 1
+  Equus asinus: 1
+  Bovidae: 1
+  Pipistrellus: 1
+
+Geographic distribution:
+  Asia: 1352
+  Africa: 298
+  unknown: 105
+  Europe: 35
+  North America: 25
+
+Lab-passaged sequences: 9
+
+Output files:
+  results/sequences/genomes.fasta
+  results/sequences/spike_cds.fasta
+  results/sequences/metadata.tsv
