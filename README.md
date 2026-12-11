@@ -10,18 +10,22 @@ Maintained by Jesse Bloom and Wenlin Ren in the [Bloom lab](https://jbloomlab.or
 ### Phylogenetic trees
 Four sets of trees are built, with the Auspice JSONs stored in [./auspice/](auspice):
 
- - *spike-unique*: tree of spike coding sequences after attempting to remove duplicate accessions for same biological sample (so to extent possible each sequence represents a unique biological sample).
- - *genome-unique*: tree of full-genome sequences after attempting to remove duplicate accessions for same biological sample (so to extent possible each sequence represents a unique biological sample).
+ - *spike*: tree of spike coding sequences after attempting to remove duplicate accessions for same biological sample (so to extent possible each sequence represents a unique biological sample).
+ - *genome*: tree of full-genome sequences after attempting to remove duplicate accessions for same biological sample (so to extent possible each sequence represents a unique biological sample).
  - *spike-all*: tree of spike coding sequences with all accessions, duplicates for same sample not removed.
  - *genome-all*: tree of full-genome sequences with all accessions, duplicates for same sample not removed.
 
-The recommended trees to visualize are the ones with only unique sequences, and they are available for viewing at the following Nextstrain Community Build links:
+The recommended trees to visualize are the *spike* and *genome* trees with only unique sequences, and they are available for viewing at the following Nextstrain Community Build links:
 
  - spike tree: [https://nextstrain.org/community/jbloomlab/MERS-tree/spike](https://nextstrain.org/community/jbloomlab/MERS-tree/spike)
  - full-genome tree: [https://nextstrain.org/community/jbloomlab/MERS-tree/genome](https://nextstrain.org/community/jbloomlab/MERS-tree/genome)
 
-Generally you should prefer the *spike-unique* or *genome-unique* trees unless you have a good reason for wanting to view all accessions without sample-level-duplicates removed.
-The genome trees have more resolution (since they are full genome sequences), but a substantial number of samples have only had spike sequences, so the spike trees have more samples overall; therefore both the *spike-unique* and *genome-unique* trees can be useful.
+The *spike-all* and *genome-all* trees with all accessions (duplicates for the same sample not removed) are also available at the following links, but they are **not** recommended unless you have a good reason for wanting to view all accessions without sample-level duplicates removed:
+
+ - spike tree with all accessions: [https://nextstrain.org/community/jbloomlab/MERS-tree/spike-all](https://nextstrain.org/community/jbloomlab/MERS-tree/spike-all)
+ - full-genome tree with all accessions: [https://nextstrain.org/community/jbloomlab/MERS-tree/genome-all](https://nextstrain.org/community/jbloomlab/MERS-tree/genome-all)
+
+The genome trees have more resolution (since they are full genome sequences), but a substantial number of samples have only had spike sequences, so the spike trees have more samples overall; therefore both the *spike* and *genome* trees can be useful.
 
 When you visualize the trees, you can color them by various properties using the *Color By* dropdown including:
  - *Host* - camel or human
@@ -55,23 +59,23 @@ So the H2H criteria is stricter than the human criteria.
 In [./results/trees/](results/trees), there is a list of mutations classified as H2H / non-H2H and human / non-human for each tree, as well as analysis of the properties of these two different classes of mutations and plots showing the experimentally measured (pseudovirus deep mutational scanning) effects of the spike mutations in each class. For instance:
 
   - all mutations on branches classified as human versus non-human:
-    + [for *spike-unique* tree](results/trees/spike-unique/human_mutation_list.tsv)
-    + [for *genome-unique* tree](results/trees/genome-unique/human_mutation_list.tsv)
+    + [for *spike* tree](results/trees/spike/human_mutation_list.tsv)
+    + [for *genome* tree](results/trees/genome/human_mutation_list.tsv)
   - all mutations on branches classified as H2H versus non-H2H:
-    + [for *spike-unique* tree](results/trees/spike-unique/h2h_mutation_list.tsv)
-    + [for *genome-unique* tree](results/trees/genome-unique/h2h_mutation_list.tsv)
+    + [for *spike* tree](results/trees/spike/h2h_mutation_list.tsv)
+    + [for *genome* tree](results/trees/genome/h2h_mutation_list.tsv)
   - statistical analysis of mutations on human versus non-human branches:
-    + [for *spike-unique* tree](results/trees/spike-unique/human_analysis_report.txt)
-    + [for *genome-unique* tree](results/trees/genome-unique/human_analysis_report.txt)
+    + [for *spike* tree](results/trees/spike/human_analysis_report.txt)
+    + [for *genome* tree](results/trees/genome/human_analysis_report.txt)
   - statistical analysis of mutations on H2H versus non-H2H branches:
-    + [for *spike-unique* tree](results/trees/spike-unique/h2h_analysis_report.txt)
-    + [for *genome-unique* tree](results/trees/genome-unique/h2h_analysis_report.txt)
+    + [for *spike* tree](results/trees/spike/h2h_analysis_report.txt)
+    + [for *genome* tree](results/trees/genome/h2h_analysis_report.txt)
   - distribution of mutation effects (as measured in pseudovirus deep mutational scanning) for human versus non-human branches:
-    + [for *spike-unique* tree](results/trees/spike-unique/human_effect_dist.svg)
-    + [for *genome-unique* tree](results/trees/genome-unique/human_effect_dist.svg)
+    + [for *spike* tree](results/trees/spike/human_effect_dist.svg)
+    + [for *genome* tree](results/trees/genome/human_effect_dist.svg)
   - distribution of mutation effects (as measured in pseudovirus deep mutational scanning) for H2H versus non-H2H branches:
-    + [for *spike-unique* tree](results/trees/spike-unique/h2h_effect_dist.svg)
-    + [for *genome-unique* tree](results/trees/genome-unique/h2h_effect_dist.svg)
+    + [for *spike* tree](results/trees/spike/h2h_effect_dist.svg)
+    + [for *genome* tree](results/trees/genome/h2h_effect_dist.svg)
 
 Note that all of these plots and analyses refer to the **number of mutation occurrences on branches**, not the final mutation counts in the alignment. So a mutation on a branch that leads to multiple tip nodes counts just once, while a mutation that occurs independently on two branches counts twice. This is the correct way to do statistics on a phylogenetic tree: count mutation occurrences, not alignment counts (eg, see [Bloom and Neher (2023)](https://academic.oup.com/ve/article/9/2/vead055/7265011)).
 
@@ -100,7 +104,7 @@ All results are placed in `./results`; most results are not tracked in this repo
 The final tree JSONs, which can be visualized by uploading to [https://auspice.us/](https://auspice.us/), are placed in [./auspice/](auspice).
 
 Other tracked results:
- - [./results/figures/](results/figures): SVGs of the paper figure, [tree_human.svg](results/figures/tree_human.svg) and [tree_h2h.svg](results/figures/tree_h2h.svg). Each shows the *spike-unique* tree with zoomed views of the two outbreaks (panel a), a table of the spike mutation counts on human versus non-human branches or on H2H versus non-H2H branches of that tree (panel b), the same counts for spike versus the other genes on the *genome-unique* tree (panel c), and the distributions of the measured effects of the spike mutations of each branch class (panel d). The human figure also has a summary of the neutralization IC50s of the strains of the outbreaks (panel e) and the curves of hDPP4 binding to the spikes of some of these strains on the cell surface (panel f); these experimental data are the same for both figures, so they are shown only once.
+ - [./results/figures/](results/figures): SVGs of the paper figure, [tree_human.svg](results/figures/tree_human.svg) and [tree_h2h.svg](results/figures/tree_h2h.svg). Each shows the *spike* tree with zoomed views of the two outbreaks (panel a), a table of the spike mutation counts on human versus non-human branches or on H2H versus non-H2H branches of that tree (panel b), the same counts for spike versus the other genes on the *genome* tree (panel c), and the distributions of the measured effects of the spike mutations of each branch class (panel d). The human figure also has a summary of the neutralization IC50s of the strains of the outbreaks (panel e) and the curves of hDPP4 binding to the spikes of some of these strains on the cell surface (panel f); these experimental data are the same for both figures, so they are shown only once.
  - [./results/neutralization_curves/](results/neutralization_curves): fits of neutralization curves (using [neutcurve](https://jbloomlab.github.io/neutcurve/)) to the experimental neutralization data. [ic50s.csv](results/neutralization_curves/ic50s.csv) has the IC50s, and [neutralization_curves.svg](results/neutralization_curves/neutralization_curves.svg) plots the curves of the strains of each outbreak for each assay.
  - [./results/binding_curves/](results/binding_curves): [binding_fits.csv](results/binding_curves/binding_fits.csv) has the fits (using [neutcurve](https://jbloomlab.github.io/neutcurve/)) to the curves of the binding of hDPP4 to spikes on the cell surface; the curves are plotted in the figures in [./results/figures/](results/figures).
 

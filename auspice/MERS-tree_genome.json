@@ -2,7 +2,7 @@
   "version": "v2",
   "meta": {
     "title": "MERS-CoV genome phylogeny annotated by spike phenotypes",
-    "updated": "2026-11-24",
+    "updated": "2026-12-11",
     "build_url": "https://github.com/jbloomlab/MERS-tree",
     "data_provenance": [
       {
