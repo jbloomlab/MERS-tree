@@ -176,7 +176,7 @@ snakemake --software-deployment-method conda -j <n_cpus>
 19. **Analyze mutations on branch types** - analyze differences in counts and effects of mutations on human vs non-human or H2H versus non-H2H branches.
 20. **Score mutation effects** – compute the cumulative spike amino acid mutations of each node relative to the reference strain and score each phenotype (cDPP4 binding, anti-RBD sera escape) as additive sums of per-mutation effects.
 21. **Generate phenotype auspice config** – create auspice color scale configuration for phenotype scores.
-22. **Generate annotation auspice config** – create auspice categorical coloring configuration for accession annotations.
+22. **Generate annotation auspice config** – create auspice categorical coloring configuration for accession annotations, and pin the `host` color scale to `figure.tip_colors` so the Auspice trees color human and camel the same way the paper figures do.
 23. **Export** – export Auspice JSON with `augur export v2`, including phenotype and annotation colorings.
 24. **Experimental validation spikes** – translate spike CDS sequences for selected strains to protein, compute mutations relative to a reference accession, and write a TSV with protein sequences and mutation annotations.
 25. **Plot tree figures** – draw the reproducible SVG figures (see [Results](#results)) from the exported Auspice JSON using `baltic`, with tables of mutation counts taken from the mutation analyses (step 18).

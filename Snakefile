@@ -508,6 +508,8 @@ rule generate_annotation_auspice_config:
             v["annotation_name"]
             for v in (config["accession_annotations"] or {}).values()
         ],
+        # the figures and the Auspice trees must color hosts the same way
+        host_colors=config["figure"]["tip_colors"],
     script:
         "scripts/generate_annotation_auspice_config.py"
 

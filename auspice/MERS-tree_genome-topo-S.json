@@ -122,7 +122,17 @@
       {
         "key": "host",
         "title": "Host",
-        "type": "categorical"
+        "type": "categorical",
+        "scale": [
+          [
+            "human",
+            "#D55E00"
+          ],
+          [
+            "camel",
+            "#0072B2"
+          ]
+        ]
       },
       {
         "key": "region",
