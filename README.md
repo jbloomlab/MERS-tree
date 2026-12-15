@@ -8,12 +8,17 @@ Maintained by Jesse Bloom and Wenlin Ren in the [Bloom lab](https://jbloomlab.or
 ## Overview
 
 ### Phylogenetic trees
-Four sets of trees are built, with the Auspice JSONs stored in [./auspice/](auspice):
+Four sets of trees are built for viewing, with the Auspice JSONs stored in [./auspice/](auspice):
 
  - *spike*: tree of spike coding sequences after attempting to remove duplicate accessions for same biological sample (so to extent possible each sequence represents a unique biological sample).
  - *genome*: tree of full-genome sequences after attempting to remove duplicate accessions for same biological sample (so to extent possible each sequence represents a unique biological sample).
  - *spike-all*: tree of spike coding sequences with all accessions, duplicates for same sample not removed.
  - *genome-all*: tree of full-genome sequences with all accessions, duplicates for same sample not removed.
+
+Two further trees are built only as controls for the mutation counting, and are not intended for viewing (see [Sensitivity of the mutation counts to the tree](#sensitivity-of-the-mutation-counts-to-the-tree)):
+
+ - *genome-topo-S*: the same alignment and sequences as *genome*, but with the topology inferred from the spike gene alone.
+ - *genome-topo-noS*: the same alignment and sequences as *genome*, but with the topology inferred from the genome with spike masked out, so the tree uses no spike sequence at all.
 
 The recommended trees to visualize are the *spike* and *genome* trees with only unique sequences, and they are available for viewing at the following Nextstrain Community Build links:
 
@@ -81,6 +86,17 @@ Note that all of these plots and analyses refer to the **number of mutation occu
 
 A nucleotide site can lie in two overlapping CDSs (in MERS-CoV, N / ORF8b, ORF4a / ORF4b, and the orf1b / S boundary). Such a mutation is counted once, as amino-acid changing if it changes the protein in either CDS (attributed to the first CDS in which it does so), and as synonymous only if it is synonymous in both.
 
+### Sensitivity of the mutation counts to the tree
+Because mutations are counted as occurrences on branches, the counts depend on the tree they are counted on. MERS-CoV genomes recombine, so no single phylogeny is correct for every part of the genome, and the comparison of spike to the other genes could in principle be an artifact of the whole-genome topology.
+
+To test this, two extra trees (*genome-topo-S* and *genome-topo-noS*) are built that count mutations over **exactly the same alignment** as the *genome* tree and differ from it only in which sites were used to infer the topology. The `topology_mask_bed` setting of a tree masks extra sites for the tree inference only, while `refine`, `ancestral` and `translate` keep using the full alignment, so the mutation data are held fixed while the tree varies. These trees also set `keep_polytomies`, because the polytomies left by the tree search are exactly the groupings their restricted alignment cannot resolve; resolving those in `augur refine` would use the very sites the topology is meant to exclude.
+
+*genome-topo-noS* is the strongest test: its topology uses no spike sequence whatsoever, so if the spike result were an artifact of where spike sequences place taxa in the whole-genome tree, it should not survive there.
+
+The results are in:
+ - [results/figures/topology_sensitivity_human.svg](results/figures/topology_sensitivity_human.svg) and [topology_sensitivity_h2h.svg](results/figures/topology_sensitivity_h2h.svg): the spike versus non-spike mutation counts repeated for each topology, one panel per tree.
+ - [results/topology_sensitivity/topology_distances.tsv](results/topology_sensitivity/topology_distances.tsv): confirms the trees really do count the same alignment, and measures how far apart their topologies are. The figure means nothing unless the topologies genuinely differ, so this table is summarized in its footer.
+
 ## Input data and configuration
 
 The configuration for the analysis is in [config.yaml](config.yaml).
@@ -90,7 +106,7 @@ That configuration points to some input data, which are in [./data/](data):
  - [data/reference](data/reference): reference sequences for genome and spike CDS, used for alignments and site numbering.
  - [data/mutation_effects](data/mutation_effects): effects of mutations from experimental measurements; used under additive model to predict spike phenotypes on the tree. Taken from [https://github.com/dms-vep/MERS-Spike-EMC2012-DMS](https://github.com/dms-vep/MERS-Spike-EMC2012-DMS).
  - [data/auspice_config](data/auspice_config): configuration for JSONs for auspice trees.
- - [data/mask](data/mask): regions masked from alignments in tree building
+ - [data/mask](data/mask): regions masked from alignments in tree building. [genome_mask.bed](data/mask/genome_mask.bed) masks the 5' UTR and everything past the end of ORF8b from the genome alignments. [spike_mask.bed](data/mask/spike_mask.bed) and [non_spike_mask.bed](data/mask/non_spike_mask.bed) are `topology_mask_bed` files that mask spike, or everything except spike, when inferring the topology of the two control trees (see [Sensitivity of the mutation counts to the tree](#sensitivity-of-the-mutation-counts-to-the-tree)); they do not affect which mutations are counted.
  - [data/accession_annotations/](data/accession_annotations/): additional annotations for specific accessions:
    + [data/accession_annotations/outbreak_accessions.tsv](data/accession_annotations/outbreak_accessions.tsv): annotates accessions that are part of the 2014 Jeddah outbreak or 2015 South Korea outbreak (or direct exports from these outbreaks to other locations).
    + [data/accession_annotations/experimental_validation_accessions.tsv](data/accession_annotations/experimental_validation_accessions.tsv): annotates accessions chosen for experimental validations with the group they belong to (such as an outbreak) and their host (human or camel).
@@ -105,6 +121,8 @@ The final tree JSONs, which can be visualized by uploading to [https://auspice.u
 
 Other tracked results:
  - [./results/figures/](results/figures): SVGs of the paper figure, [tree_human.svg](results/figures/tree_human.svg) and [tree_h2h.svg](results/figures/tree_h2h.svg). Each shows the *spike* tree with zoomed views of the two outbreaks (panel a), a table of the spike mutation counts on human versus non-human branches or on H2H versus non-H2H branches of that tree (panel b), the same counts for spike versus the other genes on the *genome* tree (panel c), and the distributions of the measured effects of the spike mutations of each branch class (panel d). The human figure also has a summary of the neutralization IC50s of the strains of the outbreaks (panel e) and the curves of hDPP4 binding to the spikes of some of these strains on the cell surface (panel f); these experimental data are the same for both figures, so they are shown only once.
+ - [./results/figures/](results/figures): SVGs of the topology-sensitivity figure, [topology_sensitivity_human.svg](results/figures/topology_sensitivity_human.svg) and [topology_sensitivity_h2h.svg](results/figures/topology_sensitivity_h2h.svg). Each repeats the spike versus non-spike mutation counts of panel c of the paper figure for each of three topologies, which count the same alignment and differ only in the tree (see [Sensitivity of the mutation counts to the tree](#sensitivity-of-the-mutation-counts-to-the-tree)).
+ - [./results/topology_sensitivity/](results/topology_sensitivity): [topology_distances.tsv](results/topology_sensitivity/topology_distances.tsv) records that the trees of that figure count identical alignments, and how many bipartitions their topologies share.
  - [./results/neutralization_curves/](results/neutralization_curves): fits of neutralization curves (using [neutcurve](https://jbloomlab.github.io/neutcurve/)) to the experimental neutralization data. [ic50s.csv](results/neutralization_curves/ic50s.csv) has the IC50s, and [neutralization_curves.svg](results/neutralization_curves/neutralization_curves.svg) plots the curves of the strains of each outbreak for each assay.
  - [./results/binding_curves/](results/binding_curves): [binding_fits.csv](results/binding_curves/binding_fits.csv) has the fits (using [neutcurve](https://jbloomlab.github.io/neutcurve/)) to the curves of the binding of hDPP4 to spikes on the cell surface; the curves are plotted in the figures in [./results/figures/](results/figures).
 
@@ -141,18 +159,21 @@ snakemake --software-deployment-method conda -j <n_cpus>
 9. **Add country** – derive a `country` column from `location` by splitting at `:` and taking the leading value.
 10. **Annotate accessions** *(conditional)* – add per-accession annotations (e.g., outbreak labels) from external TSVs configured in `accession_annotations`; writes a summary of matched/unmatched accessions. Skipped when `accession_annotations` is null/empty.
 11. **Mask** *(conditional)* – mask the alignment regions in the BED file (for the genome trees, the 5' UTR and everything past the end of ORF8b, so the poorly sequenced 3' end). Skipped when `mask_bed` is null.
-12. **Tree** – infer maximum-likelihood tree with `augur tree` (IQ-TREE).
-13. **Refine** – build timetree with `augur refine`.
-14. **Ancestral** – infer ancestral nucleotide sequences with `augur ancestral`.
-15. **Translate** – translate nucleotide mutations to amino acid mutations with `augur translate`.
-16. **Classify H2H branches** - classify branches as H2H or non-H2H depending on if they represent likely human to human transmission, and catalog mutations on each type of branch.
-17. **Classify human branches** - classify branches as human or non-human depending on whether they lead to human tip nodes or to clades in which all tips are human, and catalog mutations on each type of branch.
-18. **Analyze mutations on branch types** - analyze differences in counts and effects of mutations on human vs non-human or H2H versus non-H2H branches.
-19. **Score mutation effects** – compute the cumulative spike amino acid mutations of each node relative to the reference strain and score each phenotype (cDPP4 binding, anti-RBD sera escape) as additive sums of per-mutation effects.
-20. **Generate phenotype auspice config** – create auspice color scale configuration for phenotype scores.
-21. **Generate annotation auspice config** – create auspice categorical coloring configuration for accession annotations.
-22. **Export** – export Auspice JSON with `augur export v2`, including phenotype and annotation colorings.
-23. **Experimental validation spikes** – translate spike CDS sequences for selected strains to protein, compute mutations relative to a reference accession, and write a TSV with protein sequences and mutation annotations.
-24. **Plot tree figures** – draw the reproducible SVG figures (see [Results](#results)) from the exported Auspice JSON using `baltic`, with tables of mutation counts taken from the mutation analyses (step 18).
-25. **Fit neutralization curves** – fit curves to the neutralization data with `neutcurve`, write the IC50s, and plot the curves of each assay (see [Results](#results)).
-26. **Fit binding curves** – fit curves with `neutcurve` to the binding of hDPP4 to spikes on the cell surface, checking that the strains in the data match the strains for experimental validation (see [Results](#results)).
+12. **Topology mask** *(conditional)* – mask further regions for inferring the topology only, leaving the alignment the mutations are counted over untouched. Only run for trees that set `topology_mask_bed`.
+13. **Tree** – infer maximum-likelihood tree with `augur tree` (IQ-TREE), from the topology-masked alignment where there is one.
+14. **Refine** – build timetree with `augur refine`, passing `--keep-polytomies` for trees that set `keep_polytomies`.
+15. **Ancestral** – infer ancestral nucleotide sequences with `augur ancestral`.
+16. **Translate** – translate nucleotide mutations to amino acid mutations with `augur translate`.
+17. **Classify H2H branches** - classify branches as H2H or non-H2H depending on if they represent likely human to human transmission, and catalog mutations on each type of branch.
+18. **Classify human branches** - classify branches as human or non-human depending on whether they lead to human tip nodes or to clades in which all tips are human, and catalog mutations on each type of branch.
+19. **Analyze mutations on branch types** - analyze differences in counts and effects of mutations on human vs non-human or H2H versus non-H2H branches.
+20. **Score mutation effects** – compute the cumulative spike amino acid mutations of each node relative to the reference strain and score each phenotype (cDPP4 binding, anti-RBD sera escape) as additive sums of per-mutation effects.
+21. **Generate phenotype auspice config** – create auspice color scale configuration for phenotype scores.
+22. **Generate annotation auspice config** – create auspice categorical coloring configuration for accession annotations.
+23. **Export** – export Auspice JSON with `augur export v2`, including phenotype and annotation colorings.
+24. **Experimental validation spikes** – translate spike CDS sequences for selected strains to protein, compute mutations relative to a reference accession, and write a TSV with protein sequences and mutation annotations.
+25. **Plot tree figures** – draw the reproducible SVG figures (see [Results](#results)) from the exported Auspice JSON using `baltic`, with tables of mutation counts taken from the mutation analyses (step 18).
+26. **Topology distances** – check that the trees of the topology-sensitivity figure count mutations over identical alignments, and measure how many bipartitions their topologies share (see [Results](#results)).
+27. **Plot topology-sensitivity figure** – draw the SVG figures comparing the spike versus non-spike mutation counts across those topologies (see [Results](#results)).
+28. **Fit neutralization curves** – fit curves to the neutralization data with `neutcurve`, write the IC50s, and plot the curves of each assay (see [Results](#results)).
+29. **Fit binding curves** – fit curves with `neutcurve` to the binding of hDPP4 to spikes on the cell surface, checking that the strains in the data match the strains for experimental validation (see [Results](#results)).
