@@ -1,0 +1,7 @@
+comparison	tree_a	tree_b	n_tips	max_possible_splits	splits_a	splits_b	shared_splits	only_in_a	only_in_b	rf_distance	frac_shared
+raw_vs_refined	genome	genome	697	694	489	589	445	44	144	188	0.7030
+raw_vs_refined	genome-topo-S	genome-topo-S	697	694	464	273	273	191	0	191	0.5884
+raw_vs_refined	genome-topo-noS	genome-topo-noS	697	694	481	418	418	63	0	63	0.8690
+refined_vs_refined	genome	genome-topo-S	697	694	589	273	127	462	146	608	0.1728
+refined_vs_refined	genome	genome-topo-noS	697	694	589	418	303	286	115	401	0.4304
+refined_vs_refined	genome-topo-S	genome-topo-noS	697	694	273	418	113	160	305	465	0.1955

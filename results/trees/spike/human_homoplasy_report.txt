@@ -1,0 +1,45 @@
+=== Homoplastic vs. non-homoplastic mutations: human branches ===
+
+Tree: spike    branch classes: human vs. non-human
+
+Recombination moves blocks of sequence between lineages, and mapping such a block onto
+a single phylogeny makes the donor's mutations appear independently in more than one
+place. Apparent repeat mutations are therefore the signature recombination leaves on a
+single tree: if recombination were generating the spike contrast between host classes,
+the contrast would be carried by the mutations that recur. Below, the comparison is
+recomputed within each half of that split, with the unsplit totals as a reference.
+
+A mutation is counted as homoplastic if the identical nucleotide change occurs on more
+than one branch anywhere in the tree. Homoplasy is enriched for recombination rather
+than equal to it: recurrent mutation at unconstrained sites, convergent selection and
+sequencing error also produce it, and a single import from an unsampled donor produces
+mutations that appear only once. This is a directional test, not a clean partition.
+
+--- Mutation recurrence ---
+
+quantity                                 value
+---------------------------------  -----------
+mutation rows (branch x mutation)        1,130
+distinct nucleotide mutations              687
+distinct mutations that recur      213 (31.0%)
+occurrences per distinct mutation         1.64
+
+--- Composition of each subset ---
+
+subset           coding muts  % nonsyn  % terminal
+---------------  -----------  --------  ----------
+all                    1,130      40.3        52.3
+non_homoplastic          474      52.7        53.6
+homoplastic              656      31.2        51.4
+
+The two halves differ in composition but not in branch depth, so the comparison below
+is not the terminal-vs-internal contrast under another name.
+
+--- Spike ---
+
+subset           human aa  human syn  non-human aa  non-human syn  human aa:syn  non-human aa:syn    OR     95% CI        p
+---------------  --------  ---------  ------------  -------------  ------------  ----------------  ----  ---------  -------
+all                   197        202           258            473          0.98              0.55  1.79  1.38-2.31  4.8e-06
+non_homoplastic       119         77           131            147          1.55              0.89  1.73  1.18-2.56   0.0038
+homoplastic            78        125           127            326          0.62              0.39  1.60  1.11-2.30    0.011
+

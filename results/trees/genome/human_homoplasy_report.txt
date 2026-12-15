@@ -1,0 +1,66 @@
+=== Homoplastic vs. non-homoplastic mutations: human branches ===
+
+Tree: genome    branch classes: human vs. non-human
+
+Recombination moves blocks of sequence between lineages, and mapping such a block onto
+a single phylogeny makes the donor's mutations appear independently in more than one
+place. Apparent repeat mutations are therefore the signature recombination leaves on a
+single tree: if recombination were generating the spike contrast between host classes,
+the contrast would be carried by the mutations that recur. Below, the comparison is
+recomputed within each half of that split, with the unsplit totals as a reference.
+
+A mutation is counted as homoplastic if the identical nucleotide change occurs on more
+than one branch anywhere in the tree. Homoplasy is enriched for recombination rather
+than equal to it: recurrent mutation at unconstrained sites, convergent selection and
+sequencing error also produce it, and a single import from an unsampled donor produces
+mutations that appear only once. This is a directional test, not a clean partition.
+
+--- Mutation recurrence ---
+
+quantity                                   value
+---------------------------------  -------------
+mutation rows (branch x mutation)          6,580
+distinct nucleotide mutations              3,659
+distinct mutations that recur      1,118 (30.6%)
+occurrences per distinct mutation           1.80
+
+--- Composition of each subset ---
+
+subset           coding muts  % nonsyn  % terminal
+---------------  -----------  --------  ----------
+all                    6,556      43.3        52.6
+non_homoplastic        2,530      51.1        51.9
+homoplastic            4,026      38.4        53.1
+
+The two halves differ in composition but not in branch depth, so the comparison below
+is not the terminal-vs-internal contrast under another name.
+
+--- Spike ---
+
+subset           human aa  human syn  non-human aa  non-human syn  human aa:syn  non-human aa:syn    OR     95% CI        p
+---------------  --------  ---------  ------------  -------------  ------------  ----------------  ----  ---------  -------
+all                   156        176           300            574          0.89              0.52  1.70  1.30-2.21  6.5e-05
+non_homoplastic        89         52           129            146          1.71              0.88  1.93  1.25-3.01   0.0019
+homoplastic            67        124           171            428          0.54              0.40  1.35  0.94-1.94      0.1
+
+--- Non-spike genes ---
+
+subset           human aa  human syn  non-human aa  non-human syn  human aa:syn  non-human aa:syn    OR     95% CI     p
+---------------  --------  ---------  ------------  -------------  ------------  ----------------  ----  ---------  ----
+all                   641        749         1,743          2,217          0.86              0.79  1.09  0.96-1.23  0.18
+non_homoplastic       343        334           733            704          1.03              1.04  0.99  0.82-1.19  0.89
+homoplastic           298        415         1,010          1,513          0.72              0.67  1.08  0.90-1.28  0.41
+
+--- Spike vs. non-spike genes (interaction) ---
+
+subset           ratio of ORs     95% CI  two-sided p  one-sided p        method
+---------------  ------------  ---------  -----------  -----------  ------------
+all                      1.56  1.17-2.07       0.0023       0.0011  logistic_LRT
+non_homoplastic          1.96  1.25-3.09       0.0033       0.0017  logistic_LRT
+homoplastic              1.26  0.86-1.85         0.25         0.12  logistic_LRT
+
+The one-sided p tests that the odds ratio is higher in spike than in the other
+genes. Note that the homoplastic subset is more synonymous than the non-homoplastic
+one, which compresses its odds ratio for reasons unrelated to recombination; do not
+read its weaker result as evidence that recombination is responsible.
+

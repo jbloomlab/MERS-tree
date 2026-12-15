@@ -39,6 +39,13 @@ trees:
     # sites to mask in the alignment: the 5' UTR and everything past the end of ORF8b
     # (so the poorly sequenced 3' end, including the last ~700 nt of the N CDS)
     mask_bed: "data/mask/genome_mask.bed"
+    # extra sites masked when inferring the topology ONLY (`augur tree`); the mutations are
+    # still counted over all sites left by `mask_bed`, so this varies the tree while holding
+    # the mutation data fixed. null means the topology uses the same sites as the counting.
+    topology_mask_bed: null
+    # pass --keep-polytomies to `augur refine`, leaving unresolved the groupings that the
+    # topology alignment cannot resolve (only meaningful with `topology_mask_bed`)
+    keep_polytomies: false
     max_reference_divergence: 0.1  # only keep sequences w <= divergence to reference
     title: "MERS-CoV genome phylogeny (all accessions, including duplicates for same sample) annotated by spike phenotypes"
     remove_multi_accessions: false
@@ -48,6 +55,8 @@ trees:
     sequences: "results/sequences/spike_cds.fasta"
     reference_gb: "data/reference/spike.gb"  # reference sequence for alignment
     mask_bed: null  # sites to mask in alignment
+    topology_mask_bed: null  # extra sites masked for topology inference only (see genome-all)
+    keep_polytomies: false  # pass --keep-polytomies to `augur refine` (see genome-all)
     max_reference_divergence: 0.1  # only keep sequences w <= divergence to reference
     title: "MERS-CoV spike phylogeny (all accessions, including duplicates for same sample) annotated by spike phenotypes"
     remove_multi_accessions: false
@@ -61,6 +70,29 @@ trees:
     <<: *spike-all
     title: "MERS-CoV spike phylogeny annotated by spike phenotypes"
     remove_multi_accessions: data/accession_annotations/multi_subject_accessions.tsv
+  # Topology controls for the supplementary figure (`supplementary_figure` below): both count
+  # mutations over exactly the same masked genome alignment as `genome`, and differ from it
+  # and from each other only in the sites used to infer the topology. They test how much the
+  # spike vs. non-spike comparison depends on the phylogeny used to count the mutations.
+  # Both set `keep_polytomies` so that groupings their topology alignment cannot resolve are
+  # left unresolved rather than resolved from the sites the topology deliberately excludes.
+  genome-topo-S:
+    <<: *genome-all
+    title: "MERS-CoV genome alignment with the topology inferred from spike only"
+    remove_multi_accessions: data/accession_annotations/multi_subject_accessions.tsv
+    topology_mask_bed: "data/mask/non_spike_mask.bed"  # topology from spike (21456-25517) only
+    keep_polytomies: true
+    # the thorough search and seed of the `spike` tree, because the topology is inferred from
+    # a spike-sized alignment, where the shallow search gives unstable trees
+    iqtree_args: "-T 1 --redo -seed 2 -czb"
+  genome-topo-noS:
+    <<: *genome-all
+    title: "MERS-CoV genome alignment with the topology inferred excluding spike"
+    remove_multi_accessions: data/accession_annotations/multi_subject_accessions.tsv
+    topology_mask_bed: "data/mask/spike_mask.bed"  # topology uses no spike sequence at all
+    keep_polytomies: true
+    # inherits the shallow search and seed of `genome`, which this matches in every respect
+    # except that spike is masked out of the topology inference
 
 spike_gene_name: S  # gene name in augur translate output for spike, used for mapping mutation effects
 
@@ -113,7 +145,9 @@ figure:
     - annotation_value: 2015 South Korea
       label: 2015 South Korea outbreak
       scale_bar_gap_pt: 6.4
-  tip_colors:  # tips must have host `human` or `camel`; any other host raises an error
+  # tips must have host `human` or `camel`; any other host raises an error. These also
+  # pin the `host` color scale of the Auspice JSONs, so the trees and the figures match
+  tip_colors:
     human: "#D55E00"
     camel: "#0072B2"
   branch_classes:  # coloring of branches for each branch type (wildcard in the figure rule)
@@ -127,6 +161,38 @@ figure:
       label_key: H2H class for mutated branches  # branch label written by classify_h2h_branches
       positive: {value: H2H, color: "#CC79A7", legend: human-to-human (H2H) branch}
       negative: {value: not-H2H, color: "#8C8C8C", legend: not H2H branch}
+
+# figure testing how much the spike vs. non-spike comparison (panel c of the tree figure)
+# depends on the phylogeny used to count the mutations: one panel per tree in `panels`, each
+# the same table as panel c. Every tree listed must count mutations over the same alignment
+# and differ only in topology, which `topology_distances.py` checks and quantifies.
+supplementary_figure:
+  # Panel a: the spike vs. non-spike comparison repeated on trees that count the identical
+  # alignment and differ only in the topology, so reading across isolates the phylogeny.
+  topology_title: Sensitivity to the tree topology
+  panels:  # left to right; `tree` is a key in `trees`
+    - tree: genome
+      title: Whole genome
+      subtitle: topology from all sites (the main figure)
+    - tree: genome-topo-S
+      title: Spike only
+      subtitle: topology from nt 21,456–25,517 only
+    - tree: genome-topo-noS
+      title: Genome excluding spike
+      subtitle: topology uses no spike sequence
+  # Panel b: the same comparison split by whether a mutation occurs once in the tree or
+  # recurs. Recurrence is the signature recombination leaves on a single tree, so this tests
+  # whether recombination could be generating the spike contrast.
+  homoplasy_title: Sensitivity to homoplastic mutations
+  homoplasy_tree: genome  # drawn as panel b; must be a whole-genome tree
+  homoplasy_footer_tree: spike  # not drawn; its split is quoted in the footer as confirmation
+  # panel b is drawn only for these branch classes: the H2H homoplastic subset has 3 and 4
+  # spike mutations, too few to show
+  homoplasy_branch_types: [human]
+  homoplasy_subsets: [all, non_homoplastic, homoplastic]  # keys written by homoplasy_stats.py
+  distances_tsv: results/topology_sensitivity/topology_distances.tsv  # written by topology_distances.py
+  width_in: 10.6  # total figure width; the sub-tables of a row divide it evenly
+  panel_gap_in: 0.28  # between sub-tables
 
 # fit neutralization curves with neutcurve to the tidy neutralization data (fraction infectivity vs.
 # concentration); one figure with a column for each of the `assays` and a row for each of the `sets` below

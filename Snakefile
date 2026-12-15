@@ -6,6 +6,30 @@ import shlex
 configfile: "config.yaml"
 
 
+def counting_alignment(wc):
+    """Alignment the mutations are counted over (`refine` and `ancestral`).
+
+    This is every site left by the tree's `mask_bed`, and it does not depend on
+    `topology_mask_bed`: trees that restrict the sites used to infer the topology still
+    count mutations over the full alignment, so the mutation data are held fixed while
+    the topology varies.
+    """
+    if config["trees"][wc.tree]["mask_bed"]:
+        return f"results/trees/{wc.tree}/alignment_masked.fasta"
+    return f"results/trees/{wc.tree}/alignment_divfiltered.fasta"
+
+
+def topology_alignment(wc):
+    """Alignment the topology is inferred from (`tree`).
+
+    Equal to `counting_alignment` unless the tree sets `topology_mask_bed`, which masks
+    additional sites for the tree inference only.
+    """
+    if config["trees"][wc.tree]["topology_mask_bed"]:
+        return f"results/trees/{wc.tree}/alignment_topology.fasta"
+    return counting_alignment(wc)
+
+
 rule all:
     input:
         expand(
@@ -30,6 +54,10 @@ rule all:
         ),
         expand(
             "results/figures/tree_{branch_type}.svg",
+            branch_type=list(config["figure"]["branch_classes"]),
+        ),
+        expand(
+            "results/figures/supplementary_analyses_{branch_type}.svg",
             branch_type=list(config["figure"]["branch_classes"]),
         ),
         "results/neutralization_curves/ic50s.csv",
@@ -272,14 +300,36 @@ rule mask:
         """
 
 
+rule topology_mask:
+    """Mask sites used only to infer the topology, not to count mutations.
+
+    Only built for trees that set `topology_mask_bed`; `rule tree` then infers the topology
+    from this alignment while `refine` and `ancestral` keep using the full one, so the tree
+    changes but the mutations counted on it do not.
+    """
+    input:
+        alignment=counting_alignment,
+        mask_bed=lambda wc: config["trees"][wc.tree]["topology_mask_bed"],
+    output:
+        alignment="results/trees/{tree}/alignment_topology.fasta",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/topology_mask_{tree}.txt",
+    shell:
+        """
+        augur mask \
+            --sequences {input.alignment} \
+            --mask {input.mask_bed} \
+            --output {output.alignment} \
+            &> {log}
+        """
+
+
 rule tree:
     """Infer tree using augur tree."""
     input:
-        alignment=lambda wc: (
-            f"results/trees/{wc.tree}/alignment_masked.fasta"
-            if config["trees"][wc.tree]["mask_bed"]
-            else f"results/trees/{wc.tree}/alignment_divfiltered.fasta"
-        ),
+        alignment=topology_alignment,
     output:
         tree="results/trees/{tree}/tree_raw.nwk",
     # IQ-TREE topology depends on the thread count even with a fixed seed, so pin
@@ -309,11 +359,7 @@ rule refine:
     """Refine the tree using augur refine."""
     input:
         tree=rules.tree.output.tree,
-        alignment=lambda wc: (
-            f"results/trees/{wc.tree}/alignment_masked.fasta"
-            if config["trees"][wc.tree]["mask_bed"]
-            else f"results/trees/{wc.tree}/alignment_divfiltered.fasta"
-        ),
+        alignment=counting_alignment,
         metadata=rules.simplify_host.output.metadata,
     output:
         tree="results/trees/{tree}/tree.nwk",
@@ -324,6 +370,12 @@ rule refine:
         "results/logs/refine_{tree}.txt",
     params:
         strain_id="accession",
+        # for a tree whose topology comes from only part of the alignment, the polytomies
+        # left by the tree search are the groupings that those sites cannot resolve;
+        # resolving them here would use the very sites the topology excludes
+        keep_polytomies=lambda wc: (
+            "--keep-polytomies" if config["trees"][wc.tree]["keep_polytomies"] else ""
+        ),
     shell:
         """
         augur refine \
@@ -337,6 +389,7 @@ rule refine:
             --use-fft \
             --coalescent opt \
             --seed 1 \
+            {params.keep_polytomies} \
             &> {log}
         """
 
@@ -345,11 +398,7 @@ rule ancestral:
     """Infer ancestral nucleotide sequences."""
     input:
         tree=rules.refine.output.tree,
-        alignment=lambda wc: (
-            f"results/trees/{wc.tree}/alignment_masked.fasta"
-            if config["trees"][wc.tree]["mask_bed"]
-            else f"results/trees/{wc.tree}/alignment_divfiltered.fasta"
-        ),
+        alignment=counting_alignment,
         root_sequence=lambda wc: config["trees"][wc.tree]["reference_gb"],
     output:
         node_data="results/trees/{tree}/nt_muts.json",
@@ -459,6 +508,8 @@ rule generate_annotation_auspice_config:
             v["annotation_name"]
             for v in (config["accession_annotations"] or {}).values()
         ],
+        # the figures and the Auspice trees must color hosts the same way
+        host_colors=config["figure"]["tip_colors"],
     script:
         "scripts/generate_annotation_auspice_config.py"
 
@@ -611,6 +662,100 @@ def if_experimental_panels(path):
         if config["figure"]["branch_classes"][wc.branch_type]["experimental_panels"]
         else []
     )
+
+
+rule topology_distances:
+    """Check the topology-sensitivity trees count the same alignment and measure how far apart their topologies are."""
+    input:
+        trees=[
+            f"results/trees/{p['tree']}/tree.nwk"
+            for p in config["supplementary_figure"]["panels"]
+        ],
+        raw_trees=[
+            f"results/trees/{p['tree']}/tree_raw.nwk"
+            for p in config["supplementary_figure"]["panels"]
+        ],
+        alignments=[
+            f"results/trees/{p['tree']}/alignment_masked.fasta"
+            if config["trees"][p["tree"]]["mask_bed"]
+            else f"results/trees/{p['tree']}/alignment_divfiltered.fasta"
+            for p in config["supplementary_figure"]["panels"]
+        ],
+    output:
+        tsv=config["supplementary_figure"]["distances_tsv"],
+    params:
+        tree_names=[p["tree"] for p in config["supplementary_figure"]["panels"]],
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/topology_distances.txt",
+    script:
+        "scripts/topology_distances.py"
+
+
+rule homoplasy_stats:
+    """Split the mutations by whether they recur in the tree and re-run the spike comparison.
+
+    Recurrence is the signature recombination leaves on a single tree, so comparing the two
+    halves tests whether recombination could be generating the spike contrast. The unsplit
+    totals are reconciled against `analyze_mutations`' own output, so these numbers cannot
+    drift away from the published ones.
+    """
+    input:
+        mutation_list="results/trees/{tree}/{branch_type}_mutation_list.tsv",
+        tree=rules.refine.output.tree,
+        summary_stats="results/trees/{tree}/{branch_type}_summary_stats.json",
+    output:
+        stats="results/trees/{tree}/{branch_type}_homoplasy_stats.json",
+        report="results/trees/{tree}/{branch_type}_homoplasy_report.txt",
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/homoplasy_stats_{tree}_{branch_type}.txt",
+    wildcard_constraints:
+        branch_type="human|h2h",
+    script:
+        "scripts/homoplasy_stats.py"
+
+
+rule plot_supplementary_figure:
+    """Plot the supplementary robustness analyses: topology sensitivity and homoplasy."""
+    input:
+        stats=lambda wc: [
+            f"results/trees/{p['tree']}/{wc.branch_type}_summary_stats.json"
+            for p in config["supplementary_figure"]["panels"]
+        ],
+        distances=config["supplementary_figure"]["distances_tsv"],
+        # panel b is only drawn for some branch classes; for the others these are empty
+        homoplasy=lambda wc: (
+            [
+                f"results/trees/{config['supplementary_figure']['homoplasy_tree']}"
+                f"/{wc.branch_type}_homoplasy_stats.json"
+            ]
+            if wc.branch_type in config["supplementary_figure"]["homoplasy_branch_types"]
+            else []
+        ),
+        homoplasy_footer=lambda wc: (
+            [
+                f"results/trees/{config['supplementary_figure']['homoplasy_footer_tree']}"
+                f"/{wc.branch_type}_homoplasy_stats.json"
+            ]
+            if wc.branch_type in config["supplementary_figure"]["homoplasy_branch_types"]
+            else []
+        ),
+    output:
+        svg="results/figures/supplementary_analyses_{branch_type}.svg",
+    params:
+        supplementary_figure=config["supplementary_figure"],
+        branch_class=lambda wc: config["figure"]["branch_classes"][wc.branch_type],
+    conda:
+        "environment.yml"
+    log:
+        "results/logs/plot_supplementary_figure_{branch_type}.txt",
+    wildcard_constraints:
+        branch_type="human|h2h",
+    script:
+        "scripts/plot_supplementary_figure.py"
 
 
 rule plot_tree_figure:
