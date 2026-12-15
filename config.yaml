@@ -70,7 +70,7 @@ trees:
     <<: *spike-all
     title: "MERS-CoV spike phylogeny annotated by spike phenotypes"
     remove_multi_accessions: data/accession_annotations/multi_subject_accessions.tsv
-  # Topology controls for the sensitivity figure (`topology_figure` below): both count
+  # Topology controls for the supplementary figure (`supplementary_figure` below): both count
   # mutations over exactly the same masked genome alignment as `genome`, and differ from it
   # and from each other only in the sites used to infer the topology. They test how much the
   # spike vs. non-spike comparison depends on the phylogeny used to count the mutations.
@@ -164,7 +164,10 @@ figure:
 # depends on the phylogeny used to count the mutations: one panel per tree in `panels`, each
 # the same table as panel c. Every tree listed must count mutations over the same alignment
 # and differ only in topology, which `topology_distances.py` checks and quantifies.
-topology_figure:
+supplementary_figure:
+  # Panel a: the spike vs. non-spike comparison repeated on trees that count the identical
+  # alignment and differ only in the topology, so reading across isolates the phylogeny.
+  topology_title: Sensitivity to the tree topology
   panels:  # left to right; `tree` is a key in `trees`
     - tree: genome
       title: Whole genome
@@ -175,9 +178,19 @@ topology_figure:
     - tree: genome-topo-noS
       title: Genome excluding spike
       subtitle: topology uses no spike sequence
+  # Panel b: the same comparison split by whether a mutation occurs once in the tree or
+  # recurs. Recurrence is the signature recombination leaves on a single tree, so this tests
+  # whether recombination could be generating the spike contrast.
+  homoplasy_title: Sensitivity to homoplastic mutations
+  homoplasy_tree: genome  # drawn as panel b; must be a whole-genome tree
+  homoplasy_footer_tree: spike  # not drawn; its split is quoted in the footer as confirmation
+  # panel b is drawn only for these branch classes: the H2H homoplastic subset has 3 and 4
+  # spike mutations, too few to show
+  homoplasy_branch_types: [human]
+  homoplasy_subsets: [all, non_homoplastic, homoplastic]  # keys written by homoplasy_stats.py
   distances_tsv: results/topology_sensitivity/topology_distances.tsv  # written by topology_distances.py
-  width_in: 10.6  # total figure width; the panels divide it evenly
-  panel_gap_in: 0.28  # between panels
+  width_in: 10.6  # total figure width; the sub-tables of a row divide it evenly
+  panel_gap_in: 0.28  # between sub-tables
 
 # fit neutralization curves with neutcurve to the tidy neutralization data (fraction infectivity vs.
 # concentration); one figure with a column for each of the `assays` and a row for each of the `sets` below

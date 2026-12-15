@@ -7,6 +7,7 @@ results/**
 !results/**/
 !results/experimental_validation_spikes
 !results/trees/*/*_analysis_report.txt
+!results/trees/*/*_homoplasy_report.txt
 !results/trees/*/*_mutation_list.tsv
 !results/trees/*/*_effect_dist.svg
 !results/figures/*.svg
